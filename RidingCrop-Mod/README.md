@@ -34,8 +34,8 @@ Riding Crop page in the KY hub (F6).
 | Section | Setting | Default | Description |
 |---------|---------|---------|-------------|
 | General | `Enable Mod` | `true` | Switches the whole mod on or off. Needs a game restart. While it is off, Riding Crop items are unknown to the game, so keep it on for any world or character that uses them, and use the same value as the server. |
-| Crops | `Enable` | `true` | Adds the seven crops and their RidingCrop skill. Needs a restart. Use the same value as the server. |
-| Sound | `Enable` | `true` | The crops use their own swing and hit sounds. Off keeps the Club's sounds. Needs a restart. |
+| General | `Enable Crops` | `true` | Adds the seven crops and their RidingCrop skill. Needs a restart. Use the same value as the server. |
+| General | `Enable Sound` | `true` | The crops use their own swing and hit sounds. Off keeps the Club's sounds. Needs a restart. |
 | Sound | `WhooshVolume` | `1` | Volume of the swing sound (0 to 1). Needs a restart. |
 | Sound | `SlapVolume` | `1` | Volume of the hit sound (0 to 1). Needs a restart. |
 | Sound | `ReplaceVanillaSounds` | `true` | `true` = the crops only make their own sounds. `false` = the Club's sounds play as well. Needs a restart. |
@@ -53,7 +53,7 @@ and `[General] DebugLogging` becomes `[DebugLog] Enable`. The Sound settings kep
 
 The crops are items that exist in the world data, so every player and the server must run the same version of the mod. The mod uses
 the network check `EveryoneMustHaveMod` with an exact version match (major.minor.patch): a client with another version is refused.
-Keep `[General] Enable Mod` and `[Crops] Enable` the same on the server and all clients. The sound settings only affect your own game.
+Keep `[General] Enable Mod` and `[General] Enable Crops` the same on the server and all clients. The sound settings only affect your own game.
 ## Crops and recipes (weakest to strongest)
 
 | # | Item | Item id | Ingredients |

@@ -2,9 +2,19 @@
 
 ## 2.0.2
 
-- Changed: needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (the crops, the skill, the bleed effect, the icons and the network check now come from KydlCore).
-- Changed: much more detailed debug log (`[DebugLog] Enable`): every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
-- Docs: the FAQ has 14 questions (crafting, stations, upgrades, strength, skill, sounds, settings, troubleshooting); the README no longer lists Jotunn as a requirement.
+### Changed
+- Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (the crops, the skill, the bleed effect, the icons and the network check now come from KydlCore).
+- Debug log (`[DebugLog] Enable`): much more detailed. Every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
+
+### Docs
+- The FAQ has 14 questions (crafting, stations, upgrades, strength, skill, sounds, settings, troubleshooting); the README no longer lists Jotunn as a requirement.
+
+### Testing
+- Unit tests: 61 passed. Integration tests: 48 passed.
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 99.3% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 8.
+- Static analysis (SonarQube): no Medium or High issues.
+- In game with DrakesTestLab: the full suite of 10 tests per run (1 of them visual tests that check screenshots), run 3 times in a row on the release build, all green (the release requirement).
 
 ## 2.0.1
 
