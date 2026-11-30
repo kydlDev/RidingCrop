@@ -1,6 +1,6 @@
 ﻿# SonarQube RidingCrop - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-11-28 00:33:06, http://localhost:9000/dashboard?id=RidingCrop
+Run 2026-11-30 00:33:01, http://localhost:9000/dashboard?id=RidingCrop
 
 | Measure | Value |
 |---|---|
@@ -10,7 +10,7 @@ Run 2026-11-28 00:33:06, http://localhost:9000/dashboard?id=RidingCrop
 | coverage | 92.2 |
 | duplicated_lines_density | 0.6 |
 | line_coverage | 100.0 |
-| ncloc | 1683 |
+| ncloc | 1677 |
 | reliability_rating | 1.0 |
 | security_hotspots | 0 |
 | security_rating | 1.0 |
