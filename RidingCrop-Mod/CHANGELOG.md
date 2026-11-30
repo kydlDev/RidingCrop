@@ -9,7 +9,13 @@
 - The seven crops had near-identical inventory icons. The icons are now made in Unity, one per crop colour (the crop upright, tilted to the right), packed in the mod's asset bundle and loaded from it. Nothing is rendered while the game runs any more.
 
 ### Testing
-- The icon test now also checks that every crop has a real name and description (no `[key]`) and an icon of its own, and that the test run logged no errors.
+- The icon test also checks that every crop has a real name and description (no `[key]`) and an icon of its own, and that the test run logged no errors.
+- Unit tests: 61 passed.
+- Integration tests: 48 passed.
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 99.3% of the mutants are caught by the tests.
+- Static analysis (SonarQube): no Medium or High issues.
+- TestLab tests (in game with DrakesTestLab): the full suite of 10 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 1 (screenshots of icons and views, looked at in the test run).
 
 ## 2.0.2
 
