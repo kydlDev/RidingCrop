@@ -3,6 +3,7 @@
 ## 2.0.2
 
 ### Changed
+- The BepInExPack dependency is now 5.4.2360 (the latest on Hexium), the same as KydlCore.
 - Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (the crops, the skill, the bleed effect, the icons and the network check now come from KydlCore).
 - Debug log (`[DebugLog] Enable`): much more detailed. Every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
 
