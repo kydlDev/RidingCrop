@@ -1,10 +1,10 @@
 {
   "name": "RidingCrop",
-  "version_number": "2.0.2",
+  "version_number": "2.0.3",
   "website_url": "",
   "description": "Adds a family of seven craftable one-handed Riding Crops that make enemies bleed (custom models, own skill).",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2360",
-    "KydlDev-KydlCore-1.2.0"
+    "KydlDev-KydlCore-1.2.1"
   ]
 }

@@ -32,6 +32,9 @@ internal static class CropAssets
     /// <summary>Colour textures by name.</summary>
     internal static Dictionary<string, Texture2D> Albedos { get; } = new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Inventory icons by name (crop_Icon, crop_Icon_V1 ...): static sprites exported from Unity, nothing is rendered at runtime.</summary>
+    internal static Dictionary<string, Sprite> Icons { get; } = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>True when the bundle was read and holds at least a mesh and one colour texture.</summary>
     internal static bool Loaded { get { return Mesh != null && Albedos.Count > 0; } }
 
@@ -57,6 +60,11 @@ internal static class CropAssets
                 }
             }
 
+            foreach (Sprite sp in bundle.LoadAllAssets<Sprite>())
+            {
+                Icons[sp.name] = sp;
+            }
+
             Normal = textures.FirstOrDefault(t => t.name.IndexOf("Normal", StringComparison.OrdinalIgnoreCase) >= 0);
             MetalGloss = textures.FirstOrDefault(t => t.name.IndexOf("MetalGloss", StringComparison.OrdinalIgnoreCase) >= 0);
 
@@ -76,6 +84,7 @@ internal static class CropAssets
 
         ModLog.Verbose("CropAssets: bundle contents -> mesh: " + (Mesh != null ? Mesh.name : "MISSING")
             + ", albedo textures: " + string.Join(", ", Albedos.Keys.OrderBy(k => k).ToArray())
+            + ", icons: " + string.Join(", ", Icons.Keys.OrderBy(k => k).ToArray())
             + ", normal: " + (Normal != null ? Normal.name : "MISSING") + ", metal/gloss: " + (MetalGloss != null ? MetalGloss.name : "MISSING"));
         foreach (CropDef crop in CropTable.All)
         {

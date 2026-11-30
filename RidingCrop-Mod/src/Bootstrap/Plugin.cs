@@ -14,7 +14,7 @@ namespace RidingCrop;
 /// Order in Awake matters: log first, then the config, then the features (the skill must exist before the game creates its Skills object).
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
+[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.1")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, EveryoneMustHave; no Jotunn - MIGRATION_PLAN part 0).
 public class Plugin : BaseUnityPlugin
 {
@@ -22,7 +22,7 @@ public class Plugin : BaseUnityPlugin
     // ModVersion = manifest.json version_number = newest CHANGELOG heading (tests check it).
     public const string ModGuid = "com.kydldev.RidingCrop";
     public const string ModName = "RidingCrop";
-    public const string ModVersion = "2.0.2";
+    public const string ModVersion = "2.0.3";
 
     private Harmony _harmony;
     private ConfigReloader _cfgWatcher;

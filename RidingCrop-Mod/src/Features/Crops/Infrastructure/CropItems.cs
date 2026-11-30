@@ -23,9 +23,6 @@ internal static class CropItems
     private const float GripOffset = 0.18f;
     private const float ModelScale = 1f;
 
-    // Inventory icon: crop standing upright, then tipped this many degrees to the right (clockwise).
-    private const float IconTiltDegrees = 45f;
-
     // The visual objects we created; we rotate THESE (not Valheim's "attach" node, which the game resets on equip).
     private static readonly List<Transform> Visuals = new List<Transform>();
 
@@ -119,7 +116,7 @@ internal static class CropItems
         SE_RidingCropBleed bleed = ApplyBalance(shared, tier, index);
         CropSounds.Apply(shared);
 
-        RenderIcon(prefab, shared, bleed, tier);
+        ApplyIcon(shared, bleed, tier);
 
         KyPrefabs.Add(prefab);
         KyResult result = KyItems.Contribute(new KyContribution
@@ -143,68 +140,28 @@ internal static class CropItems
         ModLog.Verbose("CropItems: '" + tier.DisplayName + "' (" + tier.PrefabName + ") registered as tier " + index);
     }
 
-    // Inventory icon: a miniature of the crop (just its mesh + this tier's material), standing upright and then tilted to the right.
-    // The icon camera (KyIcons, same view as Jotunn's) looks along -Z with screen-right = world -X, so rolling the model around Z by a POSITIVE angle tips its top
-    // toward the right of the icon. If this fails the item still works, it just keeps the Club's icon.
-    private static void RenderIcon(GameObject itemPrefab, ItemDrop.ItemData.SharedData shared, SE_RidingCropBleed bleed, CropDef tier)
+    // Inventory icon: a static sprite from the asset bundle (exported in Unity: the crop upright, tilted 45 degrees to the right, in this tier's colour).
+    // Nothing is rendered at runtime (user, 2026-11-30). If the sprite is missing the item still works, it just keeps the Club's icon.
+    private static void ApplyIcon(ItemDrop.ItemData.SharedData shared, SE_RidingCropBleed bleed, CropDef tier)
     {
-        GameObject iconSource = null;
-        try
+        string iconName = tier.AlbedoName.Replace("Albedo", "Icon");
+        Sprite icon;
+        if (!CropAssets.Icons.TryGetValue(iconName, out icon) || icon == null)
         {
-            iconSource = CreateIconSource(itemPrefab) ?? itemPrefab;
-            Sprite icon = KyIcons.Render(new KyIconRequest(iconSource)
-            {
-                Width = 128,
-                Height = 128,
-                Rotation = Quaternion.Euler(0f, 0f, IconTiltDegrees),
-            });
-            if (icon != null)
-            {
-                shared.m_icons = new[] { icon };
-                if (bleed != null)
-                {
-                    bleed.m_icon = icon; // shown in the status list of a bleeding player (PvP)
-                }
-
-                // No separate skill icon exists, so the skill uses the first crop's inventory icon that rendered successfully.
-                // The game reads the icon when it creates the player's Skills object, which happens after this point.
-                CropSkill.SetIcon(icon);
-
-                ModLog.Verbose("CropItems: '" + tier.PrefabName + "' icon rendered (tilt " + IconTiltDegrees + " degrees)");
-            }
-            else
-            {
-                ModLog.Warn("CropItems: icon render returned nothing; '" + tier.PrefabName + "' keeps the Club's icon.");
-            }
-        }
-        catch (Exception ex)
-        {
-            ModLog.Warn("CropItems: icon render failed; '" + tier.PrefabName + "' keeps the Club's icon. " + ex.Message);
-        }
-        finally
-        {
-            if (iconSource != null && iconSource != itemPrefab)
-            {
-                UnityEngine.Object.DestroyImmediate(iconSource);
-            }
-        }
-    }
-
-    // A bare object with only our mesh and the tier's material, no parents and no inherited Club transforms, so the icon always
-    // shows the crop upright (long axis = up) before the tilt is applied. Returns null if the visual is missing.
-    private static GameObject CreateIconSource(GameObject itemPrefab)
-    {
-        if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.CreateIconSource(itemPrefab={itemPrefab})");
-        MeshRenderer visual = itemPrefab.GetComponentsInChildren<MeshRenderer>(true).FirstOrDefault(r => r.gameObject.name == "RidingCropVisual");
-        if (visual == null || CropAssets.Mesh == null)
-        {
-            { if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.CreateIconSource: returns null (line 201) - inputs (itemPrefab={itemPrefab})"); return null; }
+            ModLog.Warn("CropItems: icon '" + iconName + "' is not in the asset bundle; '" + tier.PrefabName + "' keeps the Club's icon (rebuild the bundle in Unity: Valheim > Export RidingCrop icons, then Build Riding Crop Bundle).");
+            return;
         }
 
-        var go = new GameObject("RidingCropIconSource");
-        go.AddComponent<MeshFilter>().sharedMesh = CropAssets.Mesh;
-        go.AddComponent<MeshRenderer>().sharedMaterial = visual.sharedMaterial;
-        { var returnedAt207 = go; if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.CreateIconSource: returns {returnedAt207} (line 207)"); return returnedAt207; }
+        shared.m_icons = new[] { icon };
+        if (bleed != null)
+        {
+            bleed.m_icon = icon; // shown in the status list of a bleeding player (PvP)
+        }
+
+        // No separate skill icon exists, so the skill uses the first crop's inventory icon.
+        // The game reads the icon when it creates the player's Skills object, which happens after this point.
+        CropSkill.SetIcon(icon);
+        ModLog.Verbose("CropItems: '" + tier.PrefabName + "' icon " + icon.name + " from the bundle");
     }
 
     // Every crop deals ONLY blunt damage + a bleed (see CropBalance for the ladder). Valheim has no bleed damage type, so the bleed is a
@@ -264,7 +221,7 @@ internal static class CropItems
             bleed.Configure(damagePerSecond, CropBalance.BleedDurationSeconds);
             bleed.m_name = "Bleeding";
             bleed.m_tooltip = "Bleeding: " + damagePerSecond.ToString("0.#") + " damage per second for " + CropBalance.BleedDurationSeconds.ToString("0.#") + " seconds.";
-            // The icon is filled in once the crop's inventory icon has been rendered (see RenderIcon).
+            // The icon is filled in once the crop's inventory icon is applied (see ApplyIcon).
             if (!KyStatusEffects.Add(bleed))
             {
                 ModLog.Warn("CropItems: KydlCore did not accept the bleed effect '" + bleed.name + "'; '" + tier.PrefabName + "' will not make targets bleed.");

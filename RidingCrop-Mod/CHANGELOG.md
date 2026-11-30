@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.3
+
+### Changed
+- Needs KydlCore 1.2.1 or newer (it checks that no item shows a bare name or a wrong or shared icon).
+
+### Fixed
+- The seven crops had near-identical inventory icons. The icons are now made in Unity, one per crop colour (the crop upright, tilted to the right), packed in the mod's asset bundle and loaded from it. Nothing is rendered while the game runs any more.
+
+### Testing
+- The icon test now also checks that every crop has a real name and description (no `[key]`) and an icon of its own, and that the test run logged no errors.
+
 ## 2.0.2
 
 ### Changed
