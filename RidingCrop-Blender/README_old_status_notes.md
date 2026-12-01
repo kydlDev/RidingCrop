@@ -13,7 +13,7 @@
 
 ## Not done / untested
 - FBX exported (see below) but not imported into Unity 6000.0.75f1 and not tested in Valheim.
-- The BepInEx/Jotunn plugin is not written: I could not read the mesh-replacer template's C# source with the sources
+- The BepInEx plugin is not written: I could not read the mesh-replacer template's C# source with the sources
   I am allowed to use. Send me its main .cs file and the vanilla item you want to replace and I will adapt it.
 - Valheim's own item shader (Custom/Creature) may expect different map packing. Compare with a vanilla item's
   textures once the project is open; if the gloss looks wrong, only `crop_MetalGloss.png` needs repacking.

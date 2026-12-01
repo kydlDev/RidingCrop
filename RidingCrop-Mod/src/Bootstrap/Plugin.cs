@@ -15,7 +15,7 @@ namespace RidingCrop;
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.1")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
-// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, EveryoneMustHave; no Jotunn - MIGRATION_PLAN part 0).
+// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, EveryoneMustHave - MIGRATION_PLAN part 0).
 public class Plugin : BaseUnityPlugin
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.RidingCrop.cfg).
