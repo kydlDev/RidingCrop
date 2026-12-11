@@ -100,7 +100,7 @@ internal static class CropAssets
             ModLog.Warn($"CropAssets: a sound clip is missing from the bundle (rebuild it in Unity: Valheim > Build Riding Crop Bundle). The crops will work, but without their own sound for the missing clip - whoosh={(WhooshClip != null)}, slap={(SlapClip != null)}");
         }
 
-        { var returnedAt94 = Loaded; if (RuleLog.IsOn()) ModLog.Verbose($"CropAssets.Load: returns {returnedAt94} (line 94)"); return returnedAt94; }
+        { var loadResult = Loaded; if (RuleLog.IsOn()) ModLog.Verbose($"CropAssets.Load: returns {loadResult} (line 94)"); return loadResult; }
     }
 
     // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory), 2) the file next to the DLL.
@@ -146,6 +146,6 @@ internal static class CropAssets
             ModLog.Verbose("CropAssets: bundle loaded from " + path);
         }
 
-        { var returnedAt140 = fromFile; if (RuleLog.IsOn()) ModLog.Verbose($"CropAssets.OpenBundle: returns {returnedAt140} (line 140)"); return returnedAt140; }
+        { var openBundle = fromFile; if (RuleLog.IsOn()) ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundle} (line 140)"); return openBundle; }
     }
 }

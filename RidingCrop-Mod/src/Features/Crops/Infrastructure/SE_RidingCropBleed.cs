@@ -80,7 +80,7 @@ public class SE_RidingCropBleed : StatusEffect
     {
         if (character == null)
         {
-            { var returnedAt80 = base.CanAdd(character); if (RuleLog.IsOn()) ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {returnedAt80} (line 80)"); return returnedAt80; }
+            { var canAdd = base.CanAdd(character); if (RuleLog.IsOn()) ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAdd} (line 80)"); return canAdd; }
         }
 
         SEMan seMan = character.GetSEMan();
@@ -98,7 +98,7 @@ public class SE_RidingCropBleed : StatusEffect
             }
         }
 
-        { var returnedAt98 = base.CanAdd(character); if (RuleLog.IsOn()) ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {returnedAt98} (line 98)"); return returnedAt98; }
+        { var canAddResult = base.CanAdd(character); if (RuleLog.IsOn()) ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAddResult} (line 98)"); return canAddResult; }
     }
 
     public override void UpdateStatusEffect(float dt)

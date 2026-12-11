@@ -209,7 +209,7 @@ internal static class CropItems
             + "), stagger " + CropBalance.Stagger(index).ToString("0.#") + ", knockback " + CropBalance.Knockback(index).ToString("0.#")
             + ", stamina " + CropBalance.Stamina(index).ToString("0.#") + ", block armor " + CropBalance.BlockArmor(index).ToString("0.#")
             + ", durability " + maxDurability.ToString("0.#") + " (Club " + clubDurability.ToString("0.#") + ")");
-        { var returnedAt255 = bleed; if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.ApplyBalance: returns {returnedAt255} (line 255)"); return returnedAt255; }
+        { var applyBalance = bleed; if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.ApplyBalance: returns {applyBalance} (line 255)"); return applyBalance; }
     }
 
     private static SE_RidingCropBleed CreateBleed(CropDef tier, float damagePerSecond)
@@ -228,7 +228,7 @@ internal static class CropItems
                 return null;
             }
 
-            { var returnedAt274 = bleed; if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.CreateBleed: returns {returnedAt274} (line 274)"); return returnedAt274; }
+            { var createBleed = bleed; if (RuleLog.IsOn()) ModLog.Verbose($"CropItems.CreateBleed: returns {createBleed} (line 274)"); return createBleed; }
         }
         catch (Exception ex)
         {

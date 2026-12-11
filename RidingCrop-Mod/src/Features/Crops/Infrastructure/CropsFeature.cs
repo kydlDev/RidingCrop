@@ -48,13 +48,13 @@ internal sealed class CropsFeature : IFeature
 
         Running = true;
         ModLog.Verbose($"CropsFeature: started - running={Running}, registered={_registered}");
-        { var returnedAt = Running; if (RuleLog.IsOn()) ModLog.Verbose($"CropsFeature.Start: returns {returnedAt} (line 51)"); return returnedAt; }
+        { var startResult = Running; if (RuleLog.IsOn()) ModLog.Verbose($"CropsFeature.Start: returns {startResult} (line 51)"); return startResult; }
     }
 
     public bool Stop()
     {
         Running = false;
         ModLog.Verbose($"CropsFeature: stopped (items and skill stay until the game restarts) - running={Running}, registered={_registered}");
-        { var returnedAt = !Running; if (RuleLog.IsOn()) ModLog.Verbose($"CropsFeature.Stop: returns {returnedAt} (line 58)"); return returnedAt; }
+        { var stop = !Running; if (RuleLog.IsOn()) ModLog.Verbose($"CropsFeature.Stop: returns {stop} (line 58)"); return stop; }
     }
 }

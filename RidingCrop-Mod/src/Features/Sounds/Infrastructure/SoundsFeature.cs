@@ -23,13 +23,13 @@ internal sealed class SoundsFeature : IFeature
     {
         Running = true;
         ModLog.Verbose("SoundsFeature: started (Running=" + Running + ")");
-        { var returnedAt = Running; if (RuleLog.IsOn()) ModLog.Verbose("SoundsFeature.Start: returns " + returnedAt + " (line 25)"); return returnedAt; }
+        { var startResult = Running; if (RuleLog.IsOn()) ModLog.Verbose("SoundsFeature.Start: returns " + startResult + " (line 25)"); return startResult; }
     }
 
     public bool Stop()
     {
         Running = false;
         ModLog.Verbose($"SoundsFeature: stopped (the sounds on the items change at the next game start) - running={Running}");
-        { var returnedAt = !Running; if (RuleLog.IsOn()) ModLog.Verbose("SoundsFeature.Stop: returns " + returnedAt + " (line 32)"); return returnedAt; }
+        { var stop = !Running; if (RuleLog.IsOn()) ModLog.Verbose("SoundsFeature.Stop: returns " + stop + " (line 32)"); return stop; }
     }
 }

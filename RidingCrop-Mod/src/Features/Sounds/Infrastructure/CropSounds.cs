@@ -145,7 +145,7 @@ internal static class CropSounds
             prepared.hideFlags = HideFlags.DontUnloadUnusedAsset;
             ModLog.Verbose("CropSounds: slap clip '" + source.name + "': peak " + peak.ToString("0.000") + ", amplified x" + gain.ToString("0.00")
                 + ", removed " + (start * 1000f / source.frequency).ToString("0") + " ms of lead-in.");
-            { var returnedAt148 = prepared; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.PrepareClip: returns {returnedAt148} (line 148)"); return returnedAt148; }
+            { var prepareClip = prepared; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.PrepareClip: returns {prepareClip} (line 148)"); return prepareClip; }
         }
         catch (Exception ex)
         {
@@ -159,7 +159,7 @@ internal static class CropSounds
     {
         if (source == null || Mathf.Abs(gain - 1f) < 0.001f)
         {
-            { var returnedAt162 = source; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.ApplyGain: returns {returnedAt162} (line 162)"); return returnedAt162; }
+            { var applyGain = source; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain} (line 162)"); return applyGain; }
         }
 
         try
@@ -184,7 +184,7 @@ internal static class CropSounds
             boosted.hideFlags = HideFlags.DontUnloadUnusedAsset;
             ModLog.Verbose("CropSounds: " + label + ": gain x" + gain.ToString("0.##") + " applied, peak " + peakBefore.ToString("0.000") + " -> " + peakAfter.ToString("0.000")
                 + (limited > 0 ? ", soft limiter touched " + limited + " samples." : ", no limiting needed."));
-            { var returnedAt187 = boosted; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.ApplyGain: returns {returnedAt187} (line 187)"); return returnedAt187; }
+            { var applyGainResult = boosted; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGainResult} (line 187)"); return applyGainResult; }
         }
         catch (Exception ex)
         {
@@ -285,7 +285,7 @@ internal static class CropSounds
         GameObject best = candidates.FirstOrDefault(c => c.name.StartsWith("sfx_", StringComparison.OrdinalIgnoreCase));
         if (best != null)
         {
-            { var returnedAt288 = best; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.FindTemplate: returns {returnedAt288} (line 288)"); return returnedAt288; }
+            { var findTemplate = best; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate} (line 288)"); return findTemplate; }
         }
 
         foreach (string name in new[] { "sfx_club_hit", "sfx_sword_hit", "sfx_sword_swing", "sfx_club_swing" })
@@ -293,18 +293,18 @@ internal static class CropSounds
             GameObject prefab = KyPrefabs.Get(name);
             if (prefab != null && IsSound(prefab))
             {
-                { var returnedAt296 = prefab; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.FindTemplate: returns {returnedAt296} (line 296)"); return returnedAt296; }
+                { var findTemplateResult = prefab; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplateResult} (line 296)"); return findTemplateResult; }
             }
         }
 
-        { var returnedAt300 = candidates.FirstOrDefault(); if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.FindTemplate: returns {returnedAt300} (line 300)"); return returnedAt300; }
+        { var firstOrDefault = candidates.FirstOrDefault(); if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.FindTemplate: returns {firstOrDefault} (line 300)"); return firstOrDefault; }
     }
 
     // Only "sound-only" prefabs count (ZSFX on the root object). Combined effects that also carry particles are left alone.
     private static bool IsSound(GameObject prefab)
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.IsSound(prefab={prefab})");
-        { var returnedAt307 = prefab != null && prefab.GetComponent<ZSFX>() != null; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.IsSound: returns {returnedAt307} (line 307)"); return returnedAt307; }
+        { var isSound = prefab != null && prefab.GetComponent<ZSFX>() != null; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.IsSound: returns {isSound} (line 307)"); return isSound; }
     }
 
     private static bool HasSound(EffectList list)
@@ -320,7 +320,7 @@ internal static class CropSounds
         List<EffectList.EffectData> kept = list == null || list.m_effectPrefabs == null
             ? new List<EffectList.EffectData>()
             : list.m_effectPrefabs.Where(e => e != null && !(e.m_prefab != null && IsSound(e.m_prefab))).ToList();
-        { var returnedAt323 = new EffectList { m_effectPrefabs = kept.ToArray() }; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.WithoutSounds: returns {returnedAt323} (line 323)"); return returnedAt323; }
+        { var withoutSounds = new EffectList { m_effectPrefabs = kept.ToArray() }; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSounds} (line 323)"); return withoutSounds; }
     }
 
     // A copy of the list with our effect added.
@@ -331,7 +331,7 @@ internal static class CropSounds
             ? new List<EffectList.EffectData>()
             : list.m_effectPrefabs.Where(e => e != null).ToList();
         entries.Add(new EffectList.EffectData { m_prefab = prefab, m_enabled = true, m_variant = -1 });
-        { var returnedAt334 = new EffectList { m_effectPrefabs = entries.ToArray() }; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.With: returns {returnedAt334} (line 334)"); return returnedAt334; }
+        { var withResult = new EffectList { m_effectPrefabs = entries.ToArray() }; if (RuleLog.IsOn()) ModLog.Verbose($"CropSounds.With: returns {withResult} (line 334)"); return withResult; }
     }
 
     private static void LogEffects(string label, EffectList list)

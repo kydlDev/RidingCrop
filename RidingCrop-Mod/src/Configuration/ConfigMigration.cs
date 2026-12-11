@@ -33,11 +33,11 @@ internal static class ConfigMigration
         PropertyInfo property = typeof(ConfigFile).GetProperty("OrphanedEntries", Flags);
         if (property != null)
         {
-            { var returnedAt36 = property.GetValue(config, null) as Dictionary<ConfigDefinition, string>; if (RuleLog.IsOn()) ModLog.Verbose($"ConfigMigration.Orphans: returns {returnedAt36} (line 36)"); return returnedAt36; }
+            { var orphansResult = property.GetValue(config, null) as Dictionary<ConfigDefinition, string>; if (RuleLog.IsOn()) ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansResult} (line 36)"); return orphansResult; }
         }
 
         FieldInfo field = typeof(ConfigFile).GetField("OrphanedEntries", Flags);
-        { var returnedAt40 = field == null ? null : field.GetValue(config) as Dictionary<ConfigDefinition, string>; if (RuleLog.IsOn()) ModLog.Verbose($"ConfigMigration.Orphans: returns {returnedAt40} (line 40)"); return returnedAt40; }
+        { var orphansValue = field == null ? null : field.GetValue(config) as Dictionary<ConfigDefinition, string>; if (RuleLog.IsOn()) ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansValue} (line 40)"); return orphansValue; }
     }
 
     private static bool Import(ConfigFile config, string oldKey, ConfigEntry<bool> target)
