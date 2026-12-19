@@ -8,7 +8,7 @@ Author: **kydldev**
 
 ## Requirements
 
-- BepInEx and [KydlCore](https://valheim.thunderstore.io/package/KydlDev/KydlCore/) 1.2.0 or newer.
+- BepInEx and [KydlCore](https://valheim.thunderstore.io/package/KydlDev/KydlCore/) 1.3.0 or newer.
 - Every player on a server needs the mod installed, at the **same version** (see Multiplayer).
 
 ## Features
