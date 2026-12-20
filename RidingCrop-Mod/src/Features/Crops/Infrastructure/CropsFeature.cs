@@ -22,7 +22,13 @@ internal sealed class CropsFeature : IFeature
 
     public bool IsEnabled()
     {
-        return ModSettings.CropsOn;
+        bool isEnabled = ModSettings.CropsOn;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropsFeature.IsEnabled: returns {isEnabled} (line 26)");
+        }
+
+        return isEnabled;
     }
 
     public bool Start()
@@ -35,15 +41,13 @@ internal sealed class CropsFeature : IFeature
                     $"CropsFeature: switched on after startup - the crops and the skill are added at the next game " +
                     $"start - inStartup={Plugin.InStartup}, registered={_registered}");
                 Running = true;
+                if (RuleLog.IsOn())
                 {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose("CropsFeature.Start: returns true because the game is past startup (InStartup=" +
-                                       Plugin.InStartup + ", registered=" + _registered + ") (line 32)");
-                    }
-
-                    return true;
+                    ModLog.Verbose("CropsFeature.Start: returns true because the game is past startup (InStartup=" +
+                                   Plugin.InStartup + ", registered=" + _registered + ") (line 32)");
                 }
+
+                return true;
             }
 
             _registered = true;
@@ -52,16 +56,14 @@ internal sealed class CropsFeature : IFeature
                 ModLog.Error(
                     $"CropsFeature: the crops were NOT added because the asset bundle could not be loaded - " +
                     $"registered={_registered}");
+                if (RuleLog.IsOn())
                 {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose(
-                            $"CropsFeature.Start: returns false because the asset bundle could not be loaded " +
-                            $"(registered={_registered}) (line 39)");
-                    }
-
-                    return false;
+                    ModLog.Verbose(
+                        $"CropsFeature.Start: returns false because the asset bundle could not be loaded " +
+                        $"(registered={_registered}) (line 39)");
                 }
+
+                return false;
             }
 
             // Skills must be registered before the game creates its Skills object, so do it here and not in the prefab
@@ -75,15 +77,19 @@ internal sealed class CropsFeature : IFeature
 
         Running = true;
         ModLog.Verbose($"CropsFeature: started - running={Running}, registered={_registered}");
+        bool startResult = Running;
+        if (RuleLog.IsOn())
         {
-            bool startResult = Running;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropsFeature.Start: returns {startResult} (line 51)");
-            }
-
-            return startResult;
+            ModLog.Verbose($"CropsFeature.Start: returns {startResult} (line 83)");
         }
+
+        bool startValue = startResult;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropsFeature.Start: returns {startValue} (line 86)");
+        }
+
+        return startValue;
     }
 
     public bool Stop()
@@ -92,14 +98,18 @@ internal sealed class CropsFeature : IFeature
         ModLog.Verbose(
             $"CropsFeature: stopped (items and skill stay until the game restarts) - running={Running}, " +
             $"registered={_registered}");
+        bool stop = !Running;
+        if (RuleLog.IsOn())
         {
-            bool stop = !Running;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropsFeature.Stop: returns {stop} (line 58)");
-            }
-
-            return stop;
+            ModLog.Verbose($"CropsFeature.Stop: returns {stop} (line 100)");
         }
+
+        bool stopResult = stop;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropsFeature.Stop: returns {stopResult} (line 103)");
+        }
+
+        return stopResult;
     }
 }

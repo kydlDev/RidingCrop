@@ -61,26 +61,33 @@ internal static class ModSettings
             bool b;
             if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
             {
+                bool old = b;
+                if (RuleLog.IsOn())
                 {
-                    bool old = b;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ModSettings.Old: returns {old} (line 55)");
-                    }
-
-                    return old;
+                    ModLog.Verbose($"ModSettings.Old: returns {old} (line 68)");
                 }
+
+                bool oldResult = old;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"ModSettings.Old: returns {oldResult} (line 71)");
+                }
+
+                return oldResult;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSettings.Old: returns true (line 59) - inputs (c={c})");
-            }
-
-            return true;
+            ModLog.Verbose($"ModSettings.Old: returns true (line 79) - inputs (c={c})");
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModSettings.Old: returns true (line 82) - inputs (c={c})");
+        }
+
+        return true;
     }
 
     /// <summary>Binds every entry. Called once, first thing after the log is ready.</summary>

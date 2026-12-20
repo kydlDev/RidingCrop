@@ -1,6 +1,7 @@
-﻿using BepInEx.Configuration;
+using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.ServerSync;
+using RidingCrop.Core;
 
 namespace RidingCrop.Configuration;
 
@@ -36,7 +37,13 @@ internal static class ModSync
         ModLog.Verbose(
             $"ModSync.Share: [{entry.Definition.Section}] {entry.Definition.Key} is decided by the server (mod " +
             $"version {Plugin.ModVersion})");
-        return shared;
+        ConfigEntry<T> share = shared;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModSync.Share: returns {share} (line 40)");
+        }
+
+        return share;
     }
 
     /// <summary>

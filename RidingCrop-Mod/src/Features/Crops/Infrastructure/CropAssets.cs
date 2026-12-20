@@ -52,16 +52,14 @@ internal static class CropAssets
         AssetBundle bundle = OpenBundle();
         if (bundle == null)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        "CropAssets.Load: returns false because the asset bundle could not be opened (bundle=" +
-                        (bundle != null) + ") (line 45)");
-                }
-
-                return false;
+                ModLog.Verbose(
+                    "CropAssets.Load: returns false because the asset bundle could not be opened (bundle=" +
+                    (bundle != null) + ") (line 45)");
             }
+
+            return false;
         }
 
         try
@@ -129,15 +127,19 @@ internal static class CropAssets
                 $"whoosh={WhooshClip != null}, slap={SlapClip != null}");
         }
 
+        bool loadResult = Loaded;
+        if (RuleLog.IsOn())
         {
-            bool loadResult = Loaded;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropAssets.Load: returns {loadResult} (line 94)");
-            }
-
-            return loadResult;
+            ModLog.Verbose($"CropAssets.Load: returns {loadResult} (line 136)");
         }
+
+        bool loadValue = loadResult;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropAssets.Load: returns {loadValue} (line 139)");
+        }
+
+        return loadValue;
     }
 
     // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory), 2) the file next to the
@@ -162,7 +164,13 @@ internal static class CropAssets
                     {
                         ModLog.Verbose("CropAssets: bundle '" + BundleName + "' loaded from the DLL (" +
                                        b.GetAllAssetNames().Length + " asset(s))");
-                        return b;
+                        AssetBundle openBundleResult = b;
+                        if (RuleLog.IsOn())
+                        {
+                            ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundleResult} (line 165)");
+                        }
+
+                        return openBundleResult;
                     }
 
                     ModLog.Warn("CropAssets: the embedded bundle '" + res + "' could not be loaded");
@@ -189,14 +197,18 @@ internal static class CropAssets
             ModLog.Verbose("CropAssets: bundle loaded from " + path);
         }
 
+        AssetBundle openBundle = fromFile;
+        if (RuleLog.IsOn())
         {
-            AssetBundle openBundle = fromFile;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundle} (line 140)");
-            }
-
-            return openBundle;
+            ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundle} (line 196)");
         }
+
+        AssetBundle openBundleValue = openBundle;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundleValue} (line 199)");
+        }
+
+        return openBundleValue;
     }
 }

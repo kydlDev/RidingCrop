@@ -37,10 +37,9 @@ public class PatchTargetsTests
     {
         public List<TypeReference> Args;
 
-        public int
-            // HarmonyLib.MethodType: 0 Normal, 1 Getter, 2 Setter, 3 Constructor, 4 StaticConstructor, 5 Enumerator, 6
-            // Async
-            Kind;
+        // HarmonyLib.MethodType: 0 Normal, 1 Getter, 2 Setter, 3 Constructor, 4 StaticConstructor, 5 Enumerator, 6
+        // Async
+        public int Kind;
 
         public string Method;
         public TypeReference Type;
@@ -49,7 +48,9 @@ public class PatchTargetsTests
         {
             return new Target
             {
-                Type = over.Type ?? Type, Method = over.Method ?? Method, Args = over.Args ?? Args,
+                Type = over.Type ?? Type,
+                Method = over.Method ?? Method,
+                Args = over.Args ?? Args,
                 Kind = over.Kind != 0 ? over.Kind : Kind
             };
         }

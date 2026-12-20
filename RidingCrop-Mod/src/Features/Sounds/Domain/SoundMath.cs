@@ -40,10 +40,18 @@ internal static class SoundMath
             float peakResult = peak;
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"SoundMath.Peak: returns {peakResult} (line 32)");
+                RuleLog.Verbose($"SoundMath.Peak: returns {peakResult} (line 43)");
             }
 
-            return peakResult;
+            {
+                float peakValue = peakResult;
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose($"SoundMath.Peak: returns {peakValue} (line 46)");
+                }
+
+                return peakValue;
+            }
         }
     }
 
@@ -72,10 +80,18 @@ internal static class SoundMath
                     int onsetFrameResult = i / channels;
                     if (RuleLog.IsOn())
                     {
-                        RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameResult} (line 49)");
+                        RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameResult} (line 75)");
                     }
 
-                    return onsetFrameResult;
+                    {
+                        int onsetFrameValue = onsetFrameResult;
+                        if (RuleLog.IsOn())
+                        {
+                            RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameValue} (line 78)");
+                        }
+
+                        return onsetFrameValue;
+                    }
                 }
             }
         }
@@ -84,11 +100,20 @@ internal static class SoundMath
             if (RuleLog.IsOn())
             {
                 RuleLog.Verbose(
-                    $"SoundMath.OnsetFrame: returns 0 (line 53) - inputs (data={data}, channels={channels}, " +
+                    $"SoundMath.OnsetFrame: returns 0 (line 87) - inputs (data={data}, channels={channels}, " +
                     $"peak={peak}, fraction={fraction})");
             }
 
-            return 0;
+            {
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose(
+                        $"SoundMath.OnsetFrame: returns 0 (line 91) - inputs (data={data}, channels={channels}, " +
+                        $"peak={peak}, fraction={fraction})");
+                }
+
+                return 0;
+            }
         }
     }
 
@@ -104,10 +129,18 @@ internal static class SoundMath
             int max = Math.Max(0, onsetFrame - frequency / 200);
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"SoundMath.StartFrame: returns {max} (line 60)");
+                RuleLog.Verbose($"SoundMath.StartFrame: returns {max} (line 107)");
             }
 
-            return max;
+            {
+                int startFrameResult = max;
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose($"SoundMath.StartFrame: returns {startFrameResult} (line 110)");
+                }
+
+                return startFrameResult;
+            }
         }
     }
 
@@ -123,10 +156,18 @@ internal static class SoundMath
             float max = Math.Max(1f, 0.98f / peak);
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"SoundMath.NormalizeGain: returns {max} (line 67)");
+                RuleLog.Verbose($"SoundMath.NormalizeGain: returns {max} (line 126)");
             }
 
-            return max;
+            {
+                float normalizeGain = max;
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose($"SoundMath.NormalizeGain: returns {normalizeGain} (line 129)");
+                }
+
+                return normalizeGain;
+            }
         }
     }
 
@@ -169,10 +210,18 @@ internal static class SoundMath
             float[] trimAndNormalize = output;
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalize} (line 95)");
+                RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalize} (line 172)");
             }
 
-            return trimAndNormalize;
+            {
+                float[] trimAndNormalizeResult = trimAndNormalize;
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalizeResult} (line 175)");
+                }
+
+                return trimAndNormalizeResult;
+            }
         }
     }
 
@@ -194,10 +243,18 @@ internal static class SoundMath
                 float softLimit = amplified;
                 if (RuleLog.IsOn())
                 {
-                    RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit} (line 107)");
+                    RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit} (line 197)");
                 }
 
-                return softLimit;
+                {
+                    float softLimitValue = softLimit;
+                    if (RuleLog.IsOn())
+                    {
+                        RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitValue} (line 200)");
+                    }
+
+                    return softLimitValue;
+                }
             }
         }
 
@@ -206,10 +263,18 @@ internal static class SoundMath
             float softLimitResult = LimiterKnee + headroom * (float)Math.Tanh((amplified - LimiterKnee) / headroom);
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitResult} (line 111)");
+                RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitResult} (line 209)");
             }
 
-            return softLimitResult;
+            {
+                float softLimit2 = softLimitResult;
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit2} (line 212)");
+                }
+
+                return softLimit2;
+            }
         }
     }
 

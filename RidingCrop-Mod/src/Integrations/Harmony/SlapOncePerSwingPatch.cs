@@ -29,10 +29,18 @@ internal static class SlapOncePerSwingPatch
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SlapOncePerSwingPatch.Prefix:27", 2d,
-                        $"SlapOncePerSwingPatch.Prefix: returns (line 27) - inputs (__instance={__instance})");
+                        $"SlapOncePerSwingPatch.Prefix: returns (line 32) - inputs (__instance={__instance})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Every("SlapOncePerSwingPatch.Prefix:35", 2d,
+                            $"SlapOncePerSwingPatch.Prefix: returns (line 35) - inputs (__instance={__instance})");
+                    }
+
+                    return;
+                }
             }
         }
 
@@ -44,10 +52,18 @@ internal static class SlapOncePerSwingPatch
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SlapOncePerSwingPatch.Prefix:34", 2d,
-                        $"SlapOncePerSwingPatch.Prefix: returns (line 34) - inputs (__instance={__instance})");
+                        $"SlapOncePerSwingPatch.Prefix: returns (line 47) - inputs (__instance={__instance})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Every("SlapOncePerSwingPatch.Prefix:50", 2d,
+                            $"SlapOncePerSwingPatch.Prefix: returns (line 50) - inputs (__instance={__instance})");
+                    }
+
+                    return;
+                }
             }
         }
 

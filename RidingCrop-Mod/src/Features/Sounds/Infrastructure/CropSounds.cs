@@ -44,7 +44,14 @@ internal static class CropSounds
                         $"(line 36)");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.Apply: returns (line 47) - inputs (shared={shared})");
+                    }
+
+                    return;
+                }
             }
         }
 
@@ -92,10 +99,17 @@ internal static class CropSounds
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.Prepare: returns (line 80) - inputs (shared={shared})");
+                    ModLog.Verbose($"CropSounds.Prepare: returns (line 95) - inputs (shared={shared})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.Prepare: returns (line 98) - inputs (shared={shared})");
+                    }
+
+                    return;
+                }
             }
         }
 
@@ -105,10 +119,17 @@ internal static class CropSounds
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.Prepare: returns (line 86) - inputs (shared={shared})");
+                    ModLog.Verbose($"CropSounds.Prepare: returns (line 108) - inputs (shared={shared})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.Prepare: returns (line 111) - inputs (shared={shared})");
+                    }
+
+                    return;
+                }
             }
         }
 
@@ -131,7 +152,14 @@ internal static class CropSounds
                         $"(template={template != null}) (line 98)");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.Prepare: returns (line 134) - inputs (shared={shared})");
+                    }
+
+                    return;
+                }
             }
         }
 
@@ -189,10 +217,18 @@ internal static class CropSounds
                 AudioClip prepareClip = prepared;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.PrepareClip: returns {prepareClip} (line 148)");
+                    ModLog.Verbose($"CropSounds.PrepareClip: returns {prepareClip} (line 192)");
                 }
 
-                return prepareClip;
+                {
+                    AudioClip prepareClipResult = prepareClip;
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.PrepareClip: returns {prepareClipResult} (line 195)");
+                    }
+
+                    return prepareClipResult;
+                }
             }
         }
         catch (Exception ex)
@@ -211,10 +247,18 @@ internal static class CropSounds
                 AudioClip applyGain = source;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain} (line 162)");
+                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain} (line 214)");
                 }
 
-                return applyGain;
+                {
+                    AudioClip applyGainValue = applyGain;
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGainValue} (line 217)");
+                    }
+
+                    return applyGainValue;
+                }
             }
         }
 
@@ -228,7 +272,15 @@ internal static class CropSounds
             {
                 ModLog.Warn("CropSounds: " + label + ": clip '" + source.name +
                             "' could not be read, so the gain was NOT applied.");
-                return source;
+                {
+                    AudioClip applyGain2 = source;
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain2} (line 231)");
+                    }
+
+                    return applyGain2;
+                }
             }
 
             float peakBefore;
@@ -248,17 +300,33 @@ internal static class CropSounds
                 AudioClip applyGainResult = boosted;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGainResult} (line 187)");
+                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGainResult} (line 251)");
                 }
 
-                return applyGainResult;
+                {
+                    AudioClip applyGain3 = applyGainResult;
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain3} (line 254)");
+                    }
+
+                    return applyGain3;
+                }
             }
         }
         catch (Exception ex)
         {
             ModLog.Warn("CropSounds: " + label + ": the gain could not be applied (" + ex.Message +
                         "); using the clip unchanged.");
-            return source;
+            {
+                AudioClip applyGain4 = source;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain4} (line 261)");
+                }
+
+                return applyGain4;
+            }
         }
     }
 
@@ -368,10 +436,18 @@ internal static class CropSounds
                 GameObject findTemplate = best;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate} (line 288)");
+                    ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate} (line 371)");
                 }
 
-                return findTemplate;
+                {
+                    GameObject findTemplateValue = findTemplate;
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplateValue} (line 374)");
+                    }
+
+                    return findTemplateValue;
+                }
             }
         }
 
@@ -384,10 +460,18 @@ internal static class CropSounds
                     GameObject findTemplateResult = prefab;
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplateResult} (line 296)");
+                        ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplateResult} (line 387)");
                     }
 
-                    return findTemplateResult;
+                    {
+                        GameObject findTemplate2 = findTemplateResult;
+                        if (RuleLog.IsOn())
+                        {
+                            ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate2} (line 390)");
+                        }
+
+                        return findTemplate2;
+                    }
                 }
             }
         }
@@ -396,10 +480,18 @@ internal static class CropSounds
             GameObject firstOrDefault = candidates.FirstOrDefault();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CropSounds.FindTemplate: returns {firstOrDefault} (line 300)");
+                ModLog.Verbose($"CropSounds.FindTemplate: returns {firstOrDefault} (line 399)");
             }
 
-            return firstOrDefault;
+            {
+                GameObject findTemplate3 = firstOrDefault;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate3} (line 402)");
+                }
+
+                return findTemplate3;
+            }
         }
     }
 
@@ -416,10 +508,18 @@ internal static class CropSounds
             bool isSound = prefab != null && prefab.GetComponent<ZSFX>() != null;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CropSounds.IsSound: returns {isSound} (line 307)");
+                ModLog.Verbose($"CropSounds.IsSound: returns {isSound} (line 419)");
             }
 
-            return isSound;
+            {
+                bool isSoundResult = isSound;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"CropSounds.IsSound: returns {isSoundResult} (line 422)");
+                }
+
+                return isSoundResult;
+            }
         }
     }
 
@@ -449,10 +549,18 @@ internal static class CropSounds
             var withoutSounds = new EffectList { m_effectPrefabs = kept.ToArray() };
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSounds} (line 323)");
+                ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSounds} (line 452)");
             }
 
-            return withoutSounds;
+            {
+                EffectList withoutSoundsResult = withoutSounds;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSoundsResult} (line 455)");
+                }
+
+                return withoutSoundsResult;
+            }
         }
     }
 
@@ -472,10 +580,18 @@ internal static class CropSounds
             var withResult = new EffectList { m_effectPrefabs = entries.ToArray() };
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CropSounds.With: returns {withResult} (line 334)");
+                ModLog.Verbose($"CropSounds.With: returns {withResult} (line 475)");
             }
 
-            return withResult;
+            {
+                EffectList withValue = withResult;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"CropSounds.With: returns {withValue} (line 478)");
+                }
+
+                return withValue;
+            }
         }
     }
 
@@ -486,10 +602,18 @@ internal static class CropSounds
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.LogEffects: returns (line 341) - inputs (label={label}, list={list})");
+                    ModLog.Verbose($"CropSounds.LogEffects: returns (line 489) - inputs (label={label}, list={list})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose(
+                            $"CropSounds.LogEffects: returns (line 492) - inputs (label={label}, list={list})");
+                    }
+
+                    return;
+                }
             }
         }
 

@@ -1,6 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;
+using RidingCrop.Core;
 
 namespace RidingCrop;
 
@@ -35,7 +36,16 @@ internal static class PatchInstaller
                 "PatchInstaller: Harmony PatchAll failed - the slap may play twice when a swing hits several " +
                 "targets. " +
                 e.GetType().Name + ": " + e.Message);
-            return false;
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose(
+                        $"PatchInstaller.Apply: returns false (line 39) - inputs (harmony={harmony}, " +
+                        $"assembly={assembly})");
+                }
+
+                return false;
+            }
         }
     }
 }

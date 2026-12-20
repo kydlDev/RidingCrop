@@ -19,15 +19,13 @@ public class RidingCropSoundProbe : MonoBehaviour
     {
         if (!ModSettings.DebugOn)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose("RidingCropSoundProbe.OnEnable: returns because the debug log is off (DebugOn=" +
-                                   ModSettings.DebugOn + ", label=" + Label + ") (line 22)");
-                }
-
-                return;
+                ModLog.Verbose("RidingCropSoundProbe.OnEnable: returns because the debug log is off (DebugOn=" +
+                               ModSettings.DebugOn + ", label=" + Label + ") (line 22)");
             }
+
+            return;
         }
 
         ModLog.Verbose("[sound] frame " + Time.frameCount + ": '" + Label + "' spawned at " + transform.position + ".");

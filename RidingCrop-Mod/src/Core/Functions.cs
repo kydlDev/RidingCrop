@@ -18,14 +18,18 @@ internal static class Functions
             RuleLog.Verbose($"Functions.IsOn(enableAll={enableAll}, own={own})");
         }
 
+        bool isOn = enableAll && own;
+        if (RuleLog.IsOn())
         {
-            bool isOn = enableAll && own;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"Functions.IsOn: returns {isOn} (line 14)");
-            }
-
-            return isOn;
+            RuleLog.Verbose($"Functions.IsOn: returns {isOn} (line 25)");
         }
+
+        bool isOnResult = isOn;
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("Functions.IsOn:28", 2d, $"Functions.IsOn: returns {isOnResult} (line 28)");
+        }
+
+        return isOnResult;
     }
 }

@@ -20,22 +20,32 @@ internal sealed class SoundsFeature : IFeature
 
     public bool IsEnabled()
     {
-        return ModSettings.SoundsOn;
+        bool isEnabled = ModSettings.SoundsOn;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SoundsFeature.IsEnabled: returns {isEnabled} (line 24)");
+        }
+
+        return isEnabled;
     }
 
     public bool Start()
     {
         Running = true;
         ModLog.Verbose("SoundsFeature: started (Running=" + Running + ")");
+        bool startResult = Running;
+        if (RuleLog.IsOn())
         {
-            bool startResult = Running;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose("SoundsFeature.Start: returns " + startResult + " (line 25)");
-            }
-
-            return startResult;
+            ModLog.Verbose("SoundsFeature.Start: returns " + startResult + " (line 35)");
         }
+
+        bool startValue = startResult;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SoundsFeature.Start: returns {startValue} (line 38)");
+        }
+
+        return startValue;
     }
 
     public bool Stop()
@@ -43,14 +53,18 @@ internal sealed class SoundsFeature : IFeature
         Running = false;
         ModLog.Verbose(
             $"SoundsFeature: stopped (the sounds on the items change at the next game start) - running={Running}");
+        bool stop = !Running;
+        if (RuleLog.IsOn())
         {
-            bool stop = !Running;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose("SoundsFeature.Stop: returns " + stop + " (line 32)");
-            }
-
-            return stop;
+            ModLog.Verbose("SoundsFeature.Stop: returns " + stop + " (line 51)");
         }
+
+        bool stopResult = stop;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SoundsFeature.Stop: returns {stopResult} (line 54)");
+        }
+
+        return stopResult;
     }
 }

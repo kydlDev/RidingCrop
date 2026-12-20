@@ -39,16 +39,14 @@ internal static class CropItems
         if (_done)
         {
             ModLog.Verbose($"CropItems.AddAll: already done, nothing to repeat - items={Items.Count}");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"CropItems.AddAll: returns because the crops were already added (done={_done}, " +
-                        $"items={Items.Count}) (line 43)");
-                }
-
-                return;
+                ModLog.Verbose(
+                    $"CropItems.AddAll: returns because the crops were already added (done={_done}, " +
+                    $"items={Items.Count}) (line 43)");
             }
+
+            return;
         }
 
         _done = true;
@@ -93,7 +91,13 @@ internal static class CropItems
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropItems.StationName: returns \"forge\" (line 78) - inputs (station={station})");
+                    ModLog.Verbose($"CropItems.StationName: returns \"forge\" (line 96) - inputs (station={station})");
+                }
+
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose(
+                        $"CropItems.StationName: returns \"forge\" (line 99) - inputs (station={station})");
                 }
 
                 return "forge";
@@ -103,7 +107,13 @@ internal static class CropItems
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
-                        $"CropItems.StationName: returns \"blackforge\" (line 79) - inputs (station={station})");
+                        $"CropItems.StationName: returns \"blackforge\" (line 106) - inputs (station={station})");
+                }
+
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose(
+                        $"CropItems.StationName: returns \"blackforge\" (line 109) - inputs (station={station})");
                 }
 
                 return "blackforge";
@@ -113,7 +123,14 @@ internal static class CropItems
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
-                        $"CropItems.StationName: returns \"piece_workbench\" (line 80) - inputs (station={station})");
+                        $"CropItems.StationName: returns \"piece_workbench\" (line 116) - inputs (station={station})");
+                }
+
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose(
+                        $"CropItems.StationName: returns \"piece_workbench\" (line 119) - inputs " +
+                        $"(station={station})");
                 }
 
                 return "piece_workbench";
@@ -128,6 +145,11 @@ internal static class CropItems
         {
             ModLog.Error("CropItems: skipping '" + tier.PrefabName + "' (tier " + index + "): texture '" +
                          tier.AlbedoName + "' is not in the asset bundle.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"CropItems.AddTier: returns (line 131) - inputs (tier={tier}, index={index})");
+            }
+
             return;
         }
 
@@ -135,7 +157,9 @@ internal static class CropItems
             .Select(i => new KyResource(i.Item, i.Amount) { AmountPerLevel = i.UpgradeAmount }).ToArray();
         var recipe = new KyRecipe
         {
-            CraftingStation = StationName(tier.Station), MinStationLevel = tier.StationLevel, Amount = 1,
+            CraftingStation = StationName(tier.Station),
+            MinStationLevel = tier.StationLevel,
+            Amount = 1,
             Resources = requirements
         };
 
@@ -145,6 +169,11 @@ internal static class CropItems
         {
             ModLog.Error("CropItems: could not clone vanilla prefab '" + CropTable.VanillaBasePrefab + "' (prefab=" +
                          (prefab != null) + "). '" + tier.PrefabName + "' not added.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"CropItems.AddTier: returns (line 148) - inputs (tier={tier}, index={index})");
+            }
+
             return;
         }
 
@@ -205,6 +234,13 @@ internal static class CropItems
             ModLog.Warn("CropItems: icon '" + iconName + "' is not in the asset bundle; '" + tier.PrefabName +
                         "' keeps the Club's icon (rebuild the bundle in Unity: Valheim > Export RidingCrop icons, " +
                         "then Build Riding Crop Bundle).");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose(
+                    $"CropItems.ApplyIcon: returns (line 208) - inputs (shared={shared}, bleed={bleed}, " +
+                    $"tier={tier})");
+            }
+
             return;
         }
 
@@ -271,15 +307,19 @@ internal static class CropItems
                        CropBalance.BlockArmor(index).ToString("0.#")
                        + ", durability " + maxDurability.ToString("0.#") + " (Club " + clubDurability.ToString("0.#") +
                        ")");
+        SE_RidingCropBleed applyBalance = bleed;
+        if (RuleLog.IsOn())
         {
-            SE_RidingCropBleed applyBalance = bleed;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropItems.ApplyBalance: returns {applyBalance} (line 255)");
-            }
-
-            return applyBalance;
+            ModLog.Verbose($"CropItems.ApplyBalance: returns {applyBalance} (line 278)");
         }
+
+        SE_RidingCropBleed applyBalanceResult = applyBalance;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropItems.ApplyBalance: returns {applyBalanceResult} (line 281)");
+        }
+
+        return applyBalanceResult;
     }
 
     private static SE_RidingCropBleed CreateBleed(CropDef tier, float damagePerSecond)
@@ -297,18 +337,29 @@ internal static class CropItems
             {
                 ModLog.Warn("CropItems: KydlCore did not accept the bleed effect '" + bleed.name + "'; '" +
                             tier.PrefabName + "' will not make targets bleed.");
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose(
+                        $"CropItems.CreateBleed: returns null (line 300) - inputs (tier={tier}, " +
+                        $"damagePerSecond={damagePerSecond})");
+                }
+
                 return null;
             }
 
+            SE_RidingCropBleed createBleed = bleed;
+            if (RuleLog.IsOn())
             {
-                SE_RidingCropBleed createBleed = bleed;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropItems.CreateBleed: returns {createBleed} (line 274)");
-                }
-
-                return createBleed;
+                ModLog.Verbose($"CropItems.CreateBleed: returns {createBleed} (line 307)");
             }
+
+            SE_RidingCropBleed createBleedResult = createBleed;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"CropItems.CreateBleed: returns {createBleedResult} (line 310)");
+            }
+
+            return createBleedResult;
         }
         catch (Exception ex)
         {
@@ -325,6 +376,12 @@ internal static class CropItems
         {
             ModLog.Error("CropItems: the cloned prefab for '" + tier.PrefabName +
                          "' has no MeshFilter/MeshRenderer to swap.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose(
+                    $"CropItems.ApplyVisuals: returns (line 328) - inputs (prefab={prefab}, tier={tier})");
+            }
+
             return;
         }
 
@@ -333,6 +390,12 @@ internal static class CropItems
         {
             ModLog.Error("CropItems: texture '" + tier.AlbedoName + "' for '" + tier.PrefabName +
                          "' is missing; visuals not applied.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose(
+                    $"CropItems.ApplyVisuals: returns (line 336) - inputs (prefab={prefab}, tier={tier})");
+            }
+
             return;
         }
 
@@ -411,16 +474,21 @@ internal static class CropItems
         {
             material.SetTexture(property, null);
             material.DisableKeyword(keyword);
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"CropItems.SetTexture: returns (line 367) - inputs (material={material}, " +
-                        $"property={property}, texture={texture}, keyword={keyword})");
-                }
-
-                return;
+                ModLog.Verbose(
+                    $"CropItems.SetTexture: returns (line 418) - inputs (material={material}, " +
+                    $"property={property}, texture={texture}, keyword={keyword})");
             }
+
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose(
+                    $"CropItems.SetTexture: returns (line 422) - inputs (material={material}, " +
+                    $"property={property}, texture={texture}, keyword={keyword})");
+            }
+
+            return;
         }
 
         material.SetTexture(property, texture);

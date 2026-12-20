@@ -42,28 +42,36 @@ internal static class ConfigMigration
         PropertyInfo property = typeof(ConfigFile).GetProperty("OrphanedEntries", Flags);
         if (property != null)
         {
+            var orphansResult = property.GetValue(config, null) as Dictionary<ConfigDefinition, string>;
+            if (RuleLog.IsOn())
             {
-                var orphansResult = property.GetValue(config, null) as Dictionary<ConfigDefinition, string>;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansResult} (line 36)");
-                }
-
-                return orphansResult;
+                ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansResult} (line 49)");
             }
+
+            Dictionary<ConfigDefinition, string> orphans2 = orphansResult;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ConfigMigration.Orphans: returns {orphans2} (line 52)");
+            }
+
+            return orphans2;
         }
 
         FieldInfo field = typeof(ConfigFile).GetField("OrphanedEntries", Flags);
+        Dictionary<ConfigDefinition, string> orphansValue =
+            field == null ? null : field.GetValue(config) as Dictionary<ConfigDefinition, string>;
+        if (RuleLog.IsOn())
         {
-            Dictionary<ConfigDefinition, string> orphansValue =
-                field == null ? null : field.GetValue(config) as Dictionary<ConfigDefinition, string>;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansValue} (line 40)");
-            }
-
-            return orphansValue;
+            ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansValue} (line 62)");
         }
+
+        Dictionary<ConfigDefinition, string> orphans3 = orphansValue;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ConfigMigration.Orphans: returns {orphans3} (line 65)");
+        }
+
+        return orphans3;
     }
 
     private static bool Import(ConfigFile config, string oldKey, ConfigEntry<bool> target)
@@ -73,16 +81,21 @@ internal static class ConfigMigration
         string text;
         if (orphans == null || !orphans.TryGetValue(def, out text))
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"ConfigMigration.Import: returns false (line 50) - inputs (config={config}, " +
-                        $"oldKey={oldKey}, target={target})");
-                }
-
-                return false;
+                ModLog.Verbose(
+                    $"ConfigMigration.Import: returns false (line 80) - inputs (config={config}, " +
+                    $"oldKey={oldKey}, target={target})");
             }
+
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose(
+                    $"ConfigMigration.Import: returns false (line 84) - inputs (config={config}, " +
+                    $"oldKey={oldKey}, target={target})");
+            }
+
+            return false;
         }
 
         orphans.Remove(def);
@@ -94,15 +107,20 @@ internal static class ConfigMigration
                         target.Definition.Section + "] " + target.Definition.Key);
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"ConfigMigration.Import: returns true (line 61) - inputs (config={config}, oldKey={oldKey}, " +
-                    $"target={target})");
-            }
-
-            return true;
+            ModLog.Verbose(
+                $"ConfigMigration.Import: returns true (line 101) - inputs (config={config}, oldKey={oldKey}, " +
+                $"target={target})");
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"ConfigMigration.Import: returns true (line 105) - inputs (config={config}, " +
+                $"oldKey={oldKey}, target={target})");
+        }
+
+        return true;
     }
 }

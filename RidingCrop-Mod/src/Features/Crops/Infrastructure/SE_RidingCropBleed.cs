@@ -99,10 +99,18 @@ public class SE_RidingCropBleed : StatusEffect
                 bool canAdd = base.CanAdd(character);
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAdd} (line 80)");
+                    ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAdd} (line 102)");
                 }
 
-                return canAdd;
+                {
+                    bool canAddValue = canAdd;
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAddValue} (line 105)");
+                    }
+
+                    return canAddValue;
+                }
             }
         }
 
@@ -117,7 +125,16 @@ public class SE_RidingCropBleed : StatusEffect
                 {
                     ModLog.Verbose("[bleed] '" + name + "' not applied to '" + character.name + "': '" + other.name +
                                    "' is still bleeding.");
-                    return false;
+                    {
+                        if (RuleLog.IsOn())
+                        {
+                            ModLog.Verbose(
+                                $"SE_RidingCropBleed.CanAdd: returns false (line 120) - inputs " +
+                                $"(character={character})");
+                        }
+
+                        return false;
+                    }
                 }
             }
         }
@@ -126,10 +143,18 @@ public class SE_RidingCropBleed : StatusEffect
             bool canAddResult = base.CanAdd(character);
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAddResult} (line 98)");
+                ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAddResult} (line 129)");
             }
 
-            return canAddResult;
+            {
+                bool canAdd2 = canAddResult;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAdd2} (line 132)");
+                }
+
+                return canAdd2;
+            }
         }
     }
 
@@ -141,10 +166,17 @@ public class SE_RidingCropBleed : StatusEffect
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 106) - inputs (dt={dt})");
+                    ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 144) - inputs (dt={dt})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 147) - inputs (dt={dt})");
+                    }
+
+                    return;
+                }
             }
         }
 
@@ -154,10 +186,17 @@ public class SE_RidingCropBleed : StatusEffect
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 112) - inputs (dt={dt})");
+                    ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 157) - inputs (dt={dt})");
                 }
 
-                return;
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 160) - inputs (dt={dt})");
+                    }
+
+                    return;
+                }
             }
         }
 
