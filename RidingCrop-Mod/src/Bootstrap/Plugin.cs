@@ -1,3 +1,5 @@
+// Plugin.cs - Adds seven craftable one-handed weapons, the "Riding Crop" family (a weakest-to-strongest
+
 using System.IO;
 using System.Reflection;
 using BepInEx;

@@ -1,3 +1,5 @@
+// CropSkill.cs - The registered skill type, or None when registering failed (the crops then use the Clubs s
+
 using System;
 using KydlCore.Common;
 using RidingCrop.Core;

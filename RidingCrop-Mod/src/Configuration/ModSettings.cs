@@ -1,3 +1,5 @@
+// ModSettings.cs - Player config (BepInEx entries, bound once from Plugin.Awake)
+
 using System.Collections;
 using System.Reflection;
 using BepInEx.Configuration;
@@ -14,20 +16,20 @@ namespace RidingCrop;
 internal static class ModSettings
 {
     // [General]
-    public static ConfigEntry<bool> EnableMod;
+    internal static ConfigEntry<bool> EnableMod { get; private set; }
 
     // [Crops]
-    public static ConfigEntry<bool> CropsEnable;
+    internal static ConfigEntry<bool> CropsEnable { get; private set; }
 
     // [Sound]
-    public static ConfigEntry<bool> SoundEnable;
-    public static ConfigEntry<float> WhooshVolume;
-    public static ConfigEntry<float> SlapVolume;
-    public static ConfigEntry<bool> ReplaceVanillaSounds;
-    public static ConfigEntry<bool> SlapNormalize;
+    internal static ConfigEntry<bool> SoundEnable { get; private set; }
+    internal static ConfigEntry<float> WhooshVolume { get; private set; }
+    internal static ConfigEntry<float> SlapVolume { get; private set; }
+    internal static ConfigEntry<bool> ReplaceVanillaSounds { get; private set; }
+    internal static ConfigEntry<bool> SlapNormalize { get; private set; }
 
     // [DebugLog]
-    public static ConfigEntry<bool> DebugLog;
+    internal static ConfigEntry<bool> DebugLog { get; private set; }
 
     /// <summary>Is the mod switched on ([General] Enable Mod)?</summary>
     public static bool On => EnableMod == null || EnableMod.Value;

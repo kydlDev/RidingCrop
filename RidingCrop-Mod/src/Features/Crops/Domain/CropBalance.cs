@@ -1,3 +1,5 @@
+// CropBalance.cs - The stat ladder of the crops (pure numbers, no game types)
+
 using System;
 using RidingCrop.Core;
 

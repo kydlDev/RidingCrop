@@ -1,3 +1,5 @@
+// CropAssets.cs - The mod's AssetBundle (mesh, one colour texture per crop, normal / metal maps, the two sou
+
 using System;
 using System.Collections.Generic;
 using System.IO;

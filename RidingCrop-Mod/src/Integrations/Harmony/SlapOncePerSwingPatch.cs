@@ -1,3 +1,5 @@
+// SlapOncePerSwingPatch.cs - Makes the slap sound play only ONCE per swing
+
 using HarmonyLib;
 using KydlCore.Common;
 using RidingCrop.Core;

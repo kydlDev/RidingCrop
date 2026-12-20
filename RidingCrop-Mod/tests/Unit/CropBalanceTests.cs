@@ -1,3 +1,5 @@
+// CropBalanceTests.cs - CropBalanceTests of RidingCrop
+
 namespace RidingCrop.Tests.Unit;
 
 /// <summary>The stat ladder (the numbers the README table promises).</summary>

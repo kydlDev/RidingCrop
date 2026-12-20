@@ -1,3 +1,5 @@
+// CropItems.cs - Makes the seven crops: a COPY of the vanilla Club for each tier (same animations and base
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,5 @@
+// HubTabs.cs - What RidingCrop declares to the KY hub (F6, MIGRATION_DECISIONS B11): its title and its se
+
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;

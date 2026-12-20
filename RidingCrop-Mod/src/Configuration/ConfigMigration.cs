@@ -1,3 +1,5 @@
+// ConfigMigration.cs - 1.0.0 had [General] Enabled and [General] DebugLogging in the same config file
+
 using System.Collections.Generic;
 using System.Reflection;
 using BepInEx.Configuration;

@@ -1,3 +1,5 @@
+// SE_RidingCropBleed.cs - Bleeding: deals a fixed amount of damage once per second until the effect runs out
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using KydlCore.Features.Diagnostics.Contracts;

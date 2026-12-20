@@ -1,3 +1,5 @@
+// RidingCropSoundProbe.cs - Sits on our whoosh and slap sound prefabs
+
 using System.Collections;
 using KydlCore.Common;
 using RidingCrop.Core;

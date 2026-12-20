@@ -1,3 +1,5 @@
+// CropTable.cs - How many more each upgrade level costs
+
 using System;
 using RidingCrop.Core;
 

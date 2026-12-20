@@ -1,3 +1,5 @@
+// SoundMath.cs - Pure sample maths for the crop sounds (no Unity types): loudness gain with a soft limiter
+
 using System;
 using RidingCrop.Core;
 

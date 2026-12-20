@@ -1,3 +1,5 @@
+// Architecture.cs - Marks this build as the KydlDev spec layout (MIGRATION_DECISIONS A1); ArchitectureRulesTes
+
 namespace RidingCrop.Core;
 
 /// <summary>

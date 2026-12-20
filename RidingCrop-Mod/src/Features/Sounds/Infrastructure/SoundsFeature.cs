@@ -1,3 +1,5 @@
+// SoundsFeature.cs - The crops' own swing and hit sounds
+
 using KydlCore.Common;
 using KydlCore.Core;
 using RidingCrop.Core;

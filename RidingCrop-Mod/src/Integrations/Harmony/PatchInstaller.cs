@@ -1,3 +1,5 @@
+// PatchInstaller.cs - Applies every [HarmonyPatch] class of this assembly
+
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;

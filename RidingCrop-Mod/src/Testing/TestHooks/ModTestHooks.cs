@@ -1,3 +1,5 @@
+// ModTestHooks.cs - KydlCore D-084: hooks for DrakesTestLab (tests/TestLab/suites/RidingCrop)
+
 using System;
 using System.Linq;
 using System.Reflection;

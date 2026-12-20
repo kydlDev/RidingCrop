@@ -1,3 +1,5 @@
+// CropSounds.cs - Gives the crops their own swing (whoosh) and hit (slap) sounds
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
