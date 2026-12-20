@@ -1,12 +1,15 @@
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
-using RidingCrop.Presentation.Hub.Registration;
 using RidingCrop.Core;
+using RidingCrop.Presentation.Hub.Registration;
 
 namespace RidingCrop.Bootstrap;
 
-/// <summary>Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry (MIGRATION_DECISIONS A4).</summary>
+/// <summary>
+///     Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry
+///     (MIGRATION_DECISIONS A4).
+/// </summary>
 internal sealed class ModInstaller
 {
     private readonly ConfigFile _config;
@@ -36,7 +39,15 @@ internal sealed class ModInstaller
             }
         }
 
-        { var install = page && added && Refresh(); if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Install: returns {install} (line 39)"); return install; }
+        {
+            bool install = page && added && Refresh();
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Install: returns {install} (line 39)");
+            }
+
+            return install;
+        }
     }
 
     internal bool Refresh()
@@ -51,7 +62,15 @@ internal sealed class ModInstaller
             ModLog.Verbose("ModInstaller: refresh - " + r);
         }
 
-        { var refreshResult = r.IsSuccess; if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Refresh: returns {refreshResult} (line 54)"); return refreshResult; }
+        {
+            bool refreshResult = r.IsSuccess;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Refresh: returns {refreshResult} (line 54)");
+            }
+
+            return refreshResult;
+        }
     }
 
     internal bool Uninstall()
@@ -63,6 +82,14 @@ internal sealed class ModInstaller
             Current = null;
         }
 
-        { var uninstall = r.IsSuccess && gone; if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Uninstall: returns {uninstall} (line 67)"); return uninstall; }
+        {
+            bool uninstall = r.IsSuccess && gone;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Uninstall: returns {uninstall} (line 67)");
+            }
+
+            return uninstall;
+        }
     }
 }

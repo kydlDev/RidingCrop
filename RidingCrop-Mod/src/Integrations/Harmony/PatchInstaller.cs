@@ -1,4 +1,3 @@
-using System;
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;
@@ -8,7 +7,10 @@ namespace RidingCrop;
 /// <summary>Applies the mod's Harmony patches (patching lives in Integrations/Harmony).</summary>
 internal static class PatchInstaller
 {
-    /// <summary>Applies every [HarmonyPatch] class of this assembly. Expected outcome: true when the patching ran without an exception.</summary>
+    /// <summary>
+    ///     Applies every [HarmonyPatch] class of this assembly. Expected outcome: true when the patching ran without an
+    ///     exception.
+    /// </summary>
     /// <param name="harmony">The Harmony instance of this mod.</param>
     /// <param name="assembly">The assembly that holds the patch classes.</param>
     /// <returns>True when patching worked.</returns>
@@ -29,7 +31,10 @@ internal static class PatchInstaller
         }
         catch (HarmonyException e)
         {
-            ModLog.Error("PatchInstaller: Harmony PatchAll failed - the slap may play twice when a swing hits several targets. " + e.GetType().Name + ": " + e.Message);
+            ModLog.Error(
+                "PatchInstaller: Harmony PatchAll failed - the slap may play twice when a swing hits several " +
+                "targets. " +
+                e.GetType().Name + ": " + e.Message);
             return false;
         }
     }

@@ -1,6 +1,7 @@
-// Renders the 7 inventory icons (one per crop colour) from the mesh and the per-crop albedo texture into Assets/RidingCrop/Icons/crop_Icon[_V<n>].png
-// (transparent, 256x256, Sprite) and puts them in the "ridingcrop" AssetBundle. The mod loads them; it does not render icons at runtime
-// (user, 2026-11-30: "there should not be any runtime rendering"). Pose as before: the crop upright, tilted 45 degrees to the right.
+// Renders the 7 inventory icons (one per crop colour) from the mesh and the per-crop albedo texture into
+// Assets/RidingCrop/Icons/crop_Icon[_V<n>].png (transparent, 256x256, Sprite) and puts them in the "ridingcrop"
+// AssetBundle. The mod loads them; it does not render icons at runtime (user, 2026-11-30: "there should not be any
+// runtime rendering"). Pose as before: the crop upright, tilted 45 degrees to the right.
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -13,7 +14,8 @@ namespace RidingCrop.EditorTools
         const string OutDir = Dir + "/Icons";
         const string BundleName = "ridingcrop";
         const int Size = 256;
-        static readonly string[] Albedos = { "crop_Albedo", "crop_Albedo_V1", "crop_Albedo_V2", "crop_Albedo_V3", "crop_Albedo_V4", "crop_Albedo_V5", "crop_Albedo_V6" };
+        static readonly string[] Albedos = { "crop_Albedo", "crop_Albedo_V1", "crop_Albedo_V2", "crop_Albedo_V3", "cr" +
+            "op_Albedo_V4", "crop_Albedo_V5", "crop_Albedo_V6" };
 
         public static string IconName(string albedo) { return albedo.Replace("Albedo", "Icon"); }
 
@@ -49,7 +51,8 @@ namespace RidingCrop.EditorTools
                 ti.SaveAndReimport();
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("[RidingCropIconExporter] " + done + " of " + Albedos.Length + " icons written to " + OutDir + " (bundle '" + BundleName + "')");
+            Debug.Log("[RidingCropIconExporter] " + done + " of " + Albedos.Length + " icons written " +
+                "to " + OutDir + " (bundle '" + BundleName + "')");
         }
 
         static bool RenderOne(Mesh mesh, Texture2D albedo, Texture2D normal, string path)
@@ -82,10 +85,14 @@ namespace RidingCrop.EditorTools
                 var lg = new GameObject("Light", typeof(Light));
                 lg.transform.SetParent(root.transform, false);
                 lg.transform.rotation = Quaternion.Euler(35f, 150f, 0f);
-                var light = lg.GetComponent<Light>(); light.type = LightType.Directional; light.intensity = 1.1f; light.shadows = LightShadows.None;
+                var light = lg.GetComponent<Light>();
+                light.type = LightType.Directional;
+                light.intensity = 1.1f;
+                light.shadows = LightShadows.None;
 
                 var oldMode = RenderSettings.ambientMode; var oldAmb = RenderSettings.ambientLight;
-                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat; RenderSettings.ambientLight = new Color(0.55f, 0.55f, 0.55f);
+                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+                RenderSettings.ambientLight = new Color(0.55f, 0.55f, 0.55f);
                 var rt = RenderTexture.GetTemporary(Size, Size, 24, RenderTextureFormat.ARGB32);
                 cam.targetTexture = rt; cam.Render();
                 var prev = RenderTexture.active; RenderTexture.active = rt;

@@ -3,7 +3,10 @@ using RidingCrop.Core;
 
 namespace RidingCrop;
 
-/// <summary>Pure sample maths for the crop sounds (no Unity types): loudness gain with a soft limiter and the cut of the quiet lead-in.</summary>
+/// <summary>
+///     Pure sample maths for the crop sounds (no Unity types): loudness gain with a soft limiter and the cut of the
+///     quiet lead-in.
+/// </summary>
 internal static class SoundMath
 {
     /// <summary>Samples above this level are compressed smoothly towards full scale instead of being cut off.</summary>
@@ -17,7 +20,11 @@ internal static class SoundMath
     /// <returns>The peak level, 0 for empty data.</returns>
     internal static float Peak(float[] data)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.Peak(data={data})");
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"SoundMath.Peak(data={data})");
+        }
+
         float peak = 0f;
         for (int i = 0; i < data.Length; i++)
         {
@@ -29,10 +36,20 @@ internal static class SoundMath
             }
         }
 
-        { var peakResult = peak; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.Peak: returns {peakResult} (line 32)"); return peakResult; }
+        {
+            float peakResult = peak;
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Verbose($"SoundMath.Peak: returns {peakResult} (line 32)");
+            }
+
+            return peakResult;
+        }
     }
 
-    /// <summary>The first frame whose level reaches <paramref name="fraction"/> of the peak: where the impact begins.</summary>
+    /// <summary>
+    ///     The first frame whose level reaches <paramref name="fraction" /> of the peak: where the impact begins.
+    /// </summary>
     /// <param name="data">Interleaved samples.</param>
     /// <param name="channels">Channel count.</param>
     /// <param name="peak">The peak of the data.</param>
@@ -40,34 +57,83 @@ internal static class SoundMath
     /// <returns>The frame index, 0 when nothing reaches the level.</returns>
     internal static int OnsetFrame(float[] data, int channels, float peak, float fraction)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.OnsetFrame(data={data}, channels={channels}, peak={peak}, fraction={fraction})");
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose(
+                $"SoundMath.OnsetFrame(data={data}, channels={channels}, peak={peak}, fraction={fraction})");
+        }
+
         float level = fraction * peak;
         for (int i = 0; i < data.Length; i++)
         {
             if (Math.Abs(data[i]) >= level)
             {
-                { var onsetFrameResult = i / channels; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameResult} (line 49)"); return onsetFrameResult; }
+                {
+                    int onsetFrameResult = i / channels;
+                    if (RuleLog.IsOn())
+                    {
+                        RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameResult} (line 49)");
+                    }
+
+                    return onsetFrameResult;
+                }
             }
         }
 
-        { if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.OnsetFrame: returns 0 (line 53) - inputs (data={data}, channels={channels}, peak={peak}, fraction={fraction})"); return 0; }
+        {
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Verbose(
+                    $"SoundMath.OnsetFrame: returns 0 (line 53) - inputs (data={data}, channels={channels}, " +
+                    $"peak={peak}, fraction={fraction})");
+            }
+
+            return 0;
+        }
     }
 
     /// <summary>The frame to start playback at: 5 ms before the impact.</summary>
     internal static int StartFrame(int onsetFrame, int frequency)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.StartFrame(onsetFrame={onsetFrame}, frequency={frequency})");
-        { var max = Math.Max(0, onsetFrame - frequency / 200); if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.StartFrame: returns {max} (line 60)"); return max; }
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"SoundMath.StartFrame(onsetFrame={onsetFrame}, frequency={frequency})");
+        }
+
+        {
+            int max = Math.Max(0, onsetFrame - frequency / 200);
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Verbose($"SoundMath.StartFrame: returns {max} (line 60)");
+            }
+
+            return max;
+        }
     }
 
     /// <summary>Gain that makes the clip as loud as its data allows (never below 1).</summary>
     internal static float NormalizeGain(float peak)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.NormalizeGain(peak={peak})");
-        { var max = Math.Max(1f, 0.98f / peak); if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.NormalizeGain: returns {max} (line 67)"); return max; }
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"SoundMath.NormalizeGain(peak={peak})");
+        }
+
+        {
+            float max = Math.Max(1f, 0.98f / peak);
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Verbose($"SoundMath.NormalizeGain: returns {max} (line 67)");
+            }
+
+            return max;
+        }
     }
 
-    /// <summary>Copies the data from <paramref name="startFrame"/>, multiplied by the gain, with a 3 ms fade-in so the cut cannot click.</summary>
+    /// <summary>
+    ///     Copies the data from <paramref name="startFrame" />, multiplied by the gain, with a 3 ms fade-in so the cut
+    ///     cannot click.
+    /// </summary>
     /// <param name="data">Interleaved samples.</param>
     /// <param name="channels">Channel count.</param>
     /// <param name="frequency">Sample rate.</param>
@@ -76,14 +142,21 @@ internal static class SoundMath
     /// <returns>The new interleaved samples, clamped to -1..1.</returns>
     internal static float[] TrimAndNormalize(float[] data, int channels, int frequency, int startFrame, float gain)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.TrimAndNormalize(data={data}, channels={channels}, frequency={frequency}, startFrame={startFrame}, gain={gain})");
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose(
+                $"SoundMath.TrimAndNormalize(data={data}, channels={channels}, frequency={frequency}, " +
+                $"startFrame={startFrame}, gain={gain})");
+        }
+
         int frames = data.Length / channels;
         int fadeFrames = Math.Max(1, frequency * 3 / 1000);
         int outFrames = frames - startFrame;
-        var output = new float[outFrames * channels];
+        float[] output = new float[outFrames * channels];
         for (int f = 0; f < outFrames; f++)
         {
-            // Stryker disable once Equality : at f == fadeFrames the fade ratio is exactly 1, the same as the else branch
+            // Stryker disable once Equality : at f == fadeFrames the fade ratio is exactly 1, the same as the else
+            // branch
             float fade = f < fadeFrames ? (float)f / fadeFrames : 1f;
             for (int c = 0; c < channels; c++)
             {
@@ -92,7 +165,15 @@ internal static class SoundMath
             }
         }
 
-        { var trimAndNormalize = output; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalize} (line 95)"); return trimAndNormalize; }
+        {
+            float[] trimAndNormalize = output;
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalize} (line 95)");
+            }
+
+            return trimAndNormalize;
+        }
     }
 
     /// <summary>Soft limiter: levels above the knee are bent towards 1 with a tanh curve.</summary>
@@ -100,18 +181,39 @@ internal static class SoundMath
     /// <returns>The limited level.</returns>
     internal static float SoftLimit(float amplified)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.SoftLimit(amplified={amplified})");
-        // Stryker disable once Equality : at the knee the curve starts with tanh(0) = 0, so both branches return the knee
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"SoundMath.SoftLimit(amplified={amplified})");
+        }
+
+        // Stryker disable once Equality : at the knee the curve starts with tanh(0) = 0, so both branches return the
+        // knee
         if (amplified <= LimiterKnee)
         {
-            { var softLimit = amplified; if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit} (line 107)"); return softLimit; }
+            {
+                float softLimit = amplified;
+                if (RuleLog.IsOn())
+                {
+                    RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit} (line 107)");
+                }
+
+                return softLimit;
+            }
         }
 
         float headroom = 1f - LimiterKnee;
-        { var softLimitResult = LimiterKnee + headroom * (float)Math.Tanh((amplified - LimiterKnee) / headroom); if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitResult} (line 111)"); return softLimitResult; }
+        {
+            float softLimitResult = LimiterKnee + headroom * (float)Math.Tanh((amplified - LimiterKnee) / headroom);
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitResult} (line 111)");
+            }
+
+            return softLimitResult;
+        }
     }
 
-    /// <summary>Multiplies every sample by <paramref name="gain"/> and soft-limits the loud ones, in place.</summary>
+    /// <summary>Multiplies every sample by <paramref name="gain" /> and soft-limits the loud ones, in place.</summary>
     /// <param name="data">Interleaved samples (changed).</param>
     /// <param name="gain">Multiplier (1.5 = 50% louder).</param>
     /// <param name="peakBefore">Peak before the gain.</param>
@@ -119,7 +221,11 @@ internal static class SoundMath
     /// <param name="limited">How many samples the limiter touched.</param>
     internal static void ApplyGain(float[] data, float gain, out float peakBefore, out float peakAfter, out int limited)
     {
-        if (RuleLog.IsOn()) RuleLog.Verbose($"SoundMath.ApplyGain(data={data}, gain={gain})");
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"SoundMath.ApplyGain(data={data}, gain={gain})");
+        }
+
         peakBefore = 0f;
         peakAfter = 0f;
         limited = 0;

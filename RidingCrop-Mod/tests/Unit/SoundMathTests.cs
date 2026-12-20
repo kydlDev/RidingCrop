@@ -1,5 +1,3 @@
-using RidingCrop;
-
 namespace RidingCrop.Tests.Unit;
 
 /// <summary>The sample maths behind the crop sounds.</summary>
@@ -19,14 +17,14 @@ public class SoundMathTests
     [Test]
     public void OnsetFrame_IsTheFirstFrameAtTenPercentOfThePeak()
     {
-        var data = new[] { 0.01f, 0.02f, 0.05f, 0.6f, 1f, 0.3f };   // mono, peak 1 -> onset level 0.1
+        float[] data = new[] { 0.01f, 0.02f, 0.05f, 0.6f, 1f, 0.3f }; // mono, peak 1 -> onset level 0.1
         Assert.That(SoundMath.OnsetFrame(data, 1, 1f, SoundMath.OnsetFraction), Is.EqualTo(3));
     }
 
     [Test]
     public void OnsetFrame_DividesByChannels()
     {
-        var data = new[] { 0f, 0f, 0f, 0f, 0.9f, 0.9f };   // stereo: first loud sample is index 4 = frame 2
+        float[] data = new[] { 0f, 0f, 0f, 0f, 0.9f, 0.9f }; // stereo: first loud sample is index 4 = frame 2
         Assert.That(SoundMath.OnsetFrame(data, 2, 0.9f, 0.1f), Is.EqualTo(2));
     }
 
@@ -53,7 +51,7 @@ public class SoundMathTests
     [Test]
     public void TrimAndNormalize_CutsTheLeadInAndFadesIn()
     {
-        var data = new float[48000];
+        float[] data = new float[48000];
         for (int i = 0; i < data.Length; i++)
         {
             data[i] = 0.5f;
@@ -87,7 +85,7 @@ public class SoundMathTests
     [Test]
     public void ApplyGain_ScalesKeepsTheSign_AndReportsPeaks()
     {
-        var data = new[] { 0.2f, -0.4f };
+        float[] data = new[] { 0.2f, -0.4f };
         float before;
         float after;
         int limited;
@@ -105,7 +103,7 @@ public class SoundMathTests
     [Test]
     public void ApplyGain_LimitsLoudSamples()
     {
-        var data = new[] { 0.9f, -0.9f };
+        float[] data = new[] { 0.9f, -0.9f };
         float before;
         float after;
         int limited;

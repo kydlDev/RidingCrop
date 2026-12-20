@@ -3,8 +3,9 @@ using System;
 namespace RidingCrop;
 
 /// <summary>
-/// The stat ladder of the crops (pure numbers, no game types). Blunt damage and bleed start at the first crop and grow on top of the
-/// previous crop (compounding): blunt +40% per tier, bleed +25% per tier. Upgrades add a flat amount per level (max quality 4).
+///     The stat ladder of the crops (pure numbers, no game types). Blunt damage and bleed start at the first crop and
+///     grow on top of the previous crop (compounding): blunt +40% per tier, bleed +25% per tier. Upgrades add a flat
+///     amount per level (max quality 4).
 /// </summary>
 internal static class CropBalance
 {
@@ -29,37 +30,67 @@ internal static class CropBalance
     private static readonly float[] BlockForceTable = { 20f, 30f, 30f, 30f, 30f, 30f, 30f };
 
     /// <summary>Number of tiers the tables cover.</summary>
-    internal static int Tiers { get { return StaggerTable.Length; } }
-
-    /// <summary>Blunt damage of a tier at quality 1.</summary>
-    internal static float Blunt(int tier) { return BaseBluntDamage * (float)Math.Pow(1f + DamageGrowthPerTier, tier); }
-
-    /// <summary>Bleed damage per second of a tier.</summary>
-    internal static float BleedPerSecond(int tier) { return BaseBleedDamagePerSecond * (float)Math.Pow(1f + BleedGrowthPerTier, tier); }
-
-    /// <summary>Durability of a tier at quality 1.</summary>
-    internal static float Durability(int tier) { return BaseDurability + DurabilityStepPerTier * tier; }
+    internal static int Tiers => StaggerTable.Length;
 
     /// <summary>Flat blunt damage every upgrade level adds (the same for every tier).</summary>
-    internal static float BluntPerLevel { get { return BaseBluntDamage * UpgradeBluntFractionOfBase; } }
+    internal static float BluntPerLevel => BaseBluntDamage * UpgradeBluntFractionOfBase;
 
     /// <summary>Flat durability every upgrade level adds (the same for every tier).</summary>
-    internal static float DurabilityPerLevel { get { return BaseDurability * UpgradeDurabilityFractionOfBase; } }
+    internal static float DurabilityPerLevel => BaseDurability * UpgradeDurabilityFractionOfBase;
+
+    /// <summary>Blunt damage of a tier at quality 1.</summary>
+    internal static float Blunt(int tier)
+    {
+        return BaseBluntDamage * (float)Math.Pow(1f + DamageGrowthPerTier, tier);
+    }
+
+    /// <summary>Bleed damage per second of a tier.</summary>
+    internal static float BleedPerSecond(int tier)
+    {
+        return BaseBleedDamagePerSecond * (float)Math.Pow(1f + BleedGrowthPerTier, tier);
+    }
+
+    /// <summary>Durability of a tier at quality 1.</summary>
+    internal static float Durability(int tier)
+    {
+        return BaseDurability + DurabilityStepPerTier * tier;
+    }
 
     /// <summary>Blunt damage at a quality level (1..MaxQuality).</summary>
-    internal static float BluntAtQuality(int tier, int quality) { return Blunt(tier) + (quality - 1) * BluntPerLevel; }
+    internal static float BluntAtQuality(int tier, int quality)
+    {
+        return Blunt(tier) + (quality - 1) * BluntPerLevel;
+    }
 
     /// <summary>Stagger damage of a hit.</summary>
-    internal static float Stagger(int tier) { return StaggerTable[tier]; }
+    internal static float Stagger(int tier)
+    {
+        return StaggerTable[tier];
+    }
 
     /// <summary>The game stores stagger as a multiplier on the blunt damage.</summary>
-    internal static float StaggerMultiplier(int tier) { return StaggerTable[tier] / Blunt(tier); }
+    internal static float StaggerMultiplier(int tier)
+    {
+        return StaggerTable[tier] / Blunt(tier);
+    }
 
-    internal static float Knockback(int tier) { return KnockbackTable[tier]; }
+    internal static float Knockback(int tier)
+    {
+        return KnockbackTable[tier];
+    }
 
-    internal static float Stamina(int tier) { return StaminaTable[tier]; }
+    internal static float Stamina(int tier)
+    {
+        return StaminaTable[tier];
+    }
 
-    internal static float BlockArmor(int tier) { return BlockArmorTable[tier]; }
+    internal static float BlockArmor(int tier)
+    {
+        return BlockArmorTable[tier];
+    }
 
-    internal static float BlockForce(int tier) { return BlockForceTable[tier]; }
+    internal static float BlockForce(int tier)
+    {
+        return BlockForceTable[tier];
+    }
 }

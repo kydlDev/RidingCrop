@@ -7,14 +7,26 @@ namespace RidingCrop.Benchmarks;
 public class CropBenchmarks
 {
     [Benchmark]
-    public float Blunt() => CropBalance.Blunt(3);
+    public float Blunt()
+    {
+        return CropBalance.Blunt(3);
+    }
 
     [Benchmark]
-    public float BluntAtQuality() => CropBalance.BluntAtQuality(3, 4);
+    public float BluntAtQuality()
+    {
+        return CropBalance.BluntAtQuality(3, 4);
+    }
 
     [Benchmark]
-    public float BleedPerSecond() => CropBalance.BleedPerSecond(3);
+    public float BleedPerSecond()
+    {
+        return CropBalance.BleedPerSecond(3);
+    }
 
     [Benchmark]
-    public float StaggerMultiplier() => CropBalance.StaggerMultiplier(3);
+    public float StaggerMultiplier()
+    {
+        return CropBalance.StaggerMultiplier(3);
+    }
 }

@@ -1,15 +1,16 @@
 using HarmonyLib;
 using KydlCore.Common;
-using UnityEngine;
 using RidingCrop.Core;
+using UnityEngine;
 
 namespace RidingCrop;
 
 /// <summary>
-/// Makes the slap sound play only ONCE per swing. The game creates the weapon's hit effect once for every object a swing hits,
-/// so a swing that hits two targets (or a target and the ground) would play the slap twice at almost the same moment.
-/// Before the game creates an effect list that contains our slap, this switches the slap entry off if a slap was already played
-/// a moment ago. With [DebugLog] Enable on it also logs every time an effect list asks for our whoosh or slap.
+///     Makes the slap sound play only ONCE per swing. The game creates the weapon's hit effect once for every object a
+///     swing hits, so a swing that hits two targets (or a target and the ground) would play the slap twice at almost
+///     the same moment. Before the game creates an effect list that contains our slap, this switches the slap entry off
+///     if a slap was already played a moment ago. With [DebugLog] Enable on it also logs every time an effect list asks
+///     for our whoosh or slap.
 /// </summary>
 [HarmonyPatch(typeof(EffectList), nameof(EffectList.Create))]
 internal static class SlapOncePerSwingPatch
@@ -24,14 +25,30 @@ internal static class SlapOncePerSwingPatch
         EffectList.EffectData[] entries = __instance == null ? null : __instance.m_effectPrefabs;
         if (entries == null)
         {
-            { if (RuleLog.IsOn()) ModLog.Every("SlapOncePerSwingPatch.Prefix:27", 2d, $"SlapOncePerSwingPatch.Prefix: returns (line 27) - inputs (__instance={__instance})"); return; }
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SlapOncePerSwingPatch.Prefix:27", 2d,
+                        $"SlapOncePerSwingPatch.Prefix: returns (line 27) - inputs (__instance={__instance})");
+                }
+
+                return;
+            }
         }
 
         GameObject whoosh = CropSounds.WhooshPrefab;
         GameObject slap = CropSounds.SlapPrefab;
         if (whoosh == null && slap == null)
         {
-            { if (RuleLog.IsOn()) ModLog.Every("SlapOncePerSwingPatch.Prefix:34", 2d, $"SlapOncePerSwingPatch.Prefix: returns (line 34) - inputs (__instance={__instance})"); return; }
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SlapOncePerSwingPatch.Prefix:34", 2d,
+                        $"SlapOncePerSwingPatch.Prefix: returns (line 34) - inputs (__instance={__instance})");
+                }
+
+                return;
+            }
         }
 
         for (int i = 0; i < entries.Length; i++)
@@ -44,7 +61,8 @@ internal static class SlapOncePerSwingPatch
 
             if (entry.m_prefab == whoosh)
             {
-                ModLog.Verbose("[sound] frame " + Time.frameCount + ": whoosh requested by an effect list (enabled=" + entry.m_enabled + ").");
+                ModLog.Verbose("[sound] frame " + Time.frameCount + ": whoosh requested by an effect list (enabled=" +
+                               entry.m_enabled + ").");
                 continue;
             }
 
@@ -55,7 +73,7 @@ internal static class SlapOncePerSwingPatch
 
             float now = Time.time;
             bool duplicate = now >= _lastSlapTime && now - _lastSlapTime < SameSwingSeconds;
-            entry.m_enabled = !duplicate;   // EffectList.Create skips disabled entries
+            entry.m_enabled = !duplicate; // EffectList.Create skips disabled entries
             if (!duplicate)
             {
                 _lastSlapTime = now;

@@ -1,5 +1,3 @@
-using RidingCrop;
-
 namespace RidingCrop.Tests.Unit;
 
 /// <summary>The stat ladder (the numbers the README table promises).</summary>
@@ -75,7 +73,8 @@ public class CropBalanceTests
     {
         for (int i = 0; i < CropBalance.Tiers; i++)
         {
-            Assert.That(CropBalance.StaggerMultiplier(i) * CropBalance.Blunt(i), Is.EqualTo(CropBalance.Stagger(i)).Within(0.01));
+            Assert.That(CropBalance.StaggerMultiplier(i) * CropBalance.Blunt(i),
+                Is.EqualTo(CropBalance.Stagger(i)).Within(0.01));
         }
     }
 }
