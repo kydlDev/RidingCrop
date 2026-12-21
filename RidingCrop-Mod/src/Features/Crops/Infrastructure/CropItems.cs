@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KydlCore.Common;
 using KydlCore.Features.Items.Contracts;
+using RidingCrop.Configuration;
 using RidingCrop.Core;
 using UnityEngine;
 
@@ -52,6 +53,10 @@ internal static class CropItems
                 ModLog.Error("CropItems: could not add '" + CropTable.All[i].PrefabName + "': " + ex);
             }
         }
+
+        // the recipe settings were bound after the plugin's own registration: their texts join the translation table
+        int texts = KyConfigText.Register(Plugin.Instance.Config);
+        ModLog.Verbose("CropItems.AddAll: " + texts + " config text(s) registered");
 
         // Now (after every icon was rendered un-rotated) turn the models into their hand pose.
         CropVisuals.ApplyAlignment();
@@ -191,7 +196,7 @@ internal static class CropItems
         ApplyIcon(shared, bleed, tier);
 
         KyPrefabs.Add(prefab);
-        KyResult result = KyItems.Contribute(new KyContribution
+        var contribution = new KyContribution
         {
             Id = "ridingcrop:" + tier.PrefabName.ToLowerInvariant(),
             ModGuid = Plugin.ModGuid,
@@ -201,7 +206,13 @@ internal static class CropItems
             Recipe = recipe,
             RegisterInGame = true,
             Tags = new[] { "RidingCrop", "weapon" }
-        });
+        };
+        // KydlCore 1.3.0: station, level, amount and ingredients are settings the server (admin) decides; the table's
+        // values are their defaults
+        bool recipeBound = KyRecipeConfig.Bind(Plugin.Instance.Config, ModSync.Sync, contribution,
+            "Recipe - " + tier.DisplayName);
+        ModLog.Verbose("CropItems.AddTier: recipe of " + tier.PrefabName + " is a setting: " + recipeBound);
+        KyResult result = KyItems.Contribute(contribution);
         if (!result.Accepted)
         {
             ModLog.Error("CropItems: KY-Items refused '" + tier.PrefabName + "': " + result.Reason);

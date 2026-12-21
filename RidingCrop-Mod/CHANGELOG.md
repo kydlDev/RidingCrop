@@ -5,6 +5,13 @@
 ### Changed
 - Needs KydlCore 1.3.0 or newer. KydlCore writes `config/RidingCrop/translation/English.json` when the game starts; copy it to `German.json`, `French.json` and so on to translate the mod.
 - The settings page (F6) shows every section name, setting name, description and the tab title in your language too.
+- The recipe of every crop (station, station level, amount and ingredients) is a setting in the config file and in the F6 menu. Only the server's admin can change it; the other players get the server's values.
+
+### Testing
+- Unit tests: 61 passed.
+- Integration tests: 58 passed.
+- TestLab tests (in game with DrakesTestLab): the full suite of 12 tests per run, run 3 times in a row on the release build, all green.
+- Visual tests: 2 (the 3 pages of the F6 menu General, Sound and DebugLog, and the 7 crop icons, looked at in the test run: texts and values are right and nothing is cut off).
 
 ## 2.0.3
 

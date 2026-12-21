@@ -37,8 +37,12 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     /// </summary>
     internal static bool InStartup { get; private set; } = true;
 
+    /// <summary>The plugin (its Config is needed by the recipe settings the crops bind).</summary>
+    internal static Plugin Instance { get; private set; }
+
     private void Awake()
     {
+        Instance = this;
         ModLog.Init(Logger, ModName, () => ModSettings.DebugOn);
         ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " +
                     File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss") +

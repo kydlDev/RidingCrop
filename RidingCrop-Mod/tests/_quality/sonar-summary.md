@@ -1,4 +1,4 @@
-﻿# SonarQube RidingCrop - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
+# SonarQube RidingCrop - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
 Run 2026-11-30 15:28:47, http://localhost:9000/dashboard?id=RidingCrop
 
