@@ -1,25 +1,24 @@
-# SonarQube RidingCrop - ERROR (Medium/High impact issues: 1; Sonar server gate: ERROR)
+# SonarQube RidingCrop - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-12-21 09:50:03, http://localhost:9000/dashboard?id=RidingCrop
+Run 2026-12-21 10:08:52, http://localhost:9000/dashboard?id=RidingCrop
 
 | Measure | Value |
 |---|---|
 | branch_coverage | 100.0 |
 | bugs | 0 |
-| code_smells | 45 |
+| code_smells | 44 |
 | coverage | 100.0 |
 | duplicated_lines_density | 0.0 |
 | line_coverage | 100.0 |
-| ncloc | 2817 |
+| ncloc | 2820 |
 | reliability_rating | 1.0 |
 | security_hotspots | 0 |
 | security_rating | 1.0 |
 | sqale_rating | 1.0 |
 | vulnerabilities | 0 |
 
-## Open issues (45), most severe first
+## Open issues (44), most severe first
 
-- [CRITICAL CODE_SMELL] RidingCrop : - Provide an 'AssemblyVersion' attribute for assembly 'RidingCrop'. (csharpsquid:S3904)
 - [MINOR CODE_SMELL] RidingCrop-Mod/src/Features/Crops/Infrastructure/SE_RidingCropBleed.cs :75 - Define a constant instead of using this literal '[bleed] '' 4 times. (csharpsquid:S1192)
 - [MINOR CODE_SMELL] RidingCrop-Mod/src/Features/Crops/Infrastructure/CropSkill.cs :43 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] RidingCrop-Mod/src/Features/Sounds/Domain/SoundMath.cs :81 - Extract this nested code block into a separate method. (csharpsquid:S1199)
