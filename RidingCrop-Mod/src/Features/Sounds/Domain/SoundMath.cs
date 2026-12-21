@@ -260,7 +260,7 @@ internal static class SoundMath
             }
         }
 
-        float headroom = 1f - LimiterKnee;
+        const float headroom = 1f - LimiterKnee;
         {
             float softLimitResult = LimiterKnee + headroom * (float)Math.Tanh((amplified - LimiterKnee) / headroom);
             if (RuleLog.IsOn())

@@ -12,7 +12,7 @@ namespace RidingCrop.Testing;
 /// </summary>
 internal static class InGameTests
 {
-    private static string Startup_ConfigBound()
+    internal static string Startup_ConfigBound()
     {
         if (ModSettings.EnableMod == null || ModSettings.DebugLog == null)
         {
@@ -27,7 +27,7 @@ internal static class InGameTests
         return r;
     }
 
-    private static string Startup_BundleLoaded()
+    internal static string Startup_BundleLoaded()
     {
         if (!ModSettings.CropsOn)
         {
@@ -41,7 +41,7 @@ internal static class InGameTests
         return r;
     }
 
-    private static string World_AllCropsRegistered()
+    internal static string World_AllCropsRegistered()
     {
         if (ObjectDB.instance == null)
         {
@@ -62,7 +62,7 @@ internal static class InGameTests
         return r;
     }
 
-    private static string World_SkillRegistered()
+    internal static string World_SkillRegistered()
     {
         if (!ModSettings.CropsOn)
         {

@@ -1,7 +1,7 @@
 // Plugin.cs - Adds seven craftable one-handed weapons, the "Riding Crop" family (a weakest-to-strongest
 
+using System;
 using System.IO;
-using System.Reflection;
 using BepInEx;
 using HarmonyLib;
 using KydlCore.Common;
@@ -19,13 +19,13 @@ namespace RidingCrop;
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency("com.kydldev.KydlCore", "1.3.0")] // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, EveryoneMustHave - MIGRATION_PLAN part 0).
-public class Plugin : BaseUnityPlugin
+public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.RidingCrop.cfg). ModVersion =
     // manifest.json version_number = newest CHANGELOG heading (tests check it).
-    public const string ModGuid = "com.kydldev.RidingCrop";
-    public const string ModName = "RidingCrop";
-    public const string ModVersion = "2.0.4";
+    internal const string ModGuid = "com.kydldev.RidingCrop";
+    internal const string ModName = "RidingCrop";
+    internal const string ModVersion = "2.0.4";
     private ConfigReloader _cfgWatcher;
 
     private Harmony _harmony;
@@ -41,7 +41,7 @@ public class Plugin : BaseUnityPlugin
     {
         ModLog.Init(Logger, ModName, () => ModSettings.DebugOn);
         ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " +
-                    File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") +
+                    File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss") +
                     ")");
 
         Loc.Register(CropText.En); // the bleed effect's texts, English only (PROJECT_RULES 15)
@@ -67,7 +67,7 @@ public class Plugin : BaseUnityPlugin
         ModLog.Verbose("Plugin: ModInstaller " + (installed ? "installed" : "reported a problem"));
 
         _harmony = new Harmony(ModGuid);
-        bool patched = PatchInstaller.Apply(_harmony, Assembly.GetExecutingAssembly());
+        bool patched = PatchInstaller.Apply(_harmony, typeof(Plugin).Assembly);
         ModLog.Info(ModName + " ready" + (patched ? "" : " (patching failed, see the log)"));
         InStartup = false;
     }
@@ -76,7 +76,7 @@ public class Plugin : BaseUnityPlugin
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Plugin.Update", 2d,
+            ModLog.Every("Plugin.Update", RuleLog.HotSeconds,
                 $"Plugin.Update: tick - cfgWatcher={_cfgWatcher != null}, installer={_installer != null}, " +
                 $"inStartup={InStartup}");
         }
@@ -89,12 +89,7 @@ public class Plugin : BaseUnityPlugin
 
     private void OnDestroy()
     {
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Dispose();
-            _cfgWatcher = null;
-        }
-
+        Dispose();
         if (_installer != null)
         {
             _installer.Uninstall();
@@ -109,5 +104,14 @@ public class Plugin : BaseUnityPlugin
         ModLog.Verbose(
             $"Plugin: destroyed (patches removed) - harmony={_harmony != null}, installer={_installer != null}, " +
             $"cfgWatcher={_cfgWatcher != null}");
+    }
+
+    /// <summary>Releases what the plugin owns: the config file watcher.</summary>
+    public void Dispose()
+    {
+        bool had = _cfgWatcher != null;
+        _cfgWatcher?.Dispose();
+        _cfgWatcher = null;
+        ModLog.Verbose($"Plugin.Dispose: config watcher {(had ? "disposed" : "was not set")}");
     }
 }

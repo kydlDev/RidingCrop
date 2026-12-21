@@ -29,7 +29,7 @@ internal static class Functions
         bool isOnResult = isOn;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Functions.IsOn:28", 2d, $"Functions.IsOn: returns {isOnResult} (line 28)");
+            RuleLog.Every("Functions.IsOn:28", RuleLog.HotSeconds, $"Functions.IsOn: returns {isOnResult} (line 28)");
         }
 
         return isOnResult;

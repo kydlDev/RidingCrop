@@ -1,7 +1,6 @@
 // ModSettings.cs - Player config (BepInEx entries, bound once from Plugin.Awake)
 
-using System.Collections;
-using System.Reflection;
+using System.Collections.Generic;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using RidingCrop.Core;
@@ -15,6 +14,10 @@ namespace RidingCrop;
 /// </summary>
 internal static class ModSettings
 {
+    /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
+    /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
+    private const int PairLength = 2; // (section, key) pairs
+
     // [General]
     internal static ConfigEntry<bool> EnableMod { get; private set; }
 
@@ -32,61 +35,37 @@ internal static class ModSettings
     internal static ConfigEntry<bool> DebugLog { get; private set; }
 
     /// <summary>Is the mod switched on ([General] Enable Mod)?</summary>
-    public static bool On => EnableMod == null || EnableMod.Value;
+    internal static bool On => EnableMod == null || EnableMod.Value;
 
     /// <summary>Are the crops (items and skill) on? EnableMod and [Crops] Enable.</summary>
-    public static bool CropsOn => Functions.IsOn(On, CropsEnable == null || CropsEnable.Value);
+    internal static bool CropsOn => Functions.IsOn(On, CropsEnable == null || CropsEnable.Value);
 
     /// <summary>Do the crops use their own sounds? EnableMod and [Sound] Enable.</summary>
-    public static bool SoundsOn => Functions.IsOn(On, SoundEnable == null || SoundEnable.Value);
+    internal static bool SoundsOn => Functions.IsOn(On, SoundEnable == null || SoundEnable.Value);
 
     /// <summary>Is the detailed log on?</summary>
-    public static bool DebugOn => DebugLog != null && DebugLog.Value;
+    internal static bool DebugOn => DebugLog != null && DebugLog.Value;
 
-    /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
-    /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
     private static bool Old(ConfigFile c, params string[] sectionAndKey)
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old(c={c})");
-        }
-
-        // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
-        // way)
-        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += 2)
+        Dictionary<ConfigDefinition, string> dict = ConfigMigration.Orphans(c);
+        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairLength)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            bool b;
-            if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
+            if (dict.TryGetValue(def, out string text) && bool.TryParse((text ?? "").Trim(), out bool old))
             {
-                bool old = b;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"ModSettings.Old: returns {old} (line 68)");
+                    ModLog.Verbose($"ModSettings.Old: returns {old} (from {def.Section}/{def.Key})");
                 }
 
-                bool oldResult = old;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ModSettings.Old: returns {oldResult} (line 71)");
-                }
-
-                return oldResult;
+                return old;
             }
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"ModSettings.Old: returns true (line 79) - inputs (c={c})");
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old: returns true (line 82) - inputs (c={c})");
+            ModLog.Verbose($"ModSettings.Old: returns true, no old value (c={c})");
         }
 
         return true;

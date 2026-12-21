@@ -1,8 +1,8 @@
 // ConfigMigration.cs - 1.0.0 had [General] Enabled and [General] DebugLogging in the same config file
 
 using System.Collections.Generic;
-using System.Reflection;
 using BepInEx.Configuration;
+using HarmonyLib;
 using KydlCore.Common;
 using RidingCrop.Core;
 
@@ -33,47 +33,19 @@ internal static class ConfigMigration
 
     // BepInEx keeps the entries of the file that nothing has bound (yet) in this dictionary; it is not part of the
     // public API.
-    private static Dictionary<ConfigDefinition, string> Orphans(ConfigFile config)
+    internal static Dictionary<ConfigDefinition, string> Orphans(ConfigFile config)
     {
+        // OrphanedEntries is a property in some BepInEx 5 builds and a field in others
+        object value = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries")?.GetValue(config, null) ??
+                       AccessTools.Field(typeof(ConfigFile), "OrphanedEntries")?.GetValue(config);
+        var orphans = value as Dictionary<ConfigDefinition, string>;
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"ConfigMigration.Orphans(config={config})");
+            ModLog.Verbose(
+                $"ConfigMigration.Orphans: returns {(orphans == null ? "null" : orphans.Count + " orphan(s)")}");
         }
 
-        const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-        PropertyInfo property = typeof(ConfigFile).GetProperty("OrphanedEntries", Flags);
-        if (property != null)
-        {
-            var orphansResult = property.GetValue(config, null) as Dictionary<ConfigDefinition, string>;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansResult} (line 49)");
-            }
-
-            Dictionary<ConfigDefinition, string> orphans2 = orphansResult;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ConfigMigration.Orphans: returns {orphans2} (line 52)");
-            }
-
-            return orphans2;
-        }
-
-        FieldInfo field = typeof(ConfigFile).GetField("OrphanedEntries", Flags);
-        Dictionary<ConfigDefinition, string> orphansValue =
-            field == null ? null : field.GetValue(config) as Dictionary<ConfigDefinition, string>;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ConfigMigration.Orphans: returns {orphansValue} (line 62)");
-        }
-
-        Dictionary<ConfigDefinition, string> orphans3 = orphansValue;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ConfigMigration.Orphans: returns {orphans3} (line 65)");
-        }
-
-        return orphans3;
+        return orphans;
     }
 
     private static bool Import(ConfigFile config, string oldKey, ConfigEntry<bool> target)

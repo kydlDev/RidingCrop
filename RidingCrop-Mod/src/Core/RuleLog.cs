@@ -15,6 +15,11 @@ namespace RidingCrop.Core;
 /// </summary>
 public static class RuleLog
 {
+    /// <summary>Seconds between two lines of the same per-frame log key.</summary>
+    internal const double HotSeconds = 2d;
+
+    private const double MillisecondsPerSecond = 1000d;
+
     private static readonly Dictionary<string, long> LastWritten = new();
     private static readonly Stopwatch Clock = Stopwatch.StartNew();
 
@@ -62,7 +67,7 @@ public static class RuleLog
         long now = Clock.ElapsedMilliseconds;
         lock (LastWritten)
         {
-            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * MillisecondsPerSecond)
             {
                 return false;
             }

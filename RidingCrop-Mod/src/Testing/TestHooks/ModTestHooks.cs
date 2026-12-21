@@ -3,6 +3,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
 using RidingCrop.Bootstrap;
@@ -16,13 +17,15 @@ namespace RidingCrop.Testing;
 /// </summary>
 internal static class ModTestHooks
 {
+    private const int Decimals = 2; // rounding of the numbers the hooks report
+
     private static ItemDrop.ItemData.SharedData Shared(string prefab)
     {
         GameObject go = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(prefab) : null;
         ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
         if (drop == null)
         {
-            throw new Exception("item " + prefab + " not found");
+            throw new InvalidOperationException("item " + prefab + " not found");
         }
 
         return drop.m_itemData.m_shared;
@@ -34,7 +37,7 @@ internal static class ModTestHooks
             x != null && x.m_item != null && x.m_item.name == prefab);
         if (r == null)
         {
-            throw new Exception("no recipe for " + prefab);
+            throw new InvalidOperationException("no recipe for " + prefab);
         }
 
         return r;
@@ -81,7 +84,7 @@ internal static class ModTestHooks
     [TestHook("ridingcrop.blunt")]
     private static float Blunt(string prefab)
     {
-        return (float)Math.Round(Shared(prefab).m_damages.m_blunt, 2);
+        return (float)Math.Round(Shared(prefab).m_damages.m_blunt, Decimals);
     }
 
     /// <summary>Total damage of every type at quality 1 (the crops are blunt-only, so equal to blunt).</summary>
@@ -91,7 +94,7 @@ internal static class ModTestHooks
         HitData.DamageTypes d = Shared(prefab).m_damages;
         return (float)Math.Round(
             d.m_blunt + d.m_slash + d.m_pierce + d.m_fire + d.m_frost + d.m_lightning + d.m_poison + d.m_spirit +
-            d.m_chop + d.m_pickaxe, 2);
+            d.m_chop + d.m_pickaxe, Decimals);
     }
 
     /// <summary>The weapon's skill as text (Clubs, or the id of the RidingCrop skill).</summary>
@@ -118,7 +121,7 @@ internal static class ModTestHooks
     private static float BleedDps(string prefab)
     {
         var bleed = Shared(prefab).m_attackStatusEffect as SE_RidingCropBleed;
-        return bleed == null ? 0f : (float)Math.Round(bleed.m_damagePerTick / bleed.m_tickInterval, 2);
+        return bleed == null ? 0f : (float)Math.Round(bleed.DamagePerTick / bleed.TickInterval, Decimals);
     }
 
     /// <summary>True when the ObjectDB has a recipe that crafts the item.</summary>
@@ -164,7 +167,7 @@ internal static class ModTestHooks
             return false;
         }
 
-        FieldInfo f = typeof(Humanoid).GetField("m_rightItem", BindingFlags.NonPublic | BindingFlags.Instance);
+        FieldInfo f = AccessTools.Field(typeof(Humanoid), "m_rightItem");
         ItemDrop.ItemData item = f != null ? f.GetValue(p) as ItemDrop.ItemData : null;
         return item != null && item.m_dropPrefab != null && item.m_dropPrefab.name == prefab;
     }
@@ -176,7 +179,7 @@ internal static class ModTestHooks
         Player p = Player.m_localPlayer;
         if (p == null)
         {
-            throw new Exception("no player");
+            throw new InvalidOperationException("no player");
         }
 
         return p.GetSkills().GetSkillLevel(Shared(prefab).m_skillType);

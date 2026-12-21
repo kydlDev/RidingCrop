@@ -16,6 +16,12 @@ internal enum CropStation
 /// <summary>One recipe ingredient. Upgrading costs half of the amount per level (rounded up, at least 1).</summary>
 internal sealed class CropIngredient
 {
+    /// <summary>
+    ///     How many more each upgrade level costs. The game charges nothing for upgrades when this is 0, so it is never
+    ///     0.
+    /// </summary>
+    private const int UpgradeDivisor = 2;
+
     internal CropIngredient(string item, int amount)
     {
         if (RuleLog.IsOn())
@@ -33,11 +39,7 @@ internal sealed class CropIngredient
     /// <summary>How many to craft the crop at quality 1.</summary>
     internal int Amount { get; }
 
-    /// <summary>
-    ///     How many more each upgrade level costs. The game charges nothing for upgrades when this is 0, so it is never
-    ///     0.
-    /// </summary>
-    internal int UpgradeAmount => Math.Max(1, (Amount + 1) / 2);
+    internal int UpgradeAmount => Math.Max(1, (Amount + 1) / UpgradeDivisor);
 }
 
 /// <summary>One crop of the family: ids, texts, texture, station and recipe.</summary>

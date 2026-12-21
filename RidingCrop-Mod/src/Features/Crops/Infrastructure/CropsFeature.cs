@@ -15,7 +15,7 @@ internal sealed class CropsFeature : IFeature
 {
     internal const string FeatureId = "crops";
 
-    private static bool _registered;
+    private bool _registered;
 
     /// <summary>True between Start and Stop.</summary>
     internal static bool Running { get; private set; }

@@ -8,6 +8,7 @@ using System.Reflection;
 using KydlCore.Common;
 using RidingCrop.Core;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace RidingCrop;
 
@@ -57,8 +58,7 @@ internal static class CropAssets
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    "CropAssets.Load: returns false because the asset bundle could not be opened (bundle=" +
-                    (bundle != null) + ") (line 45)");
+                    $"CropAssets.Load: false - the asset bundle could not be opened (bundle={bundle != null})");
             }
 
             return false;
@@ -66,29 +66,7 @@ internal static class CropAssets
 
         try
         {
-            Mesh = bundle.LoadAllAssets<Mesh>().FirstOrDefault();
-            Texture2D[] textures = bundle.LoadAllAssets<Texture2D>();
-            foreach (Texture2D t in textures)
-            {
-                if (t.name.IndexOf("Albedo", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    Albedos[t.name] = t;
-                }
-            }
-
-            foreach (Sprite sp in bundle.LoadAllAssets<Sprite>())
-            {
-                Icons[sp.name] = sp;
-            }
-
-            Normal = textures.FirstOrDefault(t => t.name.IndexOf("Normal", StringComparison.OrdinalIgnoreCase) >= 0);
-            MetalGloss =
-                textures.FirstOrDefault(t => t.name.IndexOf("MetalGloss", StringComparison.OrdinalIgnoreCase) >= 0);
-
-            AudioClip[] clips = bundle.LoadAllAssets<AudioClip>();
-            WhooshClip =
-                clips.FirstOrDefault(c => c.name.IndexOf(WhooshClipKey, StringComparison.OrdinalIgnoreCase) >= 0);
-            SlapClip = clips.FirstOrDefault(c => c.name.IndexOf(SlapClipKey, StringComparison.OrdinalIgnoreCase) >= 0);
+            ReadAssets(bundle);
         }
         catch (Exception ex)
         {
@@ -100,91 +78,146 @@ internal static class CropAssets
             bundle.Unload(false);
         }
 
-        ModLog.Verbose("CropAssets: bundle contents -> mesh: " + (Mesh != null ? Mesh.name : "MISSING")
-                                                               + ", albedo textures: " + string.Join(", ",
-                                                                   Albedos.Keys.OrderBy(k => k).ToArray())
-                                                               + ", icons: " + string.Join(", ",
-                                                                   Icons.Keys.OrderBy(k => k).ToArray())
-                                                               + ", normal: " +
-                                                               (Normal != null ? Normal.name : "MISSING") +
-                                                               ", metal/gloss: " +
-                                                               (MetalGloss != null ? MetalGloss.name : "MISSING"));
-        foreach (CropDef crop in CropTable.All)
+        ReportContents();
+        bool loaded = Loaded;
+        if (RuleLog.IsOn())
         {
-            if (!Albedos.ContainsKey(crop.AlbedoName))
-            {
-                ModLog.Error("CropAssets: texture '" + crop.AlbedoName + "' for '" + crop.PrefabName +
-                             "' is MISSING from the bundle (rebuild it in Unity: Valheim > Build Riding Crop " +
-                             "Bundle). That crop will NOT be added.");
-            }
+            ModLog.Verbose($"CropAssets.Load: returns {loaded}");
         }
 
-        ModLog.Verbose("CropAssets: bundle sounds -> whoosh: " + (WhooshClip != null ? WhooshClip.name : "MISSING") +
-                       ", slap: " + (SlapClip != null ? SlapClip.name : "MISSING"));
+        return loaded;
+    }
+
+    private static bool NameHas(Object asset, string key)
+    {
+        bool has = asset.name.IndexOf(key, StringComparison.OrdinalIgnoreCase) >= 0;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CropAssets.NameHas", RuleLog.HotSeconds,
+                $"CropAssets.NameHas: {asset.name} has {key} = {has}");
+        }
+
+        return has;
+    }
+
+    private static void ReadAssets(AssetBundle bundle)
+    {
+        Mesh = bundle.LoadAllAssets<Mesh>().FirstOrDefault();
+        Texture2D[] textures = bundle.LoadAllAssets<Texture2D>();
+        foreach (Texture2D t in textures.Where(t => NameHas(t, "Albedo")))
+        {
+            Albedos[t.name] = t;
+        }
+
+        foreach (Sprite sp in bundle.LoadAllAssets<Sprite>())
+        {
+            Icons[sp.name] = sp;
+        }
+
+        Normal = textures.FirstOrDefault(t => NameHas(t, "Normal"));
+        MetalGloss = textures.FirstOrDefault(t => NameHas(t, "MetalGloss"));
+        AudioClip[] clips = bundle.LoadAllAssets<AudioClip>();
+        WhooshClip = clips.FirstOrDefault(c => NameHas(c, WhooshClipKey));
+        SlapClip = clips.FirstOrDefault(c => NameHas(c, SlapClipKey));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropAssets.ReadAssets: {textures.Length} texture(s), {clips.Length} clip(s)");
+        }
+    }
+
+    private static string NameOrMissing(Object asset)
+    {
+        string shown = asset != null ? asset.name : "MISSING";
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CropAssets.NameOrMissing", RuleLog.HotSeconds, $"CropAssets.NameOrMissing: returns {shown}");
+        }
+
+        return shown;
+    }
+
+    private static void ReportContents()
+    {
+        ModLog.Verbose("CropAssets: bundle contents -> mesh: " + NameOrMissing(Mesh) + ", albedo textures: " +
+                       string.Join(", ", Albedos.Keys.OrderBy(k => k).ToArray()) + ", icons: " +
+                       string.Join(", ", Icons.Keys.OrderBy(k => k).ToArray()) + ", normal: " +
+                       NameOrMissing(Normal) + ", metal/gloss: " + NameOrMissing(MetalGloss));
+        foreach (CropDef crop in CropTable.All.Where(c => !Albedos.ContainsKey(c.AlbedoName)))
+        {
+            ModLog.Error("CropAssets: texture '" + crop.AlbedoName + "' for '" + crop.PrefabName +
+                         "' is MISSING from the bundle (rebuild it in Unity: Valheim > Build Riding Crop " +
+                         "Bundle). That crop will NOT be added.");
+        }
+
+        ModLog.Verbose("CropAssets: bundle sounds -> whoosh: " + NameOrMissing(WhooshClip) + ", slap: " +
+                       NameOrMissing(SlapClip));
         if (WhooshClip == null || SlapClip == null)
         {
             ModLog.Warn(
-                $"CropAssets: a sound clip is missing from the bundle (rebuild it in Unity: Valheim > Build Riding " +
-                $"Crop Bundle). The crops will work, but without their own sound for the missing clip - " +
+                "CropAssets: a sound clip is missing from the bundle (rebuild it in Unity: Valheim > Build Riding " +
+                "Crop Bundle). The crops will work, but without their own sound for the missing clip - " +
                 $"whoosh={WhooshClip != null}, slap={SlapClip != null}");
         }
-
-        bool loadResult = Loaded;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropAssets.Load: returns {loadResult} (line 136)");
-        }
-
-        bool loadValue = loadResult;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropAssets.Load: returns {loadValue} (line 139)");
-        }
-
-        return loadValue;
     }
 
     // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory), 2) the file next to the
     // DLL.
     private static AssetBundle OpenBundle()
     {
-        var asm = Assembly.GetExecutingAssembly();
-        foreach (string res in asm.GetManifestResourceNames())
+        Assembly asm = typeof(CropAssets).Assembly;
+        AssetBundle bundle = OpenEmbedded(asm) ?? OpenFromDisk(asm);
+        if (RuleLog.IsOn())
         {
-            if (res != BundleName && !res.EndsWith("." + BundleName, StringComparison.Ordinal))
-            {
-                continue;
-            }
-
-            using (Stream s = asm.GetManifestResourceStream(res))
-            {
-                using (var ms = new MemoryStream())
-                {
-                    s.CopyTo(ms);
-                    var b = AssetBundle.LoadFromMemory(ms.ToArray());
-                    if (b != null)
-                    {
-                        ModLog.Verbose("CropAssets: bundle '" + BundleName + "' loaded from the DLL (" +
-                                       b.GetAllAssetNames().Length + " asset(s))");
-                        AssetBundle openBundleResult = b;
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundleResult} (line 165)");
-                        }
-
-                        return openBundleResult;
-                    }
-
-                    ModLog.Warn("CropAssets: the embedded bundle '" + res + "' could not be loaded");
-                }
-            }
+            ModLog.Verbose($"CropAssets.OpenBundle: returns {(bundle != null ? "a bundle" : "null")}");
         }
 
+        return bundle;
+    }
+
+    private static AssetBundle OpenEmbedded(Assembly asm)
+    {
+        foreach (string res in asm.GetManifestResourceNames()
+                     .Where(r => r == BundleName || r.EndsWith("." + BundleName, StringComparison.Ordinal)))
+        {
+            using Stream s = asm.GetManifestResourceStream(res);
+            using var ms = new MemoryStream();
+            s.CopyTo(ms);
+            var b = AssetBundle.LoadFromMemory(ms.ToArray());
+            if (b != null)
+            {
+                ModLog.Verbose("CropAssets: bundle '" + BundleName + "' loaded from the DLL (" +
+                               b.GetAllAssetNames().Length + " asset(s))");
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"CropAssets.OpenEmbedded: returns the bundle of {res}");
+                }
+
+                return b;
+            }
+
+            ModLog.Warn("CropAssets: the embedded bundle '" + res + "' could not be loaded");
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropAssets.OpenEmbedded: returns null, no usable embedded bundle named {BundleName}");
+        }
+
+        return null;
+    }
+
+    private static AssetBundle OpenFromDisk(Assembly asm)
+    {
         string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? string.Empty, BundleName);
         if (!File.Exists(path))
         {
             ModLog.Error("CropAssets: asset bundle not found (not embedded, not at " + path +
                          "). The crops are NOT added.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose("CropAssets.OpenFromDisk: returns null, no file at " + path);
+            }
+
             return null;
         }
 
@@ -199,18 +232,11 @@ internal static class CropAssets
             ModLog.Verbose("CropAssets: bundle loaded from " + path);
         }
 
-        AssetBundle openBundle = fromFile;
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundle} (line 196)");
+            ModLog.Verbose($"CropAssets.OpenFromDisk: returns {(fromFile != null ? "the bundle" : "null")}");
         }
 
-        AssetBundle openBundleValue = openBundle;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropAssets.OpenBundle: returns {openBundleValue} (line 199)");
-        }
-
-        return openBundleValue;
+        return fromFile;
     }
 }

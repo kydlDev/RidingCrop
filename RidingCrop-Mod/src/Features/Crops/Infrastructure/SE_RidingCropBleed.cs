@@ -1,6 +1,7 @@
 // SE_RidingCropBleed.cs - Bleeding: deals a fixed amount of damage once per second until the effect runs out
 
 using System.Collections.Generic;
+using System.Linq;
 using KydlCore.Common;
 using KydlCore.Features.Diagnostics.Contracts;
 using RidingCrop.Core;
@@ -17,14 +18,23 @@ namespace RidingCrop;
 /// </summary>
 public class SE_RidingCropBleed : StatusEffect
 {
-    // Public on purpose: the game clones status effects when it applies them, and public fields are copied along.
-    public float m_damagePerTick = 10f;
-    public float m_tickInterval = 1f;
-    public int m_ticksTotal = 5;
+    private const float TtlMargin = 0.5f; // of a tick interval
+
+    // Serialized fields: the game clones status effects when it applies them, and serialized fields are copied along.
+    [SerializeField] private float m_damagePerTick = 10f;
+    [SerializeField] private float m_tickInterval = 1f;
+    [SerializeField] private int m_ticksTotal = 5;
+
     private Character _attacker; // who made the target bleed (set by the game right after the effect is applied)
 
     private float _tickTimer;
     private int _ticksDone;
+
+    /// <summary>Damage of one tick.</summary>
+    internal float DamagePerTick => m_damagePerTick;
+
+    /// <summary>Seconds between two ticks.</summary>
+    internal float TickInterval => m_tickInterval;
 
     // True while this bleed still has damage ticks left to deal.
     private bool IsBleeding => _ticksDone < m_ticksTotal;
@@ -54,7 +64,7 @@ public class SE_RidingCropBleed : StatusEffect
         m_ticksTotal = Mathf.Max(1, Mathf.RoundToInt(durationSeconds / m_tickInterval));
         // A little longer than the last tick so floating point never removes the effect one frame before its final
         // tick.
-        m_ttl = m_ticksTotal * m_tickInterval + 0.5f * m_tickInterval;
+        m_ttl = m_ticksTotal * m_tickInterval + TtlMargin * m_tickInterval;
     }
 
     public override void Setup(Character character)
@@ -97,67 +107,35 @@ public class SE_RidingCropBleed : StatusEffect
     {
         if (character == null)
         {
-            {
-                bool canAdd = base.CanAdd(character);
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAdd} (line 102)");
-                }
-
-                {
-                    bool canAddValue = canAdd;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAddValue} (line 105)");
-                    }
-
-                    return canAddValue;
-                }
-            }
-        }
-
-        SEMan seMan = character.GetSEMan();
-        List<StatusEffect> active = seMan != null ? seMan.GetStatusEffects() : null;
-        if (active != null)
-        {
-            foreach (StatusEffect effect in active)
-            {
-                var other = effect as SE_RidingCropBleed;
-                if (other != null && other.IsBleeding)
-                {
-                    ModLog.Verbose("[bleed] '" + name + "' not applied to '" + character.name + "': '" + other.name +
-                                   "' is still bleeding.");
-                    {
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Verbose(
-                                $"SE_RidingCropBleed.CanAdd: returns false (line 120) - inputs " +
-                                $"(character={character})");
-                        }
-
-                        return false;
-                    }
-                }
-            }
-        }
-
-        {
-            bool canAddResult = base.CanAdd(character);
+            bool nothing = base.CanAdd(character);
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAddResult} (line 129)");
+                ModLog.Verbose($"SE_RidingCropBleed.CanAdd: no character, base says {nothing}");
             }
 
-            {
-                bool canAdd2 = canAddResult;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"SE_RidingCropBleed.CanAdd: returns {canAdd2} (line 132)");
-                }
-
-                return canAdd2;
-            }
+            return nothing;
         }
+
+        SE_RidingCropBleed running = OtherBleeding(character);
+        if (running != null)
+        {
+            ModLog.Verbose("[bleed] '" + name + "' not applied to '" + character.name + "': '" + running.name +
+                           "' is still bleeding.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"SE_RidingCropBleed.CanAdd: false, {running.name} bleeds (character={character})");
+            }
+
+            return false;
+        }
+
+        bool canAdd = base.CanAdd(character);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SE_RidingCropBleed.CanAdd: base says {canAdd} (character={character})");
+        }
+
+        return canAdd;
     }
 
     public override void UpdateStatusEffect(float dt)
@@ -165,41 +143,25 @@ public class SE_RidingCropBleed : StatusEffect
         base.UpdateStatusEffect(dt);
         if (m_character == null || _ticksDone >= m_ticksTotal)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 144) - inputs (dt={dt})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 147) - inputs (dt={dt})");
-                    }
-
-                    return;
-                }
+                ModLog.Verbose(
+                    $"SE_RidingCropBleed.UpdateStatusEffect: no tick - no character or all {m_ticksTotal} ticks done " +
+                    $"(dt={dt})");
             }
+
+            return;
         }
 
         _tickTimer -= dt;
         if (_tickTimer > 0f)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 157) - inputs (dt={dt})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: returns (line 160) - inputs (dt={dt})");
-                    }
-
-                    return;
-                }
+                ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: next tick in {_tickTimer} s (dt={dt})");
             }
+
+            return;
         }
 
         _tickTimer += m_tickInterval;
@@ -220,5 +182,24 @@ public class SE_RidingCropBleed : StatusEffect
         }
 
         m_character.ApplyDamage(hit, true, false);
+    }
+
+    /// <summary>Another crop's bleed that is still running on the character, or null.</summary>
+    private static SE_RidingCropBleed OtherBleeding(Character character)
+    {
+        SEMan seMan = character.GetSEMan();
+        List<StatusEffect> active = seMan != null ? seMan.GetStatusEffects() : null;
+        SE_RidingCropBleed found = null;
+        if (active != null)
+        {
+            found = active.OfType<SE_RidingCropBleed>().FirstOrDefault(other => other.IsBleeding);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SE_RidingCropBleed.OtherBleeding: {(found == null ? "none" : found.name)}");
+        }
+
+        return found;
     }
 }

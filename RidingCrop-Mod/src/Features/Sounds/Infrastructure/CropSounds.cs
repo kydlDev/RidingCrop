@@ -22,6 +22,10 @@ internal static class CropSounds
     /// <summary>Loudness boost on the sound data itself (AudioSource volume cannot go above 1).</summary>
     private const float SoundGain = 1.5f;
 
+    private const float SilentPeak = 0.0001f; // below this a clip is treated as silent
+    private const float UnityGainTolerance = 0.001f;
+    private const float MillisecondsPerSecond = 1000f;
+
     private static bool _ready;
 
     /// <summary>The swing sound prefab, null until prepared (or when there is no clip / template).</summary>
@@ -38,59 +42,81 @@ internal static class CropSounds
         {
             ModLog.Verbose(
                 $"CropSounds: sounds are off, the crop keeps the Club's sounds - soundsOn={ModSettings.SoundsOn}");
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"CropSounds.Apply: returns because the sounds are off (soundsOn={ModSettings.SoundsOn}) " +
-                        $"(line 36)");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.Apply: returns (line 47) - inputs (shared={shared})");
-                    }
-
-                    return;
-                }
-            }
+            return;
         }
 
         Prepare(shared);
         bool strip = ModSettings.ReplaceVanillaSounds.Value;
-
         if (WhooshPrefab != null)
         {
-            bool startHadSound = HasSound(shared.m_startEffect);
-            bool triggerHadSound = HasSound(shared.m_triggerEffect);
-            if (strip)
-            {
-                shared.m_startEffect = WithoutSounds(shared.m_startEffect);
-                shared.m_triggerEffect = WithoutSounds(shared.m_triggerEffect);
-            }
-
-            if (startHadSound)
-            {
-                shared.m_startEffect = With(shared.m_startEffect, WhooshPrefab);
-            }
-
-            if (triggerHadSound || !startHadSound)
-            {
-                shared.m_triggerEffect = With(shared.m_triggerEffect, WhooshPrefab);
-            }
+            ApplyWhoosh(shared, strip);
         }
 
         if (SlapPrefab != null)
         {
-            if (strip)
-            {
-                shared.m_hitEffect = WithoutSounds(shared.m_hitEffect);
-                shared.m_hitTerrainEffect = WithoutSounds(shared.m_hitTerrainEffect);
-            }
+            ApplySlap(shared, strip);
+        }
 
-            shared.m_hitEffect = With(shared.m_hitEffect, SlapPrefab);
-            shared.m_hitTerrainEffect = With(shared.m_hitTerrainEffect, SlapPrefab);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"CropSounds.Apply: done (whoosh={WhooshPrefab != null}, slap={SlapPrefab != null}, strip={strip})");
+        }
+    }
+
+    private static void ApplyWhoosh(ItemDrop.ItemData.SharedData shared, bool strip)
+    {
+        bool startHadSound = HasSound(shared.m_startEffect);
+        bool triggerHadSound = HasSound(shared.m_triggerEffect);
+        if (strip)
+        {
+            shared.m_startEffect = WithoutSounds(shared.m_startEffect);
+            shared.m_triggerEffect = WithoutSounds(shared.m_triggerEffect);
+        }
+
+        if (startHadSound)
+        {
+            shared.m_startEffect = With(shared.m_startEffect, WhooshPrefab);
+        }
+
+        if (triggerHadSound || !startHadSound)
+        {
+            shared.m_triggerEffect = With(shared.m_triggerEffect, WhooshPrefab);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"CropSounds.ApplyWhoosh: start had sound {startHadSound}, trigger had sound {triggerHadSound}, " +
+                $"strip {strip}");
+        }
+    }
+
+    private static void ApplySlap(ItemDrop.ItemData.SharedData shared, bool strip)
+    {
+        if (strip)
+        {
+            shared.m_hitEffect = WithoutSounds(shared.m_hitEffect);
+            shared.m_hitTerrainEffect = WithoutSounds(shared.m_hitTerrainEffect);
+        }
+
+        shared.m_hitEffect = With(shared.m_hitEffect, SlapPrefab);
+        shared.m_hitTerrainEffect = With(shared.m_hitTerrainEffect, SlapPrefab);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropSounds.ApplySlap: slap added to the hit effects (strip={strip})");
+        }
+    }
+
+    private static void LogAllEffects(ItemDrop.ItemData.SharedData shared)
+    {
+        LogEffects("m_startEffect", shared.m_startEffect);
+        LogEffects("m_triggerEffect", shared.m_triggerEffect);
+        LogEffects("m_hitEffect", shared.m_hitEffect);
+        LogEffects("m_hitTerrainEffect", shared.m_hitTerrainEffect);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropSounds.LogAllEffects: logged the four effect lists of {shared.m_name}");
         }
     }
 
@@ -98,47 +124,28 @@ internal static class CropSounds
     {
         if (_ready)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.Prepare: returns (line 95) - inputs (shared={shared})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.Prepare: returns (line 98) - inputs (shared={shared})");
-                    }
-
-                    return;
-                }
+                ModLog.Verbose($"CropSounds.Prepare: already prepared (ready={_ready})");
             }
+
+            return;
         }
 
         _ready = true;
         if (CropAssets.WhooshClip == null && CropAssets.SlapClip == null)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.Prepare: returns (line 108) - inputs (shared={shared})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.Prepare: returns (line 111) - inputs (shared={shared})");
-                    }
-
-                    return;
-                }
+                ModLog.Verbose(
+                    $"CropSounds.Prepare: the bundle holds no clip, nothing to prepare " +
+                    $"(whoosh={CropAssets.WhooshClip != null}, slap={CropAssets.SlapClip != null})");
             }
+
+            return;
         }
 
-        LogEffects("m_startEffect", shared.m_startEffect);
-        LogEffects("m_triggerEffect", shared.m_triggerEffect);
-        LogEffects("m_hitEffect", shared.m_hitEffect);
-        LogEffects("m_hitTerrainEffect", shared.m_hitTerrainEffect);
+        LogAllEffects(shared);
 
         GameObject template = FindTemplate(shared);
         if (template == null)
@@ -146,27 +153,26 @@ internal static class CropSounds
             ModLog.Warn(
                 $"CropSounds: no vanilla sound prefab found to copy; the crops keep the Club's sounds - " +
                 $"whooshClip={CropAssets.WhooshClip != null}, slapClip={CropAssets.SlapClip != null}");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"CropSounds.Prepare: returns because no vanilla sound prefab was found " +
-                        $"(template={template != null}) (line 98)");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.Prepare: returns (line 134) - inputs (shared={shared})");
-                    }
-
-                    return;
-                }
+                ModLog.Verbose($"CropSounds.Prepare: no vanilla sound prefab was found (template={template != null})");
             }
+
+            return;
         }
 
         ModLog.Verbose("CropSounds: using vanilla sound prefab '" + template.name + "' as the template.");
-        float gain = SoundGain;
+        CreatePrefabs(template);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"CropSounds.Prepare: prefabs ready (whoosh={WhooshPrefab != null}, slap={SlapPrefab != null})");
+        }
+    }
+
+    private static void CreatePrefabs(GameObject template)
+    {
+        const float gain = SoundGain;
         if (CropAssets.WhooshClip != null)
         {
             WhooshPrefab = CreatePrefab("sfx_ridingcrop_whoosh", template, CropAssets.WhooshClip,
@@ -178,6 +184,26 @@ internal static class CropSounds
             SlapPrefab = CreatePrefab("sfx_ridingcrop_slap", template, CropAssets.SlapClip,
                 ModSettings.SlapVolume.Value, gain, true);
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropSounds.CreatePrefabs: whoosh={WhooshPrefab != null}, slap={SlapPrefab != null}");
+        }
+    }
+
+    /// <summary>All samples of the clip, or null when it cannot be read.</summary>
+    private static float[] ReadSamples(AudioClip source)
+    {
+        source.LoadAudioData();
+        int frames = source.samples;
+        float[] data = new float[frames * source.channels];
+        float[] result = frames == 0 || !source.GetData(data, 0) ? null : data;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"CropSounds.ReadSamples: {source.name} readable={result != null}");
+        }
+
+        return result;
     }
 
     // Returns a copy of the clip that starts where the IMPACT starts and is as loud as its data allows (see SoundMath).
@@ -186,18 +212,16 @@ internal static class CropSounds
     {
         try
         {
-            source.LoadAudioData();
-            int frames = source.samples;
             int channels = source.channels;
-            float[] data = new float[frames * channels];
-            if (frames == 0 || !source.GetData(data, 0))
+            float[] data = ReadSamples(source);
+            if (data == null)
             {
                 ModLog.Warn("CropSounds: slap clip '" + source.name + "' could not be read; using it unchanged.");
                 return source;
             }
 
             float peak = SoundMath.Peak(data);
-            if (peak < 0.0001f)
+            if (peak < SilentPeak)
             {
                 ModLog.Warn("CropSounds: slap clip '" + source.name + "' is silent; using it unchanged.");
                 return source;
@@ -213,25 +237,14 @@ internal static class CropSounds
             prepared.SetData(output, 0);
             prepared.hideFlags = HideFlags.DontUnloadUnusedAsset;
             ModLog.Verbose("CropSounds: slap clip '" + source.name + "': peak " + peak.ToString("0.000") +
-                           ", amplified x" + gain.ToString("0.00")
-                           + ", removed " + (start * 1000f / source.frequency).ToString("0") + " ms of lead-in.");
+                           ", amplified x" + gain.ToString("0.00") + ", removed " +
+                           (start * MillisecondsPerSecond / source.frequency).ToString("0") + " ms of lead-in.");
+            if (RuleLog.IsOn())
             {
-                AudioClip prepareClip = prepared;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.PrepareClip: returns {prepareClip} (line 192)");
-                }
-
-                {
-                    AudioClip prepareClipResult = prepareClip;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.PrepareClip: returns {prepareClipResult} (line 195)");
-                    }
-
-                    return prepareClipResult;
-                }
+                ModLog.Verbose($"CropSounds.PrepareClip: returns the prepared copy of {source.name}");
             }
+
+            return prepared;
         }
         catch (Exception ex)
         {
@@ -243,92 +256,51 @@ internal static class CropSounds
     // Returns a copy of the clip with every sample multiplied by "gain", loud samples soft-limited (see SoundMath).
     private static AudioClip ApplyGain(AudioClip source, float gain, string label)
     {
-        if (source == null || Mathf.Abs(gain - 1f) < 0.001f)
+        if (source == null || Mathf.Abs(gain - 1f) < UnityGainTolerance)
         {
+            if (RuleLog.IsOn())
             {
-                AudioClip applyGain = source;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain} (line 214)");
-                }
-
-                {
-                    AudioClip applyGainValue = applyGain;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGainValue} (line 217)");
-                    }
-
-                    return applyGainValue;
-                }
+                ModLog.Verbose($"CropSounds.ApplyGain: no gain to apply to {label}, the clip stays as it is");
             }
+
+            return source;
         }
 
         try
         {
-            source.LoadAudioData();
-            int frames = source.samples;
-            int channels = source.channels;
-            float[] data = new float[frames * channels];
-            if (frames == 0 || !source.GetData(data, 0))
+            float[] data = ReadSamples(source);
+            if (data == null)
             {
                 ModLog.Warn("CropSounds: " + label + ": clip '" + source.name +
                             "' could not be read, so the gain was NOT applied.");
-                {
-                    AudioClip applyGain2 = source;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain2} (line 231)");
-                    }
-
-                    return applyGain2;
-                }
+                return source;
             }
 
-            float peakBefore;
-            float peakAfter;
-            int limited;
-            SoundMath.ApplyGain(data, gain, out peakBefore, out peakAfter, out limited);
-
-            var boosted = AudioClip.Create(source.name + "_gain", frames, channels, source.frequency, false);
+            SoundMath.ApplyGain(data, gain, out float peakBefore, out float peakAfter, out int limited);
+            var boosted = AudioClip.Create(source.name + "_gain", data.Length / source.channels, source.channels,
+                source.frequency, false);
             boosted.SetData(data, 0);
             boosted.hideFlags = HideFlags.DontUnloadUnusedAsset;
             ModLog.Verbose("CropSounds: " + label + ": gain x" + gain.ToString("0.##") + " applied, peak " +
-                           peakBefore.ToString("0.000") + " -> " + peakAfter.ToString("0.000")
-                           + (limited > 0
-                               ? ", soft limiter touched " + limited + " samples."
-                               : ", no limiting needed."));
+                           peakBefore.ToString("0.000") + " -> " + peakAfter.ToString("0.000") +
+                           (limited > 0 ? ", soft limiter touched " + limited + " samples." : ", no limiting needed."));
+            if (RuleLog.IsOn())
             {
-                AudioClip applyGainResult = boosted;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGainResult} (line 251)");
-                }
-
-                {
-                    AudioClip applyGain3 = applyGainResult;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain3} (line 254)");
-                    }
-
-                    return applyGain3;
-                }
+                ModLog.Verbose($"CropSounds.ApplyGain: returns the boosted copy of {label}");
             }
+
+            return boosted;
         }
         catch (Exception ex)
         {
             ModLog.Warn("CropSounds: " + label + ": the gain could not be applied (" + ex.Message +
                         "); using the clip unchanged.");
+            if (RuleLog.IsOn())
             {
-                AudioClip applyGain4 = source;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.ApplyGain: returns {applyGain4} (line 261)");
-                }
-
-                return applyGain4;
+                ModLog.Verbose($"CropSounds.ApplyGain: returns the unchanged clip of {label} after an error");
             }
+
+            return source;
         }
     }
 
@@ -408,93 +380,52 @@ internal static class CropSounds
     // sound.
     private static GameObject FindTemplate(ItemDrop.ItemData.SharedData shared)
     {
+        var candidates = new[]
+            {
+                shared.m_triggerEffect, shared.m_startEffect, shared.m_hitEffect, shared.m_hitTerrainEffect
+            }
+            .Where(list => list != null && list.m_effectPrefabs != null)
+            .SelectMany(list => list.m_effectPrefabs)
+            .Where(effect => effect != null && effect.m_prefab != null && IsSound(effect.m_prefab))
+            .Select(effect => effect.m_prefab)
+            .ToList();
+
+        GameObject found =
+            candidates.FirstOrDefault(c => c.name.StartsWith("sfx_", StringComparison.OrdinalIgnoreCase)) ??
+            WellKnownSound() ?? candidates.FirstOrDefault();
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CropSounds.FindTemplate(shared={shared})");
+            ModLog.Verbose(
+                $"CropSounds.FindTemplate: returns {found} of {candidates.Count} candidate(s) (shared={shared})");
         }
 
-        var candidates = new List<GameObject>();
-        foreach (EffectList list in new[]
-                     { shared.m_triggerEffect, shared.m_startEffect, shared.m_hitEffect, shared.m_hitTerrainEffect })
-        {
-            if (list == null || list.m_effectPrefabs == null)
-            {
-                continue;
-            }
+        return found;
+    }
 
-            foreach (EffectList.EffectData effect in list.m_effectPrefabs)
-            {
-                if (effect != null && effect.m_prefab != null && IsSound(effect.m_prefab))
-                {
-                    candidates.Add(effect.m_prefab);
-                }
-            }
-        }
-
-        GameObject best = candidates.FirstOrDefault(c => c.name.StartsWith("sfx_", StringComparison.OrdinalIgnoreCase));
-        if (best != null)
-        {
-            {
-                GameObject findTemplate = best;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate} (line 371)");
-                }
-
-                {
-                    GameObject findTemplateValue = findTemplate;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplateValue} (line 374)");
-                    }
-
-                    return findTemplateValue;
-                }
-            }
-        }
-
-        foreach (string name in new[] { "sfx_club_hit", "sfx_sword_hit", "sfx_sword_swing", "sfx_club_swing" })
+    private static GameObject WellKnownSound()
+    {
+        string[] names = { "sfx_club_hit", "sfx_sword_hit", "sfx_sword_swing", "sfx_club_swing" };
+        foreach (string name in names)
         {
             GameObject prefab = KyPrefabs.Get(name);
             if (prefab != null && IsSound(prefab))
             {
-                {
-                    GameObject findTemplateResult = prefab;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplateResult} (line 387)");
-                    }
-
-                    {
-                        GameObject findTemplate2 = findTemplateResult;
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate2} (line 390)");
-                        }
-
-                        return findTemplate2;
-                    }
-                }
-            }
-        }
-
-        {
-            GameObject firstOrDefault = candidates.FirstOrDefault();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropSounds.FindTemplate: returns {firstOrDefault} (line 399)");
-            }
-
-            {
-                GameObject findTemplate3 = firstOrDefault;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CropSounds.FindTemplate: returns {findTemplate3} (line 402)");
+                    ModLog.Verbose($"CropSounds.WellKnownSound: returns {prefab}");
                 }
 
-                return findTemplate3;
+                return prefab;
             }
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"CropSounds.WellKnownSound: returns null, none of the {names.Length} well-known names is a sound");
+        }
+
+        return null;
     }
 
     // Only "sound-only" prefabs count (ZSFX on the root object). Combined effects that also carry particles are left

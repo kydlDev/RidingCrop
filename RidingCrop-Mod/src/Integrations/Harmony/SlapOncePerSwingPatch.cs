@@ -1,5 +1,6 @@
 // SlapOncePerSwingPatch.cs - Makes the slap sound play only ONCE per swing
 
+using System.Linq;
 using HarmonyLib;
 using KydlCore.Common;
 using RidingCrop.Core;
@@ -25,81 +26,52 @@ internal static class SlapOncePerSwingPatch
     private static void Prefix(EffectList __instance)
     {
         EffectList.EffectData[] entries = __instance == null ? null : __instance.m_effectPrefabs;
-        if (entries == null)
-        {
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SlapOncePerSwingPatch.Prefix:27", 2d,
-                        $"SlapOncePerSwingPatch.Prefix: returns (line 32) - inputs (__instance={__instance})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SlapOncePerSwingPatch.Prefix:35", 2d,
-                            $"SlapOncePerSwingPatch.Prefix: returns (line 35) - inputs (__instance={__instance})");
-                    }
-
-                    return;
-                }
-            }
-        }
-
         GameObject whoosh = CropSounds.WhooshPrefab;
         GameObject slap = CropSounds.SlapPrefab;
-        if (whoosh == null && slap == null)
+        if (entries == null || (whoosh == null && slap == null))
         {
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SlapOncePerSwingPatch.Prefix:34", 2d,
-                        $"SlapOncePerSwingPatch.Prefix: returns (line 47) - inputs (__instance={__instance})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SlapOncePerSwingPatch.Prefix:50", 2d,
-                            $"SlapOncePerSwingPatch.Prefix: returns (line 50) - inputs (__instance={__instance})");
-                    }
-
-                    return;
-                }
-            }
+            RuleLog.Every("SlapOncePerSwingPatch.Prefix:none", RuleLog.HotSeconds,
+                $"SlapOncePerSwingPatch.Prefix: nothing to do (entries={entries != null}, whoosh={whoosh != null}, " +
+                $"slap={slap != null})");
+            return;
         }
 
-        for (int i = 0; i < entries.Length; i++)
+        foreach (EffectList.EffectData entry in entries.Where(e => e != null && e.m_prefab != null))
         {
-            EffectList.EffectData entry = entries[i];
-            if (entry == null || entry.m_prefab == null)
-            {
-                continue;
-            }
-
-            if (entry.m_prefab == whoosh)
-            {
-                ModLog.Verbose("[sound] frame " + Time.frameCount + ": whoosh requested by an effect list (enabled=" +
-                               entry.m_enabled + ").");
-                continue;
-            }
-
-            if (entry.m_prefab != slap)
-            {
-                continue;
-            }
-
-            float now = Time.time;
-            bool duplicate = now >= _lastSlapTime && now - _lastSlapTime < SameSwingSeconds;
-            entry.m_enabled = !duplicate; // EffectList.Create skips disabled entries
-            if (!duplicate)
-            {
-                _lastSlapTime = now;
-            }
-
-            ModLog.Verbose(duplicate
-                ? "[sound] frame " + Time.frameCount + ": duplicate slap in the same swing suppressed."
-                : "[sound] frame " + Time.frameCount + ": slap requested by an effect list.");
+            Check(entry, whoosh, slap);
         }
+    }
+
+    private static void Check(EffectList.EffectData entry, GameObject whoosh, GameObject slap)
+    {
+        if (entry.m_prefab == whoosh)
+        {
+            ModLog.Verbose("[sound] frame " + Time.frameCount + ": whoosh requested by an effect list (enabled=" +
+                           entry.m_enabled + ").");
+            return;
+        }
+
+        if (entry.m_prefab != slap)
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("SlapOncePerSwingPatch.Check:other", RuleLog.HotSeconds,
+                    $"SlapOncePerSwingPatch.Check: not one of the crop sounds (prefab={entry.m_prefab})");
+            }
+
+            return;
+        }
+
+        float now = Time.time;
+        bool duplicate = now >= _lastSlapTime && now - _lastSlapTime < SameSwingSeconds;
+        entry.m_enabled = !duplicate; // EffectList.Create skips disabled entries
+        if (!duplicate)
+        {
+            _lastSlapTime = now;
+        }
+
+        ModLog.Verbose(duplicate
+            ? "[sound] frame " + Time.frameCount + ": duplicate slap in the same swing suppressed."
+            : "[sound] frame " + Time.frameCount + ": slap requested by an effect list.");
     }
 }

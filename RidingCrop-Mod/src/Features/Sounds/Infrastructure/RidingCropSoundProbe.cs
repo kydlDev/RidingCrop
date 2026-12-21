@@ -15,7 +15,7 @@ namespace RidingCrop;
 public class RidingCropSoundProbe : MonoBehaviour
 {
     /// <summary>Name shown in the log lines.</summary>
-    public string Label = "sound";
+    internal string Label { get; set; } = "sound";
 
     private void OnEnable()
     {
