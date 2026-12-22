@@ -13,9 +13,9 @@ namespace RidingCrop;
 internal static class CropStats
 {
     // Every crop deals ONLY blunt damage + a bleed (see CropBalance for the ladder). Valheim has no bleed damage type,
-    // so the bleed is a custom status effect (SE_RidingCropBleed) that the game applies to whatever the crop hits
+    // so the bleed is KydlCore's status effect (KyBleed) that the game applies to whatever the crop hits
     // (SharedData.m_attackStatusEffect). Each tier needs its own effect because the damage per second differs.
-    internal static SE_RidingCropBleed Apply(ItemDrop.ItemData.SharedData shared, CropDef tier, int index)
+    internal static KyBleed Apply(ItemDrop.ItemData.SharedData shared, CropDef tier, int index)
     {
         float blunt = CropBalance.Blunt(index);
         float bleedPerSecond = CropBalance.BleedPerSecond(index);
@@ -40,7 +40,7 @@ internal static class CropStats
         shared.m_timedBlockBonus = CropBalance.ParryBonus;
         shared.m_deflectionForce = CropBalance.BlockForce(index);
 
-        SE_RidingCropBleed bleed = null;
+        KyBleed bleed = null;
         if (bleedPerSecond > 0f)
         {
             bleed = CreateBleed(tier, bleedPerSecond);
@@ -63,13 +63,13 @@ internal static class CropStats
                        CropBalance.BlockArmor(index).ToString("0.#")
                        + ", durability " + maxDurability.ToString("0.#") + " (Club " + clubDurability.ToString("0.#") +
                        ")");
-        SE_RidingCropBleed applyBalance = bleed;
+        KyBleed applyBalance = bleed;
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"CropStats.Apply: returns {applyBalance} (line 278)");
         }
 
-        SE_RidingCropBleed applyBalanceResult = applyBalance;
+        KyBleed applyBalanceResult = applyBalance;
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"CropStats.Apply: returns {applyBalanceResult} (line 281)");
@@ -78,13 +78,13 @@ internal static class CropStats
         return applyBalanceResult;
     }
 
-    private static SE_RidingCropBleed CreateBleed(CropDef tier, float damagePerSecond)
+    private static KyBleed CreateBleed(CropDef tier, float damagePerSecond)
     {
         try
         {
-            SE_RidingCropBleed bleed = ScriptableObject.CreateInstance<SE_RidingCropBleed>();
-            bleed.name = "SE_" + tier.PrefabName + "_Bleed"; // the name becomes the effect's id (hash): must be unique
-            bleed.Configure(damagePerSecond, CropBalance.BleedDurationSeconds);
+            // the name becomes the effect's id (hash): must be unique
+            KyBleed bleed = KyBleed.Create("SE_" + tier.PrefabName + "_Bleed", damagePerSecond,
+                CropBalance.BleedDurationSeconds);
             bleed.m_name = Loc.Token("ridingcrop_status_bleeding");
             bleed.m_tooltip = Loc.T("ridingcrop_status_bleeding_tooltip", damagePerSecond.ToString("0.#"),
                 CropBalance.BleedDurationSeconds.ToString("0.#"));
@@ -103,13 +103,13 @@ internal static class CropStats
                 return null;
             }
 
-            SE_RidingCropBleed createBleed = bleed;
+            KyBleed createBleed = bleed;
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose($"CropStats.CreateBleed: returns {createBleed} (line 307)");
             }
 
-            SE_RidingCropBleed createBleedResult = createBleed;
+            KyBleed createBleedResult = createBleed;
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose($"CropStats.CreateBleed: returns {createBleedResult} (line 310)");

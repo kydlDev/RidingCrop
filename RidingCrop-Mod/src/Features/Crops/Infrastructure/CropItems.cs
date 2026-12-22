@@ -189,7 +189,7 @@ internal static class CropItems
             shared.m_skillType = CropSkill.Type;
         }
 
-        SE_RidingCropBleed bleed = CropStats.Apply(shared, tier, index);
+        KyBleed bleed = CropStats.Apply(shared, tier, index);
         CropSounds.Apply(shared);
 
         ApplyIcon(shared, bleed, tier);
@@ -225,7 +225,7 @@ internal static class CropItems
     // Inventory icon: a static sprite from the asset bundle (exported in Unity: the crop upright, tilted 45 degrees to
     // the right, in this tier's colour). Nothing is rendered at runtime (user, 2026-11-30). If the sprite is missing
     // the item still works, it just keeps the Club's icon.
-    private static void ApplyIcon(ItemDrop.ItemData.SharedData shared, SE_RidingCropBleed bleed, CropDef tier)
+    private static void ApplyIcon(ItemDrop.ItemData.SharedData shared, KyBleed bleed, CropDef tier)
     {
         string iconName = tier.AlbedoName.Replace("Albedo", "Icon");
         Sprite icon;

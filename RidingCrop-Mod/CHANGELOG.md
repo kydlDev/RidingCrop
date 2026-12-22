@@ -6,6 +6,7 @@
 - Needs KydlCore 1.3.0 or newer. KydlCore writes `config/RidingCrop/translation/English.json` when the game starts; copy it to `German.json`, `French.json` and so on to translate the mod.
 - The settings page (F6) shows every section name, setting name, description and the tab title in your language too.
 - The recipe of every crop (station, station level, amount and ingredients) is a setting in the config file and in the F6 menu. Only the server's admin can change it; the other players get the server's values.
+- Bleeding is the shared effect of KydlCore. A creature has one bleeding at a time, also when a weapon of another KydlDev mod (WhipItUp) hits it.
 
 ### Testing
 - Unit tests: 61 passed.

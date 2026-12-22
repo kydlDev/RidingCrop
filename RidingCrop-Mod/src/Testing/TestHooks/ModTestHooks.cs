@@ -120,8 +120,8 @@ internal static class ModTestHooks
     [TestHook("ridingcrop.bleedDps")]
     private static float BleedDps(string prefab)
     {
-        var bleed = Shared(prefab).m_attackStatusEffect as SE_RidingCropBleed;
-        return bleed == null ? 0f : (float)Math.Round(bleed.DamagePerTick / bleed.TickInterval, Decimals);
+        var bleed = Shared(prefab).m_attackStatusEffect as KyBleed;
+        return bleed == null ? 0f : (float)Math.Round(bleed.DamagePerTick, Decimals);
     }
 
     /// <summary>True when the ObjectDB has a recipe that crafts the item.</summary>
