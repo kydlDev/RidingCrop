@@ -145,7 +145,7 @@ public class SE_RidingCropBleed : StatusEffect
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose(
+                ModLog.Every("SE_RidingCropBleed.UpdateStatusEffect:done", RuleLog.HotSeconds,
                     $"SE_RidingCropBleed.UpdateStatusEffect: no tick - no character or all {m_ticksTotal} ticks done " +
                     $"(dt={dt})");
             }
@@ -158,7 +158,8 @@ public class SE_RidingCropBleed : StatusEffect
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SE_RidingCropBleed.UpdateStatusEffect: next tick in {_tickTimer} s (dt={dt})");
+                ModLog.Every("SE_RidingCropBleed.UpdateStatusEffect:wait", RuleLog.HotSeconds,
+                    $"SE_RidingCropBleed.UpdateStatusEffect: next tick in {_tickTimer} s (dt={dt})");
             }
 
             return;
