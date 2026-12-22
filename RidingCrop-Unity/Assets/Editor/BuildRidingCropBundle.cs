@@ -54,9 +54,8 @@ public static class BuildRidingCropBundle
         string slap = FindClip("slap_sound");
         if (whoosh == null || slap == null)
         {
-            Debug.LogError("[RidingCrop] Could not find whoosh_sound and/or slap_sound (an audio file anywhere under " +
-                "Assets/). " +
-                           $"whoosh: {whoosh ?? "MISSING"}, slap: {slap ?? "MISSING"}");
+            Debug.LogError($"[RidingCrop] Could not find whoosh_sound and/or slap_sound (an audio file anywhere " +
+                $"under Assets/). whoosh: {whoosh ?? "MISSING"}, slap: {slap ?? "MISSING"}");
             return;
         }
 
@@ -90,8 +89,7 @@ public static class BuildRidingCropBundle
             $"x 0.04 metres).");
         if (size.y < 0.5f || size.y > 2f)
             Debug.LogWarning("[RidingCrop] Mesh size is not about 1 metre long. The FBX import scale is probably " +
-                "wrong " +
-                             "(select RidingCrop.fbx > Model tab > Scale Factor / Convert Units).");
+                "wrong (select RidingCrop.fbx > Model tab > Scale Factor / Convert Units).");
 
         string meshPath = $"{Dir}/RidingCropMesh.asset";
         AssetDatabase.DeleteAsset(meshPath);
@@ -132,8 +130,8 @@ public static class BuildRidingCropBundle
             File.Copy(built, finalPath, true);
         }
 
-        Debug.Log($"[RidingCrop] DONE. Bundle: {finalPath}  ({new FileInfo(finalPath).Length / 1024} KB, " +
-            $"Unity {Application.unityVersion}, {target})");
+        Debug.Log($"[RidingCrop] DONE. Bundle: {finalPath}  ({new FileInfo(finalPath).Length / 1024} KB, Unity " +
+            $"{Application.unityVersion}, {target})");
         EditorUtility.RevealInFinder(finalPath);
     }
 

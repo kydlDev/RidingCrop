@@ -145,8 +145,8 @@ internal static class CropAssets
         foreach (CropDef crop in CropTable.All.Where(c => !Albedos.ContainsKey(c.AlbedoName)))
         {
             ModLog.Error("CropAssets: texture '" + crop.AlbedoName + "' for '" + crop.PrefabName +
-                         "' is MISSING from the bundle (rebuild it in Unity: Valheim > Build Riding Crop " +
-                         "Bundle). That crop will NOT be added.");
+                         "' is MISSING from the bundle (rebuild it in Unity: Valheim > Build Riding Crop Bundle). " +
+                         "That crop will NOT be added.");
         }
 
         ModLog.Verbose("CropAssets: bundle sounds -> whoosh: " + NameOrMissing(WhooshClip) + ", slap: " +
@@ -154,8 +154,8 @@ internal static class CropAssets
         if (WhooshClip == null || SlapClip == null)
         {
             ModLog.Warn(
-                "CropAssets: a sound clip is missing from the bundle (rebuild it in Unity: Valheim > Build Riding " +
-                "Crop Bundle). The crops will work, but without their own sound for the missing clip - " +
+                $"CropAssets: a sound clip is missing from the bundle (rebuild it in Unity: Valheim > Build Riding " +
+                $"Crop Bundle). The crops will work, but without their own sound for the missing clip - " +
                 $"whoosh={WhooshClip != null}, slap={SlapClip != null}");
         }
     }

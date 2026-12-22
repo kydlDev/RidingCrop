@@ -80,8 +80,8 @@ public class SE_RidingCropBleed : StatusEffect
         {
             FlightRecorder.Track(character, "RidingCropBleed",
                 () =>
-                    $"bleed {name}: {_ticksDone}/{m_ticksTotal} ticks of {m_damagePerTick:0.#} damage, next tick " +
-                    $"in {_tickTimer:0.0} s, attacker={(_attacker != null ? _attacker.name : "<none>")}");
+                    $"bleed {name}: {_ticksDone}/{m_ticksTotal} ticks of {m_damagePerTick:0.#} damage, next tick in " +
+                    $"{_tickTimer:0.0} s, attacker={(_attacker != null ? _attacker.name : "<none>")}");
         }
     }
 

@@ -14,7 +14,7 @@ namespace RidingCrop;
 /// <summary>
 ///     Makes the seven crops: a COPY of the vanilla Club for each tier (same animations and base stats), with the
 ///     Club's mesh swapped for ours, a material from Valheim's item shader plus the tier's colour texture, the tier's
-///     stats (<see cref="CropBalance" /> ), its recipe, a bleed effect, the sounds and an inventory icon rendered at
+///     stats (<see cref="CropBalance" />), its recipe, a bleed effect, the sounds and an inventory icon rendered at
 ///     runtime.
 /// </summary>
 internal static class CropItems
@@ -124,8 +124,7 @@ internal static class CropItems
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
-                        $"CropItems.StationName: returns \"piece_workbench\" (line 119) - inputs " +
-                        $"(station={station})");
+                        $"CropItems.StationName: returns \"piece_workbench\" (line 119) - inputs (station={station})");
                 }
 
                 return "piece_workbench";
@@ -238,8 +237,7 @@ internal static class CropItems
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"CropItems.ApplyIcon: returns (line 208) - inputs (shared={shared}, bleed={bleed}, " +
-                    $"tier={tier})");
+                    $"CropItems.ApplyIcon: returns (line 208) - inputs (shared={shared}, bleed={bleed}, tier={tier})");
             }
 
             return;

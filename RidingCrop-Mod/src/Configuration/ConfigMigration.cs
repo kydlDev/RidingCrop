@@ -58,15 +58,15 @@ internal static class ConfigMigration
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ConfigMigration.Import: returns false (line 80) - inputs (config={config}, " +
-                    $"oldKey={oldKey}, target={target})");
+                    $"ConfigMigration.Import: returns false (line 80) - inputs (config={config}, oldKey={oldKey}, " +
+                    $"target={target})");
             }
 
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ConfigMigration.Import: returns false (line 84) - inputs (config={config}, " +
-                    $"oldKey={oldKey}, target={target})");
+                    $"ConfigMigration.Import: returns false (line 84) - inputs (config={config}, oldKey={oldKey}, " +
+                    $"target={target})");
             }
 
             return false;
@@ -91,8 +91,8 @@ internal static class ConfigMigration
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"ConfigMigration.Import: returns true (line 105) - inputs (config={config}, " +
-                $"oldKey={oldKey}, target={target})");
+                $"ConfigMigration.Import: returns true (line 105) - inputs (config={config}, oldKey={oldKey}, " +
+                $"target={target})");
         }
 
         return true;

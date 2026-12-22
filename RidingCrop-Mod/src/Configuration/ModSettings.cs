@@ -83,9 +83,8 @@ internal static class ModSettings
         EnableMod = config.Bind("General", "Enable Mod", Old(config, "General", "Enable mod", "General", "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on or off. Needs a game restart: the items and the skill are added when the " +
-                "game starts. " +
-                "While it is off the Riding Crop items are unknown to the game, so keep it on for any world or " +
-                "character that uses them, and use the same value as the server."));
+                "game starts. While it is off the Riding Crop items are unknown to the game, so keep it on for any " +
+                "world or character that uses them, and use the same value as the server."));
 
         CropsEnable = config.Bind("General", "Enable Crops", Old(config, "Crops", "Enable"),
             "Adds the seven Riding Crops and their RidingCrop skill. Needs a game restart. Use the same value as the " +
@@ -108,14 +107,13 @@ internal static class ModSettings
 
         SlapNormalize = config.Bind("Sound", "SlapNormalize", true,
             "On = when the game starts, cut the quiet lead-in from the start of the slap sound so the impact is " +
-            "heard the moment you hit " +
-            "(the slap file has roughly 50-70 ms of build-up before the impact), and raise the sound to the loudest " +
-            "level its data allows. " +
-            "Off = use the sound exactly as it is in the asset bundle. Needs a game restart.");
+            "heard the moment you hit (the slap file has roughly 50-70 ms of build-up before the impact), and raise " +
+            "the sound to the loudest level its data allows. Off = use the sound exactly as it is in the asset " +
+            "bundle. Needs a game restart.");
 
         DebugLog = config.Bind("DebugLog", "Enable", false,
             "Writes detailed lines to the BepInEx log (asset bundle contents, every crop's stats, recipes and " +
-            "stations, sound setup, " +
-            "every whoosh, slap and bleed event). Can be changed while the game runs. For troubleshooting only.");
+            "stations, sound setup, every whoosh, slap and bleed event). Can be changed while the game runs. For " +
+            "troubleshooting only.");
     }
 }

@@ -96,9 +96,8 @@ internal static class CropVisuals
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"CropVisuals.ApplyAlignment: {Visuals.Count} visual(s), " +
-                $"rotation=({RotationX}, {RotationY}, {RotationZ}) degrees, grip offset={GripOffset} m, " +
-                $"scale={ModelScale}");
+                $"CropVisuals.ApplyAlignment: {Visuals.Count} visual(s), rotation=({RotationX}, {RotationY}, " +
+                $"{RotationZ}) degrees, grip offset={GripOffset} m, scale={ModelScale}");
         }
 
         var rotation = Quaternion.Euler(RotationX, RotationY, RotationZ);
@@ -134,15 +133,15 @@ internal static class CropVisuals
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"CropVisuals.SetTexture: returns (line 418) - inputs (material={material}, " +
-                    $"property={property}, texture={texture}, keyword={keyword})");
+                    $"CropVisuals.SetTexture: returns (line 418) - inputs (material={material}, property={property}, " +
+                    $"texture={texture}, keyword={keyword})");
             }
 
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"CropVisuals.SetTexture: returns (line 422) - inputs (material={material}, " +
-                    $"property={property}, texture={texture}, keyword={keyword})");
+                    $"CropVisuals.SetTexture: returns (line 422) - inputs (material={material}, property={property}, " +
+                    $"texture={texture}, keyword={keyword})");
             }
 
             return;
