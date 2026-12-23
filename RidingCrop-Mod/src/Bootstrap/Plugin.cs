@@ -20,14 +20,13 @@ namespace RidingCrop;
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency("com.kydldev.KydlCore", "1.3.0")] // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, EveryoneMustHave - MIGRATION_PLAN part 0).
-public sealed class Plugin : BaseUnityPlugin, IDisposable
+public sealed class Plugin : BaseUnityPlugin
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.RidingCrop.cfg). ModVersion =
     // manifest.json version_number = newest CHANGELOG heading (tests check it).
     internal const string ModGuid = "com.kydldev.RidingCrop";
     internal const string ModName = "RidingCrop";
     internal const string ModVersion = "2.0.4";
-    private ConfigReloader _cfgWatcher;
 
     private Harmony _harmony;
     private ModInstaller _installer;
@@ -58,18 +57,10 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
         RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         ConfigMigration.Run(Config);
-        _cfgWatcher = new ConfigReloader(Config);
 
         _installer = new ModInstaller(Config);
         bool installed = _installer.Install();
         KyConfigText.Register(Config); // after the last Bind: F6 / F1 texts come from English.json (1.3.0)
-        Config.SettingChanged += (s, e) =>
-        {
-            if (_installer != null)
-            {
-                _installer.Refresh();
-            }
-        };
         ModLog.Verbose("Plugin: ModInstaller " + (installed ? "installed" : "reported a problem"));
 
         _harmony = new Harmony(ModGuid);
@@ -78,24 +69,8 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         InStartup = false;
     }
 
-    private void Update()
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("Plugin.Update", RuleLog.HotSeconds,
-                $"Plugin.Update: tick - cfgWatcher={_cfgWatcher != null}, installer={_installer != null}, " +
-                $"inStartup={InStartup}");
-        }
-
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Tick();
-        }
-    }
-
     private void OnDestroy()
     {
-        Dispose();
         if (_installer != null)
         {
             _installer.Uninstall();
@@ -107,17 +82,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
             _harmony.UnpatchSelf();
         }
 
-        ModLog.Verbose(
-            $"Plugin: destroyed (patches removed) - harmony={_harmony != null}, installer={_installer != null}, " +
-            $"cfgWatcher={_cfgWatcher != null}");
-    }
-
-    /// <summary>Releases what the plugin owns: the config file watcher.</summary>
-    public void Dispose()
-    {
-        bool had = _cfgWatcher != null;
-        _cfgWatcher?.Dispose();
-        _cfgWatcher = null;
-        ModLog.Verbose($"Plugin.Dispose: config watcher {(had ? "disposed" : "was not set")}");
+        ModLog.Verbose($"Plugin: destroyed, installer gone={_installer == null}");
     }
 }
