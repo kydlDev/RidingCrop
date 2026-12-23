@@ -26,12 +26,6 @@ internal static class Functions
             RuleLog.Verbose($"Functions.IsOn: returns {isOn} (line 25)");
         }
 
-        bool isOnResult = isOn;
-        if (RuleLog.IsOn())
-        {
-            RuleLog.Every("Functions.IsOn:28", RuleLog.HotSeconds, $"Functions.IsOn: returns {isOnResult} (line 28)");
-        }
-
-        return isOnResult;
+        return isOn;
     }
 }

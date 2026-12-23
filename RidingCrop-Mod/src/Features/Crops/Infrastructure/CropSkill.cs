@@ -40,15 +40,13 @@ internal static class CropSkill
 
         ModLog.Verbose("CropSkill.SetIcon: icon=" + (icon != null) + ", already set=" + _iconSet + ", skill type " +
                        (int)Type + " -> " + set);
+        bool setIcon = set;
+        if (RuleLog.IsOn())
         {
-            bool setIcon = set;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropSkill.SetIcon: returns {setIcon} (line 41)");
-            }
-
-            return setIcon;
+            ModLog.Verbose($"CropSkill.SetIcon: returns {setIcon} (line 41)");
         }
+
+        return setIcon;
     }
 
     /// <summary>Registers the skill. Must run before the game creates its Skills object (Plugin.Awake).</summary>

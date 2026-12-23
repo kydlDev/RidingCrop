@@ -49,15 +49,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.Blunt(tier={tier})");
         }
 
+        float bluntResult = BaseBluntDamage * (float)Math.Pow(1f + DamageGrowthPerTier, tier);
+        if (RuleLog.IsOn())
         {
-            float bluntResult = BaseBluntDamage * (float)Math.Pow(1f + DamageGrowthPerTier, tier);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.Blunt: returns {bluntResult} (line 46)");
-            }
-
-            return bluntResult;
+            RuleLog.Verbose($"CropBalance.Blunt: returns {bluntResult} (line 46)");
         }
+
+        return bluntResult;
     }
 
     /// <summary>Bleed damage per second of a tier.</summary>
@@ -68,15 +66,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.BleedPerSecond(tier={tier})");
         }
 
+        float bleedPerSecond = BaseBleedDamagePerSecond * (float)Math.Pow(1f + BleedGrowthPerTier, tier);
+        if (RuleLog.IsOn())
         {
-            float bleedPerSecond = BaseBleedDamagePerSecond * (float)Math.Pow(1f + BleedGrowthPerTier, tier);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.BleedPerSecond: returns {bleedPerSecond} (line 53)");
-            }
-
-            return bleedPerSecond;
+            RuleLog.Verbose($"CropBalance.BleedPerSecond: returns {bleedPerSecond} (line 53)");
         }
+
+        return bleedPerSecond;
     }
 
     /// <summary>Durability of a tier at quality 1.</summary>
@@ -87,15 +83,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.Durability(tier={tier})");
         }
 
+        float durabilityResult = BaseDurability + DurabilityStepPerTier * tier;
+        if (RuleLog.IsOn())
         {
-            float durabilityResult = BaseDurability + DurabilityStepPerTier * tier;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.Durability: returns {durabilityResult} (line 60)");
-            }
-
-            return durabilityResult;
+            RuleLog.Verbose($"CropBalance.Durability: returns {durabilityResult} (line 60)");
         }
+
+        return durabilityResult;
     }
 
     /// <summary>Blunt damage at a quality level (1..MaxQuality).</summary>
@@ -106,15 +100,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.BluntAtQuality(tier={tier}, quality={quality})");
         }
 
+        float bluntAtQuality = Blunt(tier) + (quality - 1) * BluntPerLevel;
+        if (RuleLog.IsOn())
         {
-            float bluntAtQuality = Blunt(tier) + (quality - 1) * BluntPerLevel;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.BluntAtQuality: returns {bluntAtQuality} (line 67)");
-            }
-
-            return bluntAtQuality;
+            RuleLog.Verbose($"CropBalance.BluntAtQuality: returns {bluntAtQuality} (line 67)");
         }
+
+        return bluntAtQuality;
     }
 
     /// <summary>Stagger damage of a hit.</summary>
@@ -125,15 +117,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.Stagger(tier={tier})");
         }
 
+        float staggerResult = StaggerTable[tier];
+        if (RuleLog.IsOn())
         {
-            float staggerResult = StaggerTable[tier];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.Stagger: returns {staggerResult} (line 74)");
-            }
-
-            return staggerResult;
+            RuleLog.Verbose($"CropBalance.Stagger: returns {staggerResult} (line 74)");
         }
+
+        return staggerResult;
     }
 
     /// <summary>The game stores stagger as a multiplier on the blunt damage.</summary>
@@ -144,15 +134,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.StaggerMultiplier(tier={tier})");
         }
 
+        float staggerMultiplier = StaggerTable[tier] / Blunt(tier);
+        if (RuleLog.IsOn())
         {
-            float staggerMultiplier = StaggerTable[tier] / Blunt(tier);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.StaggerMultiplier: returns {staggerMultiplier} (line 81)");
-            }
-
-            return staggerMultiplier;
+            RuleLog.Verbose($"CropBalance.StaggerMultiplier: returns {staggerMultiplier} (line 81)");
         }
+
+        return staggerMultiplier;
     }
 
     internal static float Knockback(int tier)
@@ -162,15 +150,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.Knockback(tier={tier})");
         }
 
+        float knockback = KnockbackTable[tier];
+        if (RuleLog.IsOn())
         {
-            float knockback = KnockbackTable[tier];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.Knockback: returns {knockback} (line 87)");
-            }
-
-            return knockback;
+            RuleLog.Verbose($"CropBalance.Knockback: returns {knockback} (line 87)");
         }
+
+        return knockback;
     }
 
     internal static float Stamina(int tier)
@@ -180,15 +166,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.Stamina(tier={tier})");
         }
 
+        float stamina = StaminaTable[tier];
+        if (RuleLog.IsOn())
         {
-            float stamina = StaminaTable[tier];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.Stamina: returns {stamina} (line 93)");
-            }
-
-            return stamina;
+            RuleLog.Verbose($"CropBalance.Stamina: returns {stamina} (line 93)");
         }
+
+        return stamina;
     }
 
     internal static float BlockArmor(int tier)
@@ -198,15 +182,13 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.BlockArmor(tier={tier})");
         }
 
+        float blockArmor = BlockArmorTable[tier];
+        if (RuleLog.IsOn())
         {
-            float blockArmor = BlockArmorTable[tier];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.BlockArmor: returns {blockArmor} (line 99)");
-            }
-
-            return blockArmor;
+            RuleLog.Verbose($"CropBalance.BlockArmor: returns {blockArmor} (line 99)");
         }
+
+        return blockArmor;
     }
 
     internal static float BlockForce(int tier)
@@ -216,14 +198,12 @@ internal static class CropBalance
             RuleLog.Verbose($"CropBalance.BlockForce(tier={tier})");
         }
 
+        float blockForce = BlockForceTable[tier];
+        if (RuleLog.IsOn())
         {
-            float blockForce = BlockForceTable[tier];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"CropBalance.BlockForce: returns {blockForce} (line 105)");
-            }
-
-            return blockForce;
+            RuleLog.Verbose($"CropBalance.BlockForce: returns {blockForce} (line 105)");
         }
+
+        return blockForce;
     }
 }

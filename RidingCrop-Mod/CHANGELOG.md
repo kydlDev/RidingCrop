@@ -7,6 +7,7 @@
 - The settings page (F6) shows every section name, setting name, description and the tab title in your language too.
 - The recipe of every crop (station, station level, amount and ingredients) is a setting in the config file and in the F6 menu. Only the server's admin can change it; the other players get the server's values.
 - Bleeding is the shared effect of KydlCore. A creature has one bleeding at a time, also when a weapon of another KydlDev mod (WhipItUp) hits it.
+- Less work whenever the game creates an effect, and with the debug log on the start writes a few lines about the sounds instead of one per loud sound sample.
 
 ### Testing
 - Unit tests: 61 passed.

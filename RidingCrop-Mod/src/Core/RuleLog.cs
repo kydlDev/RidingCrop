@@ -53,6 +53,24 @@ public static class RuleLog
     }
 
     /// <summary>
+    ///     Would <see cref="Every" /> write a line for this key now? Asked before the text is built in code that runs
+    ///     thousands of times. Expected outcome: true at most once per <paramref name="seconds" />.
+    /// </summary>
+    public static bool Due(string key, double seconds)
+    {
+        if (!On)
+        {
+            return false;
+        }
+
+        lock (LastWritten)
+        {
+            return !LastWritten.TryGetValue(key, out long last) ||
+                   Clock.ElapsedMilliseconds - last >= seconds * MillisecondsPerSecond;
+        }
+    }
+
+    /// <summary>
     ///     Writes the line at most once per <paramref name="seconds" /> for this key (code that runs every frame).
     ///     Expected outcome: true when written.
     /// </summary>

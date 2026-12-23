@@ -69,13 +69,7 @@ internal static class CropStats
             ModLog.Verbose($"CropStats.Apply: returns {applyBalance} (line 278)");
         }
 
-        KyBleed applyBalanceResult = applyBalance;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropStats.Apply: returns {applyBalanceResult} (line 281)");
-        }
-
-        return applyBalanceResult;
+        return applyBalance;
     }
 
     private static KyBleed CreateBleed(CropDef tier, float damagePerSecond)
@@ -109,13 +103,7 @@ internal static class CropStats
                 ModLog.Verbose($"CropStats.CreateBleed: returns {createBleed} (line 307)");
             }
 
-            KyBleed createBleedResult = createBleed;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropStats.CreateBleed: returns {createBleedResult} (line 310)");
-            }
-
-            return createBleedResult;
+            return createBleed;
         }
         catch (Exception ex)
         {

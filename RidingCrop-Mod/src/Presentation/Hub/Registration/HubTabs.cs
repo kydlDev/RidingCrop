@@ -27,22 +27,12 @@ internal static class HubTabs
     internal static bool UnregisterModPage()
     {
         KyHub.RemoveTab(Plugin.ModGuid, SettingsId);
+        bool unregisterModPage = !KyHub.HasTab(Plugin.ModGuid, SettingsId);
+        if (RuleLog.IsOn())
         {
-            bool unregisterModPage = !KyHub.HasTab(Plugin.ModGuid, SettingsId);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"HubTabs.UnregisterModPage: returns {unregisterModPage} (line 32)");
-            }
-
-            {
-                bool unregisterModPageResult = unregisterModPage;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"HubTabs.UnregisterModPage: returns {unregisterModPageResult} (line 35)");
-                }
-
-                return unregisterModPageResult;
-            }
+            ModLog.Verbose($"HubTabs.UnregisterModPage: returns {unregisterModPage} (line 32)");
         }
+
+        return unregisterModPage;
     }
 }

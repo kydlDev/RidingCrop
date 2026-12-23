@@ -321,23 +321,13 @@ internal static class CropSounds
             ModLog.Verbose($"CropSounds.IsSound(prefab={prefab})");
         }
 
+        bool isSound = prefab != null && prefab.GetComponent<ZSFX>() != null;
+        if (RuleLog.IsOn())
         {
-            bool isSound = prefab != null && prefab.GetComponent<ZSFX>() != null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropSounds.IsSound: returns {isSound} (line 419)");
-            }
-
-            {
-                bool isSoundResult = isSound;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.IsSound: returns {isSoundResult} (line 422)");
-                }
-
-                return isSoundResult;
-            }
+            ModLog.Verbose($"CropSounds.IsSound: returns {isSound} (line 419)");
         }
+
+        return isSound;
     }
 
     private static bool HasSound(EffectList list)
@@ -362,23 +352,13 @@ internal static class CropSounds
         List<EffectList.EffectData> kept = list == null || list.m_effectPrefabs == null
             ? new List<EffectList.EffectData>()
             : list.m_effectPrefabs.Where(e => e != null && !(e.m_prefab != null && IsSound(e.m_prefab))).ToList();
+        var withoutSounds = new EffectList { m_effectPrefabs = kept.ToArray() };
+        if (RuleLog.IsOn())
         {
-            var withoutSounds = new EffectList { m_effectPrefabs = kept.ToArray() };
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSounds} (line 452)");
-            }
-
-            {
-                EffectList withoutSoundsResult = withoutSounds;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSoundsResult} (line 455)");
-                }
-
-                return withoutSoundsResult;
-            }
+            ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSounds} (line 452)");
         }
+
+        return withoutSounds;
     }
 
     // A copy of the list with our effect added.
@@ -393,45 +373,31 @@ internal static class CropSounds
             ? new List<EffectList.EffectData>()
             : list.m_effectPrefabs.Where(e => e != null).ToList();
         entries.Add(new EffectList.EffectData { m_prefab = prefab, m_enabled = true, m_variant = -1 });
+        var withResult = new EffectList { m_effectPrefabs = entries.ToArray() };
+        if (RuleLog.IsOn())
         {
-            var withResult = new EffectList { m_effectPrefabs = entries.ToArray() };
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropSounds.With: returns {withResult} (line 475)");
-            }
-
-            {
-                EffectList withValue = withResult;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.With: returns {withValue} (line 478)");
-                }
-
-                return withValue;
-            }
+            ModLog.Verbose($"CropSounds.With: returns {withResult} (line 475)");
         }
+
+        return withResult;
     }
 
     private static void LogEffects(string label, EffectList list)
     {
         if (!ModSettings.DebugOn)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropSounds.LogEffects: returns (line 489) - inputs (label={label}, list={list})");
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose(
-                            $"CropSounds.LogEffects: returns (line 492) - inputs (label={label}, list={list})");
-                    }
-
-                    return;
-                }
+                ModLog.Verbose($"CropSounds.LogEffects: returns (line 489) - inputs (label={label}, list={list})");
             }
+
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose(
+                    $"CropSounds.LogEffects: returns (line 492) - inputs (label={label}, list={list})");
+            }
+
+            return;
         }
 
         string names = list == null || list.m_effectPrefabs == null

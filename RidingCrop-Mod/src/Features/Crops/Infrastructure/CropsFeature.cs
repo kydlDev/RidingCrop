@@ -85,13 +85,7 @@ internal sealed class CropsFeature : IFeature
             ModLog.Verbose($"CropsFeature.Start: returns {startResult} (line 83)");
         }
 
-        bool startValue = startResult;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropsFeature.Start: returns {startValue} (line 86)");
-        }
-
-        return startValue;
+        return startResult;
     }
 
     public bool Stop()
@@ -106,12 +100,6 @@ internal sealed class CropsFeature : IFeature
             ModLog.Verbose($"CropsFeature.Stop: returns {stop} (line 100)");
         }
 
-        bool stopResult = stop;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropsFeature.Stop: returns {stopResult} (line 103)");
-        }
-
-        return stopResult;
+        return stop;
     }
 }

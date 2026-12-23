@@ -1,6 +1,5 @@
 // SlapOncePerSwingPatch.cs - Makes the slap sound play only ONCE per swing
 
-using System.Linq;
 using HarmonyLib;
 using KydlCore.Common;
 using RidingCrop.Core;
@@ -30,15 +29,23 @@ internal static class SlapOncePerSwingPatch
         GameObject slap = CropSounds.SlapPrefab;
         if (entries == null || (whoosh == null && slap == null))
         {
-            RuleLog.Every("SlapOncePerSwingPatch.Prefix:none", RuleLog.HotSeconds,
-                $"SlapOncePerSwingPatch.Prefix: nothing to do (entries={entries != null}, whoosh={whoosh != null}, " +
-                $"slap={slap != null})");
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Every("SlapOncePerSwingPatch.Prefix:none", RuleLog.HotSeconds,
+                    $"SlapOncePerSwingPatch.Prefix: nothing to do (entries={entries != null}, " +
+                    $"whoosh={whoosh != null}, slap={slap != null})");
+            }
+
             return;
         }
 
-        foreach (EffectList.EffectData entry in entries.Where(e => e != null && e.m_prefab != null))
+        // The game comes here for every effect it creates: a plain loop makes no garbage.
+        for (int i = 0; i < entries.Length; i++)
         {
-            Check(entry, whoosh, slap);
+            if (entries[i] != null && entries[i].m_prefab != null)
+            {
+                Check(entries[i], whoosh, slap);
+            }
         }
     }
 
@@ -46,8 +53,12 @@ internal static class SlapOncePerSwingPatch
     {
         if (entry.m_prefab == whoosh)
         {
-            ModLog.Verbose("[sound] frame " + Time.frameCount + ": whoosh requested by an effect list (enabled=" +
-                           entry.m_enabled + ").");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"[sound] frame {Time.frameCount}: whoosh requested by an effect list " +
+                               $"(enabled={entry.m_enabled}).");
+            }
+
             return;
         }
 
@@ -70,8 +81,11 @@ internal static class SlapOncePerSwingPatch
             _lastSlapTime = now;
         }
 
-        ModLog.Verbose(duplicate
-            ? "[sound] frame " + Time.frameCount + ": duplicate slap in the same swing suppressed."
-            : "[sound] frame " + Time.frameCount + ": slap requested by an effect list.");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(duplicate
+                ? $"[sound] frame {Time.frameCount}: duplicate slap in the same swing suppressed."
+                : $"[sound] frame {Time.frameCount}: slap requested by an effect list.");
+        }
     }
 }

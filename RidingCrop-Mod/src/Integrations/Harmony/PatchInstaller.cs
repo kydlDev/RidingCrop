@@ -38,16 +38,13 @@ internal static class PatchInstaller
                 "PatchInstaller: Harmony PatchAll failed - the slap may play twice when a swing hits several " +
                 "targets. " +
                 e.GetType().Name + ": " + e.Message);
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"PatchInstaller.Apply: returns false (line 39) - inputs (harmony={harmony}, " +
-                        $"assembly={assembly})");
-                }
-
-                return false;
+                ModLog.Verbose(
+                    $"PatchInstaller.Apply: returns false (line 39) - inputs (harmony={harmony}, assembly={assembly})");
             }
+
+            return false;
         }
     }
 }

@@ -38,23 +38,13 @@ internal static class SoundMath
             }
         }
 
+        float peakResult = peak;
+        if (RuleLog.IsOn())
         {
-            float peakResult = peak;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"SoundMath.Peak: returns {peakResult} (line 43)");
-            }
-
-            {
-                float peakValue = peakResult;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Verbose($"SoundMath.Peak: returns {peakValue} (line 46)");
-                }
-
-                return peakValue;
-            }
+            RuleLog.Verbose($"SoundMath.Peak: returns {peakResult} (line 43)");
         }
+
+        return peakResult;
     }
 
     /// <summary>
@@ -78,45 +68,31 @@ internal static class SoundMath
         {
             if (Math.Abs(data[i]) >= level)
             {
-                {
-                    int onsetFrameResult = i / channels;
-                    if (RuleLog.IsOn())
-                    {
-                        RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameResult} (line 75)");
-                    }
-
-                    {
-                        int onsetFrameValue = onsetFrameResult;
-                        if (RuleLog.IsOn())
-                        {
-                            RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameValue} (line 78)");
-                        }
-
-                        return onsetFrameValue;
-                    }
-                }
-            }
-        }
-
-        {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose(
-                    $"SoundMath.OnsetFrame: returns 0 (line 87) - inputs (data={data}, channels={channels}, " +
-                    $"peak={peak}, fraction={fraction})");
-            }
-
-            {
+                int onsetFrameResult = i / channels;
                 if (RuleLog.IsOn())
                 {
-                    RuleLog.Verbose(
-                        $"SoundMath.OnsetFrame: returns 0 (line 91) - inputs (data={data}, channels={channels}, " +
-                        $"peak={peak}, fraction={fraction})");
+                    RuleLog.Verbose($"SoundMath.OnsetFrame: returns {onsetFrameResult} (line 75)");
                 }
 
-                return 0;
+                return onsetFrameResult;
             }
         }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose(
+                $"SoundMath.OnsetFrame: returns 0 (line 87) - inputs (data={data}, channels={channels}, peak={peak}, " +
+                $"fraction={fraction})");
+        }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose(
+                $"SoundMath.OnsetFrame: returns 0 (line 91) - inputs (data={data}, channels={channels}, peak={peak}, " +
+                $"fraction={fraction})");
+        }
+
+        return 0;
     }
 
     /// <summary>The frame to start playback at: 5 ms before the impact.</summary>
@@ -127,23 +103,13 @@ internal static class SoundMath
             RuleLog.Verbose($"SoundMath.StartFrame(onsetFrame={onsetFrame}, frequency={frequency})");
         }
 
+        int max = Math.Max(0, onsetFrame - frequency / 200);
+        if (RuleLog.IsOn())
         {
-            int max = Math.Max(0, onsetFrame - frequency / 200);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"SoundMath.StartFrame: returns {max} (line 107)");
-            }
-
-            {
-                int startFrameResult = max;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Verbose($"SoundMath.StartFrame: returns {startFrameResult} (line 110)");
-                }
-
-                return startFrameResult;
-            }
+            RuleLog.Verbose($"SoundMath.StartFrame: returns {max} (line 107)");
         }
+
+        return max;
     }
 
     /// <summary>Gain that makes the clip as loud as its data allows (never below 1).</summary>
@@ -154,23 +120,13 @@ internal static class SoundMath
             RuleLog.Verbose($"SoundMath.NormalizeGain(peak={peak})");
         }
 
+        float max = Math.Max(1f, 0.98f / peak);
+        if (RuleLog.IsOn())
         {
-            float max = Math.Max(1f, 0.98f / peak);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"SoundMath.NormalizeGain: returns {max} (line 126)");
-            }
-
-            {
-                float normalizeGain = max;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Verbose($"SoundMath.NormalizeGain: returns {normalizeGain} (line 129)");
-                }
-
-                return normalizeGain;
-            }
+            RuleLog.Verbose($"SoundMath.NormalizeGain: returns {max} (line 126)");
         }
+
+        return max;
     }
 
     /// <summary>
@@ -208,23 +164,13 @@ internal static class SoundMath
             }
         }
 
+        float[] trimAndNormalize = output;
+        if (RuleLog.IsOn())
         {
-            float[] trimAndNormalize = output;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalize} (line 172)");
-            }
-
-            {
-                float[] trimAndNormalizeResult = trimAndNormalize;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalizeResult} (line 175)");
-                }
-
-                return trimAndNormalizeResult;
-            }
+            RuleLog.Verbose($"SoundMath.TrimAndNormalize: returns {trimAndNormalize} (line 172)");
         }
+
+        return trimAndNormalize;
     }
 
     /// <summary>Soft limiter: levels above the knee are bent towards 1 with a tanh curve.</summary>
@@ -232,52 +178,22 @@ internal static class SoundMath
     /// <returns>The limited level.</returns>
     internal static float SoftLimit(float amplified)
     {
-        if (RuleLog.IsOn())
-        {
-            RuleLog.Verbose($"SoundMath.SoftLimit(amplified={amplified})");
-        }
+        const float headroom = 1f - LimiterKnee;
 
         // Stryker disable once Equality : at the knee the curve starts with tanh(0) = 0, so both branches return the
         // knee
-        if (amplified <= LimiterKnee)
+        float limited = amplified <= LimiterKnee
+            ? amplified
+            : LimiterKnee + headroom * (float)Math.Tanh((amplified - LimiterKnee) / headroom);
+
+        // Called for every loud sample of a clip: at most one line in a while, and no text for the others.
+        if (RuleLog.Due("SoundMath.SoftLimit", RuleLog.HotSeconds))
         {
-            {
-                float softLimit = amplified;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit} (line 197)");
-                }
-
-                {
-                    float softLimitValue = softLimit;
-                    if (RuleLog.IsOn())
-                    {
-                        RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitValue} (line 200)");
-                    }
-
-                    return softLimitValue;
-                }
-            }
+            RuleLog.Every("SoundMath.SoftLimit", RuleLog.HotSeconds,
+                $"SoundMath.SoftLimit: returns {limited} - inputs (amplified={amplified})");
         }
 
-        const float headroom = 1f - LimiterKnee;
-        {
-            float softLimitResult = LimiterKnee + headroom * (float)Math.Tanh((amplified - LimiterKnee) / headroom);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimitResult} (line 209)");
-            }
-
-            {
-                float softLimit2 = softLimitResult;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Verbose($"SoundMath.SoftLimit: returns {softLimit2} (line 212)");
-                }
-
-                return softLimit2;
-            }
-        }
+        return limited;
     }
 
     /// <summary>Multiplies every sample by <paramref name="gain" /> and soft-limits the loud ones, in place.</summary>

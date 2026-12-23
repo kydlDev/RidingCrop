@@ -41,13 +41,7 @@ internal sealed class SoundsFeature : IFeature
             ModLog.Verbose("SoundsFeature.Start: returns " + startResult + " (line 35)");
         }
 
-        bool startValue = startResult;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"SoundsFeature.Start: returns {startValue} (line 38)");
-        }
-
-        return startValue;
+        return startResult;
     }
 
     public bool Stop()
@@ -61,12 +55,6 @@ internal sealed class SoundsFeature : IFeature
             ModLog.Verbose("SoundsFeature.Stop: returns " + stop + " (line 51)");
         }
 
-        bool stopResult = stop;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"SoundsFeature.Stop: returns {stopResult} (line 54)");
-        }
-
-        return stopResult;
+        return stop;
     }
 }
