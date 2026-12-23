@@ -3,6 +3,7 @@ using BenchmarkDotNet.Attributes;
 namespace RidingCrop.Benchmarks;
 
 /// <summary>Crop stat formulas, asked when an item tooltip or a hit is built.</summary>
+// Runs: key press
 [MemoryDiagnoser]
 public class CropBenchmarks
 {

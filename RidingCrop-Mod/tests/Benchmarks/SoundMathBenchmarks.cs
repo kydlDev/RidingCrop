@@ -4,6 +4,7 @@ using BenchmarkDotNet.Attributes;
 namespace RidingCrop.Benchmarks;
 
 /// <summary>The whip-crack sound pipeline: runs once per sound at start-up (comparison axis: clip length).</summary>
+// Runs: game start
 [MemoryDiagnoser]
 public class SoundMathBenchmarks
 {
