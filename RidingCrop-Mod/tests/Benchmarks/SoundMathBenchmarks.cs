@@ -43,10 +43,4 @@ public class SoundMathBenchmarks
     {
         return SoundMath.TrimAndNormalize(_data, _channels, _frequency, 4000, 2.5f);
     }
-
-    [Benchmark]
-    public float SoftLimit()
-    {
-        return SoundMath.SoftLimit(0.93f);
-    }
 }
