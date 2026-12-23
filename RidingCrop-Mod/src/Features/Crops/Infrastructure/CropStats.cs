@@ -3,7 +3,6 @@
 using System;
 using KydlCore.Common;
 using RidingCrop.Core;
-using UnityEngine;
 
 namespace RidingCrop;
 
@@ -77,7 +76,7 @@ internal static class CropStats
         try
         {
             // the name becomes the effect's id (hash): must be unique
-            KyBleed bleed = KyBleed.Create("SE_" + tier.PrefabName + "_Bleed", damagePerSecond,
+            var bleed = KyBleed.Create("SE_" + tier.PrefabName + "_Bleed", damagePerSecond,
                 CropBalance.BleedDurationSeconds);
             bleed.m_name = Loc.Token("ridingcrop_status_bleeding");
             bleed.m_tooltip = Loc.T("ridingcrop_status_bleeding_tooltip", damagePerSecond.ToString("0.#"),
