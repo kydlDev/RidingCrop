@@ -2,6 +2,7 @@
 
 using BepInEx.Configuration;
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace RidingCrop;
 
@@ -32,10 +33,10 @@ internal static class ModSettings
     internal static bool On => EnableMod == null || EnableMod.Value;
 
     /// <summary>Are the crops (items and skill) on? EnableMod and [Crops] Enable.</summary>
-    internal static bool CropsOn => Functions.IsOn(On, CropsEnable == null || CropsEnable.Value);
+    internal static bool CropsOn => FeatureRules.IsOn(On, CropsEnable == null || CropsEnable.Value);
 
     /// <summary>Do the crops use their own sounds? EnableMod and [Sound] Enable.</summary>
-    internal static bool SoundsOn => Functions.IsOn(On, SoundEnable == null || SoundEnable.Value);
+    internal static bool SoundsOn => FeatureRules.IsOn(On, SoundEnable == null || SoundEnable.Value);
 
     /// <summary>Is the detailed log on?</summary>
     internal static bool DebugOn => DebugLog != null && DebugLog.Value;

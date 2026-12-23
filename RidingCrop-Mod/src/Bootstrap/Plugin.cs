@@ -54,8 +54,8 @@ public sealed class Plugin : BaseUnityPlugin
         int adminShared =
             KyNetwork.ShareAdminOnly(ModSync.Sync,
                 Config); // network check + server-decided settings (KydlCore KyNetwork)
-        RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
-        RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
+        // the pure code logs through ModLog (PROJECT_RULES 8)
+        RuleLog.Connect(ModLog.Verbose, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
         ConfigMigration.Run(Config);
 
         _installer = new ModInstaller(Config);
