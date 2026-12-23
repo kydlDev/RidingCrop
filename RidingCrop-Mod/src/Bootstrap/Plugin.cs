@@ -1,5 +1,6 @@
 // Plugin.cs - Adds seven craftable one-handed weapons, the "Riding Crop" family (a weakest-to-strongest
 
+using System;
 using System.IO;
 using BepInEx;
 using HarmonyLib;
@@ -19,7 +20,7 @@ namespace RidingCrop;
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency("com.kydldev.KydlCore", "1.3.0")] // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, EveryoneMustHave - MIGRATION_PLAN part 0).
-public sealed class Plugin : BaseUnityPlugin
+public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.RidingCrop.cfg). ModVersion =
     // manifest.json version_number = newest CHANGELOG heading (tests check it).
@@ -70,6 +71,13 @@ public sealed class Plugin : BaseUnityPlugin
 
     private void OnDestroy()
     {
+        ModLog.Verbose($"Plugin.OnDestroy: installer present={_installer != null}");
+        Dispose();
+    }
+
+    /// <summary>Takes the KY hub tabs and the patches away again.</summary>
+    public void Dispose()
+    {
         if (_installer != null)
         {
             _installer.Uninstall();
@@ -79,8 +87,9 @@ public sealed class Plugin : BaseUnityPlugin
         if (_harmony != null)
         {
             _harmony.UnpatchSelf();
+            _harmony = null;
         }
 
-        ModLog.Verbose($"Plugin: destroyed, installer gone={_installer == null}");
+        ModLog.Verbose($"Plugin: destroyed, installer gone={_installer == null}, patches gone={_harmony == null}");
     }
 }

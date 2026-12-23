@@ -1,6 +1,6 @@
 # SonarQube RidingCrop - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-12-23 20:26:35, http://localhost:9000/dashboard?id=RidingCrop
+Run 2026-12-23 23:44:23, http://localhost:9000/dashboard?id=RidingCrop
 
 | Measure | Value |
 |---|---|
@@ -10,7 +10,7 @@ Run 2026-12-23 20:26:35, http://localhost:9000/dashboard?id=RidingCrop
 | coverage | 100.0 |
 | duplicated_lines_density | 0.0 |
 | line_coverage | 100.0 |
-| ncloc | 1823 |
+| ncloc | 1773 |
 | reliability_rating | 1.0 |
 | security_hotspots | 0 |
 | security_rating | 1.0 |
@@ -19,7 +19,7 @@ Run 2026-12-23 20:26:35, http://localhost:9000/dashboard?id=RidingCrop
 
 ## Open issues (4), most severe first
 
-- [MINOR CODE_SMELL] RidingCrop-Mod/src/Configuration/ModSettings.cs :63 - Define a constant instead of using this literal 'Sound' 5 times. (csharpsquid:S1192)
-- [MINOR CODE_SMELL] RidingCrop-Mod/src/Configuration/ModSettings.cs :52 - Define a constant instead of using this literal 'General' 5 times. (csharpsquid:S1192)
-- [MINOR CODE_SMELL] RidingCrop-Mod/src/Bootstrap/Plugin.cs :55 - Remove the unused local variable 'adminShared'. (csharpsquid:S1481)
+- [MINOR CODE_SMELL] RidingCrop-Mod/src/Configuration/ModSettings.cs :64 - Define a constant instead of using this literal 'Sound' 5 times. (csharpsquid:S1192)
+- [MINOR CODE_SMELL] RidingCrop-Mod/src/Configuration/ModSettings.cs :53 - Define a constant instead of using this literal 'General' 5 times. (csharpsquid:S1192)
+- [MINOR CODE_SMELL] RidingCrop-Mod/src/Bootstrap/Plugin.cs :53 - Remove the unused local variable 'adminShared'. (csharpsquid:S1481)
 - [INFO CODE_SMELL] RidingCrop-Mod/tests/Unit/CropRecipeDataTests.cs :65 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
