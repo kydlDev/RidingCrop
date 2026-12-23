@@ -1,7 +1,6 @@
 // CropSounds.cs - Gives the crops their own swing (whoosh) and hit (slap) sounds
 
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using KydlCore.Common;
 using UnityEngine;
@@ -110,7 +109,7 @@ internal static class CropSounds
         ModLog.Verbose($"CropSounds: {shared.m_name} m_triggerEffect = {KyEffects.Describe(shared.m_triggerEffect)}");
         ModLog.Verbose($"CropSounds: {shared.m_name} m_hitEffect = {KyEffects.Describe(shared.m_hitEffect)}");
         ModLog.Verbose($"CropSounds: {shared.m_name} m_hitTerrainEffect = " +
-            $"{KyEffects.Describe(shared.m_hitTerrainEffect)}");
+                       $"{KyEffects.Describe(shared.m_hitTerrainEffect)}");
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"CropSounds.LogAllEffects: logged the four effect lists of {shared.m_name}");

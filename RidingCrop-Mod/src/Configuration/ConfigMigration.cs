@@ -3,7 +3,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using BepInEx.Configuration;
-using HarmonyLib;
 using KydlCore.Common;
 
 namespace RidingCrop;

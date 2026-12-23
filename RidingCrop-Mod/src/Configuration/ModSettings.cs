@@ -1,6 +1,5 @@
 // ModSettings.cs - Player config (BepInEx entries, bound once from Plugin.Awake)
 
-using System.Collections.Generic;
 using BepInEx.Configuration;
 using KydlCore.Common;
 
@@ -51,7 +50,7 @@ internal static class ModSettings
         }
 
         EnableMod = config.Bind("General", "Enable Mod", KyMovedSettings.Old(config, true, "General", "Enable mod",
-            "General", "EnableAll"),
+                "General", "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on or off. Needs a game restart: the items and the skill are added when the " +
                 "game starts. While it is off the Riding Crop items are unknown to the game, so keep it on for any " +
