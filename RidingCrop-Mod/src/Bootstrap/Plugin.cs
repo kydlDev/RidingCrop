@@ -1,6 +1,5 @@
 // Plugin.cs - Adds seven craftable one-handed weapons, the "Riding Crop" family (a weakest-to-strongest
 
-using System;
 using System.IO;
 using BepInEx;
 using HarmonyLib;
