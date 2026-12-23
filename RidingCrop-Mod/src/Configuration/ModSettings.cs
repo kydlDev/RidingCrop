@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using BepInEx.Configuration;
 using KydlCore.Common;
-using RidingCrop.Core;
 
 namespace RidingCrop;
 
@@ -14,10 +13,6 @@ namespace RidingCrop;
 /// </summary>
 internal static class ModSettings
 {
-    /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
-    /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
-    private const int PairLength = 2; // (section, key) pairs
-
     // [General]
     internal static ConfigEntry<bool> EnableMod { get; private set; }
 
@@ -46,31 +41,6 @@ internal static class ModSettings
     /// <summary>Is the detailed log on?</summary>
     internal static bool DebugOn => DebugLog != null && DebugLog.Value;
 
-    private static bool Old(ConfigFile c, params string[] sectionAndKey)
-    {
-        Dictionary<ConfigDefinition, string> dict = ConfigMigration.Orphans(c);
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairLength)
-        {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            if (dict.TryGetValue(def, out string text) && bool.TryParse((text ?? "").Trim(), out bool old))
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ModSettings.Old: returns {old} (from {def.Section}/{def.Key})");
-                }
-
-                return old;
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old: returns true, no old value (c={c})");
-        }
-
-        return true;
-    }
-
     /// <summary>Binds every entry. Called once, first thing after the log is ready.</summary>
     /// <param name="config">The plugin's config file.</param>
     internal static void Bind(ConfigFile config)
@@ -80,17 +50,18 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.Bind(config={config})");
         }
 
-        EnableMod = config.Bind("General", "Enable Mod", Old(config, "General", "Enable mod", "General", "EnableAll"),
+        EnableMod = config.Bind("General", "Enable Mod", KyMovedSettings.Old(config, true, "General", "Enable mod",
+            "General", "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on or off. Needs a game restart: the items and the skill are added when the " +
                 "game starts. While it is off the Riding Crop items are unknown to the game, so keep it on for any " +
                 "world or character that uses them, and use the same value as the server."));
 
-        CropsEnable = config.Bind("General", "Enable Crops", Old(config, "Crops", "Enable"),
+        CropsEnable = config.Bind("General", "Enable Crops", KyMovedSettings.Old(config, true, "Crops", "Enable"),
             "Adds the seven Riding Crops and their RidingCrop skill. Needs a game restart. Use the same value as the " +
             "server.");
 
-        SoundEnable = config.Bind("General", "Enable Sound", Old(config, "Sound", "Enable"),
+        SoundEnable = config.Bind("General", "Enable Sound", KyMovedSettings.Old(config, true, "Sound", "Enable"),
             "The crops use their own swing and hit sounds. Off keeps the Club's sounds. Needs a game restart.");
 
         WhooshVolume = config.Bind("Sound", "WhooshVolume", 1f,

@@ -1,91 +1,31 @@
-// ModInstaller.cs - Composition root: the mod's KY hub page (title + settings tab) and its features in the Fea
+// ModInstaller.cs - The start and the end of the mod: its page in the F6 menu and its features.
 
+using System.Collections.Generic;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
-using RidingCrop.Core;
-using RidingCrop.Presentation.Hub.Registration;
+using KydlCore.Features.Hub.Contracts;
 
 namespace RidingCrop.Bootstrap;
 
 /// <summary>
-///     Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry
-///     (MIGRATION_DECISIONS A4).
+///     The start and the end of the mod: its page in the F6 menu and its features (how that works: KydlCore's
+///     KyModInstaller).
 /// </summary>
-internal sealed class ModInstaller
+internal sealed class ModInstaller : KyModInstaller
 {
-    private readonly ConfigFile _config;
-
-    internal ModInstaller(ConfigFile config)
+    internal ModInstaller(ConfigFile config) : base(Plugin.ModGuid, "Riding Crop", config)
     {
-        _config = config;
-        Features = new FeatureRegistry(line => ModLog.Verbose(line));
+        ModLog.Verbose($"ModInstaller: made for {Title}");
     }
 
-    internal static ModInstaller Current { get; private set; }
+    internal static ModInstaller Current => Find<ModInstaller>();
 
-    internal FeatureRegistry Features { get; }
-
-    internal bool Install()
+    /// <inheritdoc />
+    protected override IEnumerable<IFeature> CreateFeatures()
     {
-        Current = this;
-        bool page = HubTabs.RegisterModPage(_config);
-        bool added = true;
-        foreach (IFeature feature in new IFeature[] { new CropsFeature(), new SoundsFeature() })
-        {
-            OperationResponse<int> add = Features.Add(feature);
-            if (!add.IsSuccess)
-            {
-                added = false;
-                ModLog.Error("ModInstaller: " + add.Reason);
-            }
-        }
-
-        bool install = page && added && Refresh();
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModInstaller.Install: returns {install} (line 46)");
-        }
-
-        return install;
-    }
-
-    internal bool Refresh()
-    {
-        OperationResponse<int> r = Features.Refresh();
-        if (r.Status == ResponseStatus.Failed)
-        {
-            ModLog.Warn("ModInstaller: " + r.Reason);
-        }
-        else
-        {
-            ModLog.Verbose("ModInstaller: refresh - " + r);
-        }
-
-        bool refreshResult = r.IsSuccess;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModInstaller.Refresh: returns {refreshResult} (line 69)");
-        }
-
-        return refreshResult;
-    }
-
-    internal bool Uninstall()
-    {
-        OperationResponse<int> r = Features.StopAll();
-        bool gone = HubTabs.UnregisterModPage();
-        if (Current == this)
-        {
-            Current = null;
-        }
-
-        bool uninstall = r.IsSuccess && gone;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModInstaller.Uninstall: returns {uninstall} (line 89)");
-        }
-
-        return uninstall;
+        IFeature[] features = new IFeature[] { new CropsFeature(), new SoundsFeature() };
+        ModLog.Verbose($"ModInstaller.CreateFeatures: returns {features.Length} feature(s)");
+        return features;
     }
 }

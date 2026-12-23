@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using KydlCore.Common;
-using RidingCrop.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -63,22 +62,22 @@ internal static class CropSounds
 
     private static void ApplyWhoosh(ItemDrop.ItemData.SharedData shared, bool strip)
     {
-        bool startHadSound = HasSound(shared.m_startEffect);
-        bool triggerHadSound = HasSound(shared.m_triggerEffect);
+        bool startHadSound = KyEffects.HasSound(shared.m_startEffect);
+        bool triggerHadSound = KyEffects.HasSound(shared.m_triggerEffect);
         if (strip)
         {
-            shared.m_startEffect = WithoutSounds(shared.m_startEffect);
-            shared.m_triggerEffect = WithoutSounds(shared.m_triggerEffect);
+            shared.m_startEffect = KyEffects.WithoutSounds(shared.m_startEffect);
+            shared.m_triggerEffect = KyEffects.WithoutSounds(shared.m_triggerEffect);
         }
 
         if (startHadSound)
         {
-            shared.m_startEffect = With(shared.m_startEffect, WhooshPrefab);
+            shared.m_startEffect = KyEffects.With(shared.m_startEffect, WhooshPrefab);
         }
 
         if (triggerHadSound || !startHadSound)
         {
-            shared.m_triggerEffect = With(shared.m_triggerEffect, WhooshPrefab);
+            shared.m_triggerEffect = KyEffects.With(shared.m_triggerEffect, WhooshPrefab);
         }
 
         if (RuleLog.IsOn())
@@ -93,12 +92,12 @@ internal static class CropSounds
     {
         if (strip)
         {
-            shared.m_hitEffect = WithoutSounds(shared.m_hitEffect);
-            shared.m_hitTerrainEffect = WithoutSounds(shared.m_hitTerrainEffect);
+            shared.m_hitEffect = KyEffects.WithoutSounds(shared.m_hitEffect);
+            shared.m_hitTerrainEffect = KyEffects.WithoutSounds(shared.m_hitTerrainEffect);
         }
 
-        shared.m_hitEffect = With(shared.m_hitEffect, SlapPrefab);
-        shared.m_hitTerrainEffect = With(shared.m_hitTerrainEffect, SlapPrefab);
+        shared.m_hitEffect = KyEffects.With(shared.m_hitEffect, SlapPrefab);
+        shared.m_hitTerrainEffect = KyEffects.With(shared.m_hitTerrainEffect, SlapPrefab);
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"CropSounds.ApplySlap: slap added to the hit effects (strip={strip})");
@@ -107,10 +106,11 @@ internal static class CropSounds
 
     private static void LogAllEffects(ItemDrop.ItemData.SharedData shared)
     {
-        LogEffects("m_startEffect", shared.m_startEffect);
-        LogEffects("m_triggerEffect", shared.m_triggerEffect);
-        LogEffects("m_hitEffect", shared.m_hitEffect);
-        LogEffects("m_hitTerrainEffect", shared.m_hitTerrainEffect);
+        ModLog.Verbose($"CropSounds: {shared.m_name} m_startEffect = {KyEffects.Describe(shared.m_startEffect)}");
+        ModLog.Verbose($"CropSounds: {shared.m_name} m_triggerEffect = {KyEffects.Describe(shared.m_triggerEffect)}");
+        ModLog.Verbose($"CropSounds: {shared.m_name} m_hitEffect = {KyEffects.Describe(shared.m_hitEffect)}");
+        ModLog.Verbose($"CropSounds: {shared.m_name} m_hitTerrainEffect = " +
+            $"{KyEffects.Describe(shared.m_hitTerrainEffect)}");
         if (RuleLog.IsOn())
         {
             ModLog.Verbose($"CropSounds.LogAllEffects: logged the four effect lists of {shared.m_name}");
@@ -202,11 +202,11 @@ internal static class CropSounds
         AudioClip original = clip;
         if (critical && ModSettings.SlapNormalize.Value)
         {
-            clip = ClipPrep.PrepareClip(clip);
+            clip = KyClips.Trim(clip);
         }
 
         AudioClip prepared = clip;
-        clip = ClipPrep.ApplyGain(clip, gain, prefabName);
+        clip = KyClips.Amplify(clip, gain);
 
         // PrepareClip's copy is only an intermediate step once the boosted copy exists: free it instead of leaking it.
         if (prepared != original && clip != prepared)
@@ -270,7 +270,7 @@ internal static class CropSounds
             }
             .Where(list => list != null && list.m_effectPrefabs != null)
             .SelectMany(list => list.m_effectPrefabs)
-            .Where(effect => effect != null && effect.m_prefab != null && IsSound(effect.m_prefab))
+            .Where(effect => effect != null && effect.m_prefab != null && KyEffects.IsSound(effect.m_prefab))
             .Select(effect => effect.m_prefab)
             .ToList();
 
@@ -292,7 +292,7 @@ internal static class CropSounds
         foreach (string name in names)
         {
             GameObject prefab = KyPrefabs.Get(name);
-            if (prefab != null && IsSound(prefab))
+            if (prefab != null && KyEffects.IsSound(prefab))
             {
                 if (RuleLog.IsOn())
                 {
@@ -310,102 +310,5 @@ internal static class CropSounds
         }
 
         return null;
-    }
-
-    // Only "sound-only" prefabs count (ZSFX on the root object). Combined effects that also carry particles are left
-    // alone.
-    private static bool IsSound(GameObject prefab)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.IsSound(prefab={prefab})");
-        }
-
-        bool isSound = prefab != null && prefab.GetComponent<ZSFX>() != null;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.IsSound: returns {isSound} (line 419)");
-        }
-
-        return isSound;
-    }
-
-    private static bool HasSound(EffectList list)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.HasSound(list={list})");
-        }
-
-        return list != null && list.m_effectPrefabs != null &&
-               list.m_effectPrefabs.Any(e => e != null && e.m_prefab != null && IsSound(e.m_prefab));
-    }
-
-    // A copy of the list without its sound-only effects (visual effects like particles stay).
-    private static EffectList WithoutSounds(EffectList list)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.WithoutSounds(list={list})");
-        }
-
-        List<EffectList.EffectData> kept = list == null || list.m_effectPrefabs == null
-            ? new List<EffectList.EffectData>()
-            : list.m_effectPrefabs.Where(e => e != null && !(e.m_prefab != null && IsSound(e.m_prefab))).ToList();
-        var withoutSounds = new EffectList { m_effectPrefabs = kept.ToArray() };
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.WithoutSounds: returns {withoutSounds} (line 452)");
-        }
-
-        return withoutSounds;
-    }
-
-    // A copy of the list with our effect added.
-    private static EffectList With(EffectList list, GameObject prefab)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.With(list={list}, prefab={prefab})");
-        }
-
-        List<EffectList.EffectData> entries = list == null || list.m_effectPrefabs == null
-            ? new List<EffectList.EffectData>()
-            : list.m_effectPrefabs.Where(e => e != null).ToList();
-        entries.Add(new EffectList.EffectData { m_prefab = prefab, m_enabled = true, m_variant = -1 });
-        var withResult = new EffectList { m_effectPrefabs = entries.ToArray() };
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropSounds.With: returns {withResult} (line 475)");
-        }
-
-        return withResult;
-    }
-
-    private static void LogEffects(string label, EffectList list)
-    {
-        if (!ModSettings.DebugOn)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CropSounds.LogEffects: returns (line 489) - inputs (label={label}, list={list})");
-            }
-
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"CropSounds.LogEffects: returns (line 492) - inputs (label={label}, list={list})");
-            }
-
-            return;
-        }
-
-        string names = list == null || list.m_effectPrefabs == null
-            ? "(none)"
-            : string.Join(", ", list.m_effectPrefabs.Where(e => e != null)
-                .Select(e =>
-                    (e.m_prefab != null ? e.m_prefab.name : "null") +
-                    (e.m_prefab != null && IsSound(e.m_prefab) ? "[sound]" : "")).ToArray());
-        ModLog.Verbose("CropSounds: Club " + label + ": " + names);
     }
 }

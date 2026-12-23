@@ -5,6 +5,7 @@ using System.IO;
 using BepInEx;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Integrations.Harmony;
 using RidingCrop.Bootstrap;
 using RidingCrop.Configuration;
 using RidingCrop.Core;
@@ -52,7 +53,8 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         ModSettings.Bind(Config);
 
         int adminShared =
-            ModSync.ShareAdminOnly(Config); // network check + server-decided settings (KydlCore KyNetwork)
+            KyNetwork.ShareAdminOnly(ModSync.Sync,
+                Config); // network check + server-decided settings (KydlCore KyNetwork)
         RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
         RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         ConfigMigration.Run(Config);
@@ -71,7 +73,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         ModLog.Verbose("Plugin: ModInstaller " + (installed ? "installed" : "reported a problem"));
 
         _harmony = new Harmony(ModGuid);
-        bool patched = PatchInstaller.Apply(_harmony, typeof(Plugin).Assembly);
+        bool patched = KyPatches.ApplyAll(_harmony, "the slap may play twice when a swing hits several targets");
         ModLog.Info(ModName + " ready" + (patched ? "" : " (patching failed, see the log)"));
         InStartup = false;
     }

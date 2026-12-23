@@ -1,6 +1,5 @@
 // Functions.cs - A functionality is on only when [General] Enable Mod and its own [Section] Enable are both
 
-using RidingCrop.Core;
 
 namespace RidingCrop;
 

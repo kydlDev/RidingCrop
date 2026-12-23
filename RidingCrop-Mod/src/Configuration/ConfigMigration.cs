@@ -1,10 +1,10 @@
 // ConfigMigration.cs - 1.0.0 had [General] Enabled and [General] DebugLogging in the same config file
 
+using System.Collections;
 using System.Collections.Generic;
 using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
-using RidingCrop.Core;
 
 namespace RidingCrop;
 
@@ -36,8 +36,7 @@ internal static class ConfigMigration
     internal static Dictionary<ConfigDefinition, string> Orphans(ConfigFile config)
     {
         // OrphanedEntries is a property in some BepInEx 5 builds and a field in others
-        object value = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries")?.GetValue(config, null) ??
-                       AccessTools.Field(typeof(ConfigFile), "OrphanedEntries")?.GetValue(config);
+        IDictionary value = KyMovedSettings.Orphans(config);
         var orphans = value as Dictionary<ConfigDefinition, string>;
         if (RuleLog.IsOn())
         {

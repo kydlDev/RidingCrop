@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using KydlCore.Common;
-using RidingCrop.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -52,9 +51,10 @@ internal static class CropAssets
     /// <returns>True when the mesh and at least one colour texture were found.</returns>
     internal static bool Load()
     {
-        AssetBundle bundle = OpenBundle();
+        AssetBundle bundle = KyBundles.Load(BundleName);
         if (bundle == null)
         {
+            ModLog.Error($"CropAssets: the asset bundle '{BundleName}' could not be loaded. The crops are NOT added.");
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
@@ -158,85 +158,5 @@ internal static class CropAssets
                 $"Crop Bundle). The crops will work, but without their own sound for the missing clip - " +
                 $"whoosh={WhooshClip != null}, slap={SlapClip != null}");
         }
-    }
-
-    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory), 2) the file next to the
-    // DLL.
-    private static AssetBundle OpenBundle()
-    {
-        Assembly asm = typeof(CropAssets).Assembly;
-        AssetBundle bundle = OpenEmbedded(asm) ?? OpenFromDisk(asm);
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropAssets.OpenBundle: returns {(bundle != null ? "a bundle" : "null")}");
-        }
-
-        return bundle;
-    }
-
-    private static AssetBundle OpenEmbedded(Assembly asm)
-    {
-        foreach (string res in asm.GetManifestResourceNames()
-                     .Where(r => r == BundleName || r.EndsWith("." + BundleName, StringComparison.Ordinal)))
-        {
-            using Stream s = asm.GetManifestResourceStream(res);
-            using var ms = new MemoryStream();
-            s.CopyTo(ms);
-            var b = AssetBundle.LoadFromMemory(ms.ToArray());
-            if (b != null)
-            {
-                ModLog.Verbose("CropAssets: bundle '" + BundleName + "' loaded from the DLL (" +
-                               b.GetAllAssetNames().Length + " asset(s))");
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CropAssets.OpenEmbedded: returns the bundle of {res}");
-                }
-
-                return b;
-            }
-
-            ModLog.Warn("CropAssets: the embedded bundle '" + res + "' could not be loaded");
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropAssets.OpenEmbedded: returns null, no usable embedded bundle named {BundleName}");
-        }
-
-        return null;
-    }
-
-    private static AssetBundle OpenFromDisk(Assembly asm)
-    {
-        string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? string.Empty, BundleName);
-        if (!File.Exists(path))
-        {
-            ModLog.Error("CropAssets: asset bundle not found (not embedded, not at " + path +
-                         "). The crops are NOT added.");
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose("CropAssets.OpenFromDisk: returns null, no file at " + path);
-            }
-
-            return null;
-        }
-
-        var fromFile = AssetBundle.LoadFromFile(path);
-        if (fromFile == null)
-        {
-            ModLog.Error("CropAssets: Unity could not load the asset bundle " + path +
-                         ". Most common cause: it was built with a different Unity version than Valheim uses.");
-        }
-        else
-        {
-            ModLog.Verbose("CropAssets: bundle loaded from " + path);
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"CropAssets.OpenFromDisk: returns {(fromFile != null ? "the bundle" : "null")}");
-        }
-
-        return fromFile;
     }
 }

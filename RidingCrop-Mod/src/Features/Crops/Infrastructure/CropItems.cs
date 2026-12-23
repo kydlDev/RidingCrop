@@ -6,7 +6,6 @@ using System.Linq;
 using KydlCore.Common;
 using KydlCore.Features.Items.Contracts;
 using RidingCrop.Configuration;
-using RidingCrop.Core;
 using UnityEngine;
 
 namespace RidingCrop;
