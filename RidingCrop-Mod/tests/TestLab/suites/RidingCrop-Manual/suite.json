@@ -5,5 +5,5 @@
     "../RidingCrop/suite.json"
   ],
   "resetBetweenTests": true,
-  "tests": [ "hub-look", "swing-feel", "large-30-no-bleeding" ]
+  "tests": [ "crops-picture", "hub-look", "swing-feel", "large-30-no-bleeding" ]
 }
