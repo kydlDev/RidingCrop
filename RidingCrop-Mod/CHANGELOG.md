@@ -2,20 +2,23 @@
 
 ## 2.0.4
 
+### New
+- **Your own recipes:** station, station level, amount and ingredients of every crop are settings. Only the server's admin can change them; the other players get the server's values.
+- **Play it in your language:** every text, the settings page included, can be translated. Copy `config/RidingCrop/translation/English.json` to `German.json`, `French.json` and so on and translate the right-hand side of each line.
+
 ### Changed
-- The code that starts the mod, adds its F6 page and reads the settings of older versions comes from KydlCore 1.3.0 instead of an own copy. Nothing changes while you play.
-- Needs KydlCore 1.3.0 or newer. KydlCore writes `config/RidingCrop/translation/English.json` when the game starts; copy it to `German.json`, `French.json` and so on to translate the mod.
-- The settings page (F6) shows every section name, setting name, description and the tab title in your language too.
-- The recipe of every crop (station, station level, amount and ingredients) is a setting in the config file and in the F6 menu. Only the server's admin can change it; the other players get the server's values.
-- Bleeding is the shared effect of KydlCore. A creature has one bleeding at a time, also when a weapon of another KydlDev mod (WhipItUp) hits it.
-- Less work whenever the game creates an effect, and with the debug log on the start writes a few lines about the sounds instead of one per loud sound sample.
+- Needs KydlCore 1.3.0 or newer. It now does the start-up, the F6 page and the settings for every KydlDev mod; nothing changes while you play.
+- A creature has one bleeding at a time, also when a weapon of another KydlDev mod (WhipItUp) hits it.
+- Less work whenever the game creates an effect.
+- README: shorter, one table with every crop. The block and stagger values moved to the FAQ.
 
 ### Testing
-- Unit tests: 61 passed.
-- Integration tests: 67 passed.
-- Coverage of the testable code: 100%. Mutation testing (Stryker): 100.0% of the mutants are caught by the tests.
-- TestLab tests (in game with DrakesTestLab): the full suite of 14 tests per run, run 3 times in a row on the release build, all green.
-- Visual tests: 2 (the 3 pages of the F6 menu General, Sound and DebugLog, and the 7 crop icons, looked at in the test run: texts and values are right and nothing is cut off).
+- Unit tests: 36 (1 of them check a rule with random values, FsCheck)
+- Integration tests: 67
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 98.7% of the changes to the code are noticed by the tests, in every file at least 85%
+- Benchmarks: 4, all inside their time limits
+- TestLab tests: 14 in the suite; the runs in the game on this build are still to come
+- Visual tests: 2 (the F6 pages and the crop icons)
 
 ## 2.0.3
 
