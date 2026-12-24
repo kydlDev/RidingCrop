@@ -34,6 +34,8 @@ Press **F6** and pick Riding Crop, or edit `BepInEx/config/com.kydldev.RidingCro
 
 The Enable and Sound settings need a game restart. Keep the mod on in worlds and for characters that use the crops: while it is off, the game does not know these items.
 
+The FAQ on the mod page explains every setting and answers the how-to and troubleshooting questions.
+
 ## Multiplayer
 Every player and the server need the mod and KydlCore, in exactly the same version. The sound settings are your own.
 
