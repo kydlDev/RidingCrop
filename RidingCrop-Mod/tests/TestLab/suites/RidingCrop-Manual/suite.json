@@ -1,12 +1,9 @@
 {
   "name": "RidingCrop-Manual",
-  "description": "What needs a person (spec 8.13): looks, real key presses, sound and feel. Skipped in unattended runs - an automated PASS never covers these.",
+  "description": "What needs a person (spec 8.13): looks, real key presses, sound and feel. Skipped in unattended runs - an automated PASS never covers these. The tests without a checkpoint run by themselves; they are only not needed in every run (user 2026-12-24).",
   "include": [
     "../RidingCrop/suite.json"
   ],
   "resetBetweenTests": true,
-  "tests": [
-    "hub-look",
-    "swing-feel"
-  ]
+  "tests": [ "hub-look", "swing-feel", "large-30-no-bleeding" ]
 }
